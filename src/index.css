@@ -1,0 +1,162 @@
+@import "tailwindcss";
+
+:root {
+  --bg-canvas: #080b12;
+  --bg-elevated: #0f1422;
+  --bg-card: #131928;
+  --bg-card-hover: #192134;
+  --bg-subtle: rgba(255, 255, 255, 0.035);
+  --border-subtle: rgba(255, 255, 255, 0.085);
+  --border-accent: rgba(142, 125, 248, 0.32);
+  --text-primary: #f1f3f8;
+  --text-secondary: #9ca6ba;
+  --text-muted: #6f7a90;
+  --accent-primary: #8e7df8;
+  --accent-primary-strong: #a294ff;
+  --accent-primary-soft: rgba(142, 125, 248, 0.14);
+  --accent-secondary: #56cfe1;
+  --accent-secondary-soft: rgba(86, 207, 225, 0.12);
+  --shadow-card: 0 18px 45px -24px rgba(0, 0, 0, 0.72);
+  --glass-bg: rgba(15, 20, 34, 0.78);
+}
+
+html.light {
+  --bg-canvas: #f5f6fa;
+  --bg-elevated: #ffffff;
+  --bg-card: #ffffff;
+  --bg-card-hover: #f3f5fc;
+  --bg-subtle: rgba(15, 23, 42, 0.035);
+  --border-subtle: rgba(15, 23, 42, 0.09);
+  --border-accent: rgba(104, 88, 214, 0.3);
+  --text-primary: #121726;
+  --text-secondary: #4e596e;
+  --text-muted: #727d94;
+  --accent-primary: #6858d6;
+  --accent-primary-strong: #5645c8;
+  --accent-primary-soft: rgba(104, 88, 214, 0.1);
+  --accent-secondary: #0e8fa6;
+  --accent-secondary-soft: rgba(14, 143, 166, 0.1);
+  --shadow-card: 0 16px 40px -24px rgba(15, 23, 42, 0.16);
+  --glass-bg: rgba(255, 255, 255, 0.85);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background-color: var(--bg-canvas);
+  color: var(--text-primary);
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  line-height: 1.65;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  transition: background-color 0.25s ease, color 0.25s ease;
+}
+
+h1,
+h2,
+h3,
+h4,
+.font-display {
+  font-family: 'Manrope', 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+  letter-spacing: -0.02em;
+}
+
+.editorial-surface {
+  background-color: var(--bg-card);
+  border: 1px solid var(--border-subtle);
+  box-shadow: var(--shadow-card);
+}
+
+.editorial-glass {
+  background-color: var(--glass-bg);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border-bottom: 1px solid var(--border-subtle);
+}
+
+.ambient-backdrop {
+  background-image:
+    radial-gradient(62% 48% at 18% 8%, rgba(142, 125, 248, 0.11), transparent 70%),
+    radial-gradient(48% 42% at 84% 12%, rgba(86, 207, 225, 0.08), transparent 70%);
+}
+
+html.light .ambient-backdrop {
+  background-image:
+    radial-gradient(62% 48% at 18% 8%, rgba(104, 88, 214, 0.08), transparent 70%),
+    radial-gradient(48% 42% at 84% 12%, rgba(14, 143, 166, 0.06), transparent 70%);
+}
+
+/* Custom subtle scrollbars */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(142, 125, 248, 0.25);
+  border-radius: 9999px;
+}
+
+/* Focus visibility for keyboard accessibility */
+:focus-visible {
+  outline: 2px solid var(--accent-secondary);
+  outline-offset: 2px;
+}
+
+/* Print / PDF Export Styles */
+@media print {
+  @page {
+    margin: 14mm;
+    size: auto;
+  }
+
+  html,
+  body,
+  html.dark,
+  html.light {
+    background: #ffffff !important;
+    color: #111827 !important;
+    --bg-canvas: #ffffff !important;
+    --bg-elevated: #ffffff !important;
+    --bg-card: #ffffff !important;
+    --bg-subtle: #f8fafc !important;
+    --border-subtle: #d1d5db !important;
+    --border-accent: #6d28d9 !important;
+    --text-primary: #111827 !important;
+    --text-secondary: #374151 !important;
+    --text-muted: #4b5563 !important;
+    --accent-primary: #5b21b6 !important;
+    --accent-secondary: #0e7490 !important;
+    --shadow-card: none !important;
+  }
+
+  .no-print {
+    display: none !important;
+  }
+
+  .print-break-avoid {
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+
+  .editorial-surface {
+    box-shadow: none !important;
+    border-color: #d1d5db !important;
+  }
+
+  .ambient-backdrop {
+    background-image: none !important;
+  }
+}
