@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 400" width="300" height="400" role="img" aria-label="Shabari">
+  <defs>
+    <linearGradient id="bg_myt_shabari" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#14331d"/>
+      <stop offset="52%" stop-color="#3f6212"/>
+      <stop offset="100%" stop-color="#0a1d10"/>
+    </linearGradient>
+    <radialGradient id="glow_myt_shabari" cx="50%" cy="44%" r="48%">
+      <stop offset="0%" stop-color="#fde047" stop-opacity="0.34"/>
+      <stop offset="100%" stop-color="#fde047" stop-opacity="0"/>
+    </radialGradient>
+    <clipPath id="frame_myt_shabari">
+      <rect x="0" y="0" width="300" height="400" rx="18"/>
+    </clipPath>
+  </defs>
+  <g clip-path="url(#frame_myt_shabari)">
+    <rect width="300" height="400" fill="url(#bg_myt_shabari)"/>
+    <circle cx="150" cy="176" r="142" fill="url(#glow_myt_shabari)"/>
+    
+        <g opacity="0.24" fill="#fef9c3">
+          <path d="M0 320 Q75 268 150 302 T300 286 L300 400 L0 400 Z"/>
+          <path d="M0 348 Q95 312 180 342 T300 326 L300 400 L0 400 Z" opacity="0.6"/>
+        </g>
+    
+    <path d="M210 86 L250 86 L242 106 L218 106 Z" fill="none" stroke="#fde047" stroke-width="2"/>
+    <circle cx="224" cy="78" r="5" fill="#fef9c3"/>
+    <circle cx="236" cy="78" r="5" fill="#fde047"/>
+    
+    
+          <path d="M68 392 C72 296 104 260 150 260 C196 260 228 296 232 392 Z" fill="#57534e"/>
+          <path d="M122 262 L150 318 L178 262" fill="#eab308" opacity="0.5"/>
+          <path d="M124 262 L150 294 L176 262" fill="none" stroke="#fde047" stroke-width="1.8"/>
+    <rect x="137" y="216" width="26" height="44" rx="10" fill="#aa7755"/>
+    <ellipse cx="150" cy="184" rx="28" ry="34" fill="#aa7755"/>
+    <path d="M118 184 Q118 134 150 134 Q182 134 182 184 L175 204 Q172 162 150 158 Q128 162 125 204 Z" fill="#1b1d26"/>
+    <path d="M136 184 L142 184 M158 184 L164 184" stroke="#1e293b" stroke-width="2" stroke-linecap="round" opacity="0.55"/>
+    <path d="M143 200 Q150 204 157 200" fill="none" stroke="#1e293b" stroke-width="1.6" stroke-linecap="round" opacity="0.45"/>
+    
+    <rect x="10" y="10" width="280" height="380" rx="12" fill="none" stroke="#fde047" stroke-opacity="0.32" stroke-width="1.2"/>
+    <circle cx="32" cy="34" r="4" fill="#fde047" opacity="0.6"/>
+  </g>
+</svg>

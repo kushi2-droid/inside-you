@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 400" width="300" height="400" role="img" aria-label="Geet Dhillon">
+  <defs>
+    <linearGradient id="bg_mov_geet_dhillon" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#701a75"/>
+      <stop offset="52%" stop-color="#be185d"/>
+      <stop offset="100%" stop-color="#3b0740"/>
+    </linearGradient>
+    <radialGradient id="glow_mov_geet_dhillon" cx="50%" cy="44%" r="48%">
+      <stop offset="0%" stop-color="#fde047" stop-opacity="0.34"/>
+      <stop offset="100%" stop-color="#fde047" stop-opacity="0"/>
+    </radialGradient>
+    <clipPath id="frame_mov_geet_dhillon">
+      <rect x="0" y="0" width="300" height="400" rx="18"/>
+    </clipPath>
+  </defs>
+  <g clip-path="url(#frame_mov_geet_dhillon)">
+    <rect width="300" height="400" fill="url(#bg_mov_geet_dhillon)"/>
+    <circle cx="150" cy="176" r="142" fill="url(#glow_mov_geet_dhillon)"/>
+    
+        <g opacity="0.16" stroke="#fde047" stroke-width="1.2">
+          <line x1="150" y1="180" x2="20" y2="20"/>
+          <line x1="150" y1="180" x2="150" y2="10"/>
+          <line x1="150" y1="180" x2="280" y2="20"/>
+          <line x1="150" y1="180" x2="10" y2="180"/>
+          <line x1="150" y1="180" x2="290" y2="180"/>
+        </g>
+    
+    <path d="M46 90 Q150 55 256 88" fill="none" stroke="#fef9c3" stroke-width="1.5" stroke-dasharray="5 4" opacity="0.55"/>
+    <circle cx="232" cy="82" r="18" fill="none" stroke="#fde047" stroke-width="2"/>
+    <circle cx="232" cy="82" r="6" fill="#fde047" opacity="0.85"/>
+    
+    
+          <path d="M68 392 C72 296 104 260 150 260 C196 260 228 296 232 392 Z" fill="#db2777"/>
+          <path d="M122 262 L150 318 L178 262" fill="#facc15" opacity="0.5"/>
+          <path d="M124 262 L150 294 L176 262" fill="none" stroke="#fde047" stroke-width="1.8"/>
+    <rect x="137" y="216" width="26" height="44" rx="10" fill="#dfa986"/>
+    <ellipse cx="150" cy="184" rx="28" ry="34" fill="#dfa986"/>
+    <path d="M120 178 Q120 138 150 136 Q180 138 180 178 Q168 156 150 156 Q132 156 120 178 Z" fill="#1b1d26"/>
+    <path d="M136 184 L142 184 M158 184 L164 184" stroke="#1e293b" stroke-width="2" stroke-linecap="round" opacity="0.55"/>
+    <path d="M143 200 Q150 204 157 200" fill="none" stroke="#1e293b" stroke-width="1.6" stroke-linecap="round" opacity="0.45"/>
+    
+    <rect x="10" y="10" width="280" height="380" rx="12" fill="none" stroke="#fde047" stroke-opacity="0.32" stroke-width="1.2"/>
+    <circle cx="32" cy="34" r="4" fill="#fde047" opacity="0.6"/>
+  </g>
+</svg>

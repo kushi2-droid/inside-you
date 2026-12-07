@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 400" width="300" height="400" role="img" aria-label="Ghatotkacha">
+  <defs>
+    <linearGradient id="bg_myt_ghatotkacha" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#141e30"/>
+      <stop offset="52%" stop-color="#243b55"/>
+      <stop offset="100%" stop-color="#0a0f18"/>
+    </linearGradient>
+    <radialGradient id="glow_myt_ghatotkacha" cx="50%" cy="44%" r="48%">
+      <stop offset="0%" stop-color="#38bdf8" stop-opacity="0.34"/>
+      <stop offset="100%" stop-color="#38bdf8" stop-opacity="0"/>
+    </radialGradient>
+    <clipPath id="frame_myt_ghatotkacha">
+      <rect x="0" y="0" width="300" height="400" rx="18"/>
+    </clipPath>
+  </defs>
+  <g clip-path="url(#frame_myt_ghatotkacha)">
+    <rect width="300" height="400" fill="url(#bg_myt_ghatotkacha)"/>
+    <circle cx="150" cy="176" r="142" fill="url(#glow_myt_ghatotkacha)"/>
+    
+        <g opacity="0.22" fill="none" stroke="#fde047" stroke-width="1.8">
+          <path d="M0 120 Q80 80 150 124 T300 112"/>
+          <path d="M0 154 Q100 110 180 154 T300 140"/>
+          <path d="M0 280 Q95 245 190 278 T300 264"/>
+        </g>
+    
+    <path d="M222 64 C210 76 212 98 230 106 C220 96 220 76 228 66 Z" fill="#fde047"/>
+    <circle cx="242" cy="84" r="10" fill="none" stroke="#38bdf8" stroke-width="2"/>
+    
+    
+        <path d="M56 392 C60 286 96 254 150 254 C204 254 240 286 244 392 Z" fill="#1e293b"/>
+        <path d="M84 392 C92 312 118 282 150 282 C182 282 208 312 216 392 Z" fill="#f59e0b" opacity="0.28"/>
+        <path d="M112 256 L150 296 L188 256" fill="none" stroke="#38bdf8" stroke-width="2.4"/>
+    <rect x="137" y="216" width="26" height="44" rx="10" fill="#8b6a52"/>
+    <ellipse cx="150" cy="184" rx="28" ry="34" fill="#8b6a52"/>
+    <path d="M122 174 Q126 140 150 140 Q174 140 178 174 Q165 162 150 162 Q135 162 122 174 Z" fill="#1b1d26"/>
+    <path d="M136 184 L142 184 M158 184 L164 184" stroke="#1e293b" stroke-width="2" stroke-linecap="round" opacity="0.55"/>
+    <path d="M143 200 Q150 204 157 200" fill="none" stroke="#1e293b" stroke-width="1.6" stroke-linecap="round" opacity="0.45"/>
+    
+    <rect x="10" y="10" width="280" height="380" rx="12" fill="none" stroke="#38bdf8" stroke-opacity="0.32" stroke-width="1.2"/>
+    <circle cx="32" cy="34" r="4" fill="#38bdf8" opacity="0.6"/>
+  </g>
+</svg>

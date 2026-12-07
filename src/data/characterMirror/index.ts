@@ -4,12 +4,13 @@ import { SUPERHERO_CHARACTERS } from './superheroes.ts'
 import {
   CHARACTER_CATEGORIES,
   CHARACTER_CATEGORY_META,
+  CHARACTER_FALLBACK_IMAGES,
   type CharacterCategory,
   type CharacterMirrorScenario,
   type CharacterProfile,
 } from './characterTypes.ts'
 
-export { CHARACTER_CATEGORIES, CHARACTER_CATEGORY_META }
+export { CHARACTER_CATEGORIES, CHARACTER_CATEGORY_META, CHARACTER_FALLBACK_IMAGES }
 export type * from './characterTypes.ts'
 export { MOVIE_CHARACTERS } from './movieCharacters.ts'
 export { SUPERHERO_CHARACTERS } from './superheroes.ts'

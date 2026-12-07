@@ -2,7 +2,9 @@ import fs from 'node:fs'
 import path from 'node:path'
 import {
   ALL_CHARACTERS,
+  CHARACTER_CATEGORIES,
   CHARACTER_CATEGORY_META,
+  CHARACTER_FALLBACK_IMAGES,
 } from '../src/data/characterMirror/index.ts'
 import { DIMENSIONS, DIMENSIONS_MAP } from '../src/data/dimensions.ts'
 import { runFullDiagnosticReport } from '../src/engine/auditRunner.ts'
@@ -25,6 +27,33 @@ const lowerPoleAudit = runLowerPoleAudit()
 const reachability = runLargeArchetypeReachabilityAudit(1200)
 const algorithmComparison = runTieAlgorithmComparison(1200)
 const characterMirrorAudit = runCharacterMirrorAudit()
+const publicDirPath = path.resolve(process.cwd(), 'public')
+const fallbackAssetChecks = CHARACTER_CATEGORIES.map((cat) => {
+  const rel = CHARACTER_FALLBACK_IMAGES[cat].replace(/^\.\//, '')
+  const abs = path.join(publicDirPath, rel)
+  return { category: cat, path: CHARACTER_FALLBACK_IMAGES[cat], exists: fs.existsSync(abs) }
+})
+const characterAssets = ALL_CHARACTERS.map((c) => {
+  const rel = c.imagePath.replace(/^\.\//, '')
+  const abs = path.join(publicDirPath, rel)
+  const exists = fs.existsSync(abs)
+  return {
+    id: c.id,
+    name: c.name,
+    category: c.category,
+    universe: c.universe,
+    subRegion: c.subRegion,
+    imagePath: c.imagePath,
+    imageExists: exists,
+    dominant: c.dominantDimensions.map((d) => DIMENSIONS_MAP[d].shortName),
+    secondary: c.secondaryDimensions.map((d) => DIMENSIONS_MAP[d].shortName),
+    coreValues: c.coreValues,
+    evidenceRules: c.evidenceRules,
+    sourceNotes: c.sourceNotes,
+  }
+})
+const missingPortraitCount = characterAssets.filter((c) => !c.imageExists).length
+const missingFallbackCount = fallbackAssetChecks.filter((f) => !f.exists).length
 
 const qualityFindings = [
   {
@@ -194,18 +223,10 @@ const auditPayload = {
   characterMirror: {
     audit: characterMirrorAudit,
     categoryMeta: CHARACTER_CATEGORY_META,
-    characters: ALL_CHARACTERS.map((c) => ({
-      id: c.id,
-      name: c.name,
-      category: c.category,
-      universe: c.universe,
-      subRegion: c.subRegion,
-      dominant: c.dominantDimensions.map((d) => DIMENSIONS_MAP[d].shortName),
-      secondary: c.secondaryDimensions.map((d) => DIMENSIONS_MAP[d].shortName),
-      coreValues: c.coreValues,
-      evidenceRules: c.evidenceRules,
-      sourceNotes: c.sourceNotes,
-    })),
+    missingPortraitCount,
+    missingFallbackCount,
+    fallbackAssetChecks,
+    characters: characterAssets,
   },
 }
 
@@ -572,7 +593,7 @@ const html = `<!doctype html>
         <div class="label">Phase 3 Feature Audit (Literary &amp; Comparative Exploration)</div>
         <h2 style="margin-top: 6px; font-size: 24px;">Character Mirror — Database, Cultural Framing &amp; Match Traceability</h2>
         <p class="muted" style="margin-top: 6px;">
-          Verifies the 36 curated profiles across Movies (12), Superheroes (12), and Hindu Mythology (12), ensuring full 8-dimension mapping, zero near-duplicate centroids (&lt; 12 weighted pts), qualitative similarity bands, and deterministic Primary / Secondary / Contrasting selection without altering core 50-question scores.
+          Verifies all ${ALL_CHARACTERS.length} curated profiles across Movies (${characterMirrorAudit.countsByCategory.movies}), Superheroes (${characterMirrorAudit.countsByCategory.superheroes}), and Hindu Mythology (${characterMirrorAudit.countsByCategory.mythology}), verifying 3:4 local SVG portrait availability, full 8-dimension mapping, zero near-duplicate centroids (&lt; 12 weighted pts), qualitative similarity bands, and deterministic Primary / Secondary / Contrasting selection without altering core 50-question scores.
         </p>
         <div class="grid grid-4" style="margin-top: 16px;" id="cm-kpis"></div>
       </div>
@@ -588,7 +609,7 @@ const html = `<!doctype html>
       </div>
 
       <div class="card">
-        <h3 style="font-size: 18px;">Complete Curated Character Library Inventory (36 Profiles)</h3>
+        <h3 style="font-size: 18px;">Complete Curated Character Library &amp; 3:4 Portrait Inventory (${ALL_CHARACTERS.length} Profiles)</h3>
         <div style="overflow-x: auto; margin-top: 12px;" id="cm-library-table"></div>
       </div>
     </section>
@@ -1055,15 +1076,15 @@ const html = `<!doctype html>
     const detCount = CM.audit.syntheticExamples.filter(e => e.determinismVerified).length;
     document.getElementById('cm-kpis').innerHTML = [
       ['Total Curated Profiles', CM.audit.totalCharacters, CM.audit.countsByCategory.movies + ' Movies · ' + CM.audit.countsByCategory.superheroes + ' Superheroes · ' + CM.audit.countsByCategory.mythology + ' Mythology'],
-      ['Completeness Errors', CM.audit.completenessIssues.length, 'Every profile maps all 8 dimensions + evidence'],
-      ['Same-Category Near-Dups (<12)', CM.audit.nearDuplicatePairs.length, 'Verified distinct character centroids'],
+      ['3:4 Portrait Assets', (CM.audit.totalCharacters - CM.missingPortraitCount) + '/' + CM.audit.totalCharacters, 'Missing portraits: ' + CM.missingPortraitCount + ' · Fallbacks missing: ' + CM.missingFallbackCount],
+      ['Completeness / Near-Dups', CM.audit.completenessIssues.length + ' / ' + CM.audit.nearDuplicatePairs.length, 'All 8 dimensions mapped · zero centroids < 12 pts'],
       ['Determinism Verified', detCount + '/' + CM.audit.syntheticExamples.length, 'Zero mutation of original 50-Q scores'],
     ].map(k =>
       '<div class="subcard"><div class="label">' + esc(k[0]) + '</div><div class="kpi-value">' + esc(k[1]) + '</div><div class="small">' + esc(k[2]) + '</div></div>'
     ).join('');
 
     document.getElementById('cm-coverage-table').innerHTML =
-      '<table><thead><tr><th>Dimension</th><th>Movies (of 12)</th><th>Superheroes (of 12)</th><th>Hindu Mythology (of 12)</th></tr></thead><tbody>' +
+      '<table><thead><tr><th>Dimension</th><th>Movies (of ' + CM.audit.countsByCategory.movies + ')</th><th>Superheroes (of ' + CM.audit.countsByCategory.superheroes + ')</th><th>Hindu Mythology (of ' + CM.audit.countsByCategory.mythology + ')</th></tr></thead><tbody>' +
       DIM_ORDER.map(d =>
         '<tr><td><strong>' + esc(DIM_SHORT[d]) + '</strong></td>' +
         '<td>' + CM.audit.dimensionCoverageByCategory.movies[d] + '</td>' +
@@ -1081,9 +1102,10 @@ const html = `<!doctype html>
       ).join('') + '</tbody></table>';
 
     document.getElementById('cm-library-table').innerHTML =
-      '<table><thead><tr><th>Name</th><th>Category</th><th>Region / Universe</th><th>Dominant Anchors</th><th>Source &amp; Cultural Notes</th></tr></thead><tbody>' +
+      '<table><thead><tr><th>Name</th><th>Category</th><th>3:4 Portrait</th><th>Region / Universe</th><th>Dominant Anchors</th><th>Source &amp; Cultural Notes</th></tr></thead><tbody>' +
       CM.characters.map(c =>
         '<tr><td><strong>' + esc(c.name) + '</strong></td><td><span class="tag">' + esc(c.category) + '</span></td>' +
+        '<td class="small"><span class="tag ' + (c.imageExists ? 'good' : 'bad') + '">' + (c.imageExists ? 'Local SVG' : 'Missing') + '</span></td>' +
         '<td class="small">' + esc(c.subRegion + ' · ' + c.universe) + '</td>' +
         '<td class="small">' + esc(c.dominant.join(' + ')) + '</td>' +
         '<td class="small">' + esc(c.sourceNotes) + '</td></tr>'

@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 400" width="300" height="400" role="img" aria-label="Sri Krishna (Epic Counsel Tradition)">
+  <defs>
+    <linearGradient id="bg_myt_krishna" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0f172a"/>
+      <stop offset="52%" stop-color="#1e3a8a"/>
+      <stop offset="100%" stop-color="#081024"/>
+    </linearGradient>
+    <radialGradient id="glow_myt_krishna" cx="50%" cy="44%" r="48%">
+      <stop offset="0%" stop-color="#facc15" stop-opacity="0.34"/>
+      <stop offset="100%" stop-color="#facc15" stop-opacity="0"/>
+    </radialGradient>
+    <clipPath id="frame_myt_krishna">
+      <rect x="0" y="0" width="300" height="400" rx="18"/>
+    </clipPath>
+  </defs>
+  <g clip-path="url(#frame_myt_krishna)">
+    <rect width="300" height="400" fill="url(#bg_myt_krishna)"/>
+    <circle cx="150" cy="176" r="142" fill="url(#glow_myt_krishna)"/>
+    
+        <g opacity="0.2" fill="none" stroke="#facc15">
+          <circle cx="150" cy="180" r="88" stroke-width="1.2"/>
+          <circle cx="150" cy="180" r="68" stroke-width="1" stroke-dasharray="3 3"/>
+          <polygon points="150,86 218,150 192,238 108,238 82,150" stroke-width="1"/>
+          <polygon points="150,274 82,210 108,122 192,122 218,210" stroke-width="0.9"/>
+        </g>
+    
+    <line x1="200" y1="98" x2="258" y2="72" stroke="#facc15" stroke-width="3" stroke-linecap="round"/>
+    <ellipse cx="234" cy="64" rx="10" ry="14" fill="none" stroke="#38bdf8" stroke-width="1.8"/>
+    <circle cx="234" cy="64" r="4" fill="#facc15"/>
+    
+    
+          <path d="M62 392 C66 292 98 258 150 258 C202 258 234 292 238 392 Z" fill="#eab308"/>
+          <path d="M98 262 Q150 322 202 262" fill="none" stroke="#facc15" stroke-width="3.2"/>
+          <path d="M114 272 Q150 308 186 272" fill="none" stroke="#38bdf8" stroke-width="1.6"/>
+    <rect x="137" y="216" width="26" height="44" rx="10" fill="#2563eb"/>
+    <ellipse cx="150" cy="184" rx="28" ry="34" fill="#2563eb"/>
+    <path d="M118 184 Q118 134 150 134 Q182 134 182 184 L175 204 Q172 162 150 158 Q128 162 125 204 Z" fill="#1b1d26"/>
+    <path d="M136 184 L142 184 M158 184 L164 184" stroke="#1e293b" stroke-width="2" stroke-linecap="round" opacity="0.55"/>
+    <path d="M143 200 Q150 204 157 200" fill="none" stroke="#1e293b" stroke-width="1.6" stroke-linecap="round" opacity="0.45"/>
+    
+    <path d="M126 156 L136 136 L150 124 L164 136 L174 156 Z" fill="#facc15"/>
+    <ellipse cx="164" cy="118" rx="9" ry="13" transform="rotate(18 164 118)" fill="#0ea5e9" stroke="#67e8f9" stroke-width="1.5"/>
+    <circle cx="164" cy="118" r="3.5" fill="#1e1b4b"/>
+    <rect x="10" y="10" width="280" height="380" rx="12" fill="none" stroke="#facc15" stroke-opacity="0.32" stroke-width="1.2"/>
+    <circle cx="32" cy="34" r="4" fill="#facc15" opacity="0.6"/>
+  </g>
+</svg>

@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 400" width="300" height="400" role="img" aria-label="Sri Rama (Literary Dharma Tradition)">
+  <defs>
+    <linearGradient id="bg_myt_rama" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#064e3b"/>
+      <stop offset="52%" stop-color="#0f766e"/>
+      <stop offset="100%" stop-color="#04241b"/>
+    </linearGradient>
+    <radialGradient id="glow_myt_rama" cx="50%" cy="44%" r="48%">
+      <stop offset="0%" stop-color="#f59e0b" stop-opacity="0.34"/>
+      <stop offset="100%" stop-color="#f59e0b" stop-opacity="0"/>
+    </radialGradient>
+    <clipPath id="frame_myt_rama">
+      <rect x="0" y="0" width="300" height="400" rx="18"/>
+    </clipPath>
+  </defs>
+  <g clip-path="url(#frame_myt_rama)">
+    <rect width="300" height="400" fill="url(#bg_myt_rama)"/>
+    <circle cx="150" cy="176" r="142" fill="url(#glow_myt_rama)"/>
+    
+        <g opacity="0.2" fill="none" stroke="#f59e0b">
+          <circle cx="150" cy="180" r="88" stroke-width="1.2"/>
+          <circle cx="150" cy="180" r="68" stroke-width="1" stroke-dasharray="3 3"/>
+          <polygon points="150,86 218,150 192,238 108,238 82,150" stroke-width="1"/>
+          <polygon points="150,274 82,210 108,122 192,122 218,210" stroke-width="0.9"/>
+        </g>
+    
+    <path d="M222 52 C250 68 250 100 222 116" fill="none" stroke="#f59e0b" stroke-width="2.8"/>
+    <path d="M204 70 Q230 60 256 70" fill="none" stroke="#fde68a" stroke-width="1.4" opacity="0.7"/>
+    
+    
+          <path d="M62 392 C66 292 98 258 150 258 C202 258 234 292 238 392 Z" fill="#d97706"/>
+          <path d="M98 262 Q150 322 202 262" fill="none" stroke="#f59e0b" stroke-width="3.2"/>
+          <path d="M114 272 Q150 308 186 272" fill="none" stroke="#fde68a" stroke-width="1.6"/>
+    <rect x="137" y="216" width="26" height="44" rx="10" fill="#388e7c"/>
+    <ellipse cx="150" cy="184" rx="28" ry="34" fill="#388e7c"/>
+    <path d="M122 174 Q126 140 150 140 Q174 140 178 174 Q165 162 150 162 Q135 162 122 174 Z" fill="#1b1d26"/>
+    <path d="M136 184 L142 184 M158 184 L164 184" stroke="#1e293b" stroke-width="2" stroke-linecap="round" opacity="0.55"/>
+    <path d="M143 200 Q150 204 157 200" fill="none" stroke="#1e293b" stroke-width="1.6" stroke-linecap="round" opacity="0.45"/>
+    
+    <path d="M122 154 L130 134 L142 150 L150 128 L158 150 L170 134 L178 154 Z" fill="#f59e0b"/>
+    <circle cx="150" cy="144" r="3" fill="#fde68a"/>
+    <rect x="10" y="10" width="280" height="380" rx="12" fill="none" stroke="#f59e0b" stroke-opacity="0.32" stroke-width="1.2"/>
+    <circle cx="32" cy="34" r="4" fill="#f59e0b" opacity="0.6"/>
+  </g>
+</svg>

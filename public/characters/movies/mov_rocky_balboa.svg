@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 400" width="300" height="400" role="img" aria-label="Rocky Balboa">
+  <defs>
+    <linearGradient id="bg_mov_rocky_balboa" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#18181b"/>
+      <stop offset="52%" stop-color="#3f3f46"/>
+      <stop offset="100%" stop-color="#09090b"/>
+    </linearGradient>
+    <radialGradient id="glow_mov_rocky_balboa" cx="50%" cy="44%" r="48%">
+      <stop offset="0%" stop-color="#ef4444" stop-opacity="0.34"/>
+      <stop offset="100%" stop-color="#ef4444" stop-opacity="0"/>
+    </radialGradient>
+    <clipPath id="frame_mov_rocky_balboa">
+      <rect x="0" y="0" width="300" height="400" rx="18"/>
+    </clipPath>
+  </defs>
+  <g clip-path="url(#frame_mov_rocky_balboa)">
+    <rect width="300" height="400" fill="url(#bg_mov_rocky_balboa)"/>
+    <circle cx="150" cy="176" r="142" fill="url(#glow_mov_rocky_balboa)"/>
+    
+        <g opacity="0.2" fill="none" stroke="#ef4444" stroke-width="1.3">
+          <path d="M52 380 L52 152 A98 98 0 0 1 248 152 L248 380"/>
+          <path d="M72 380 L72 158 A78 78 0 0 1 228 158 L228 380" stroke-dasharray="4 4"/>
+        </g>
+    
+    <circle cx="232" cy="82" r="22" fill="none" stroke="#ef4444" stroke-width="2.4" opacity="0.85"/>
+    <path d="M220 82 L244 82 M226 72 L238 72 M226 92 L238 92" stroke="#fecaca" stroke-width="2" stroke-linecap="round"/>
+    <path d="M44 112 L62 112 L62 100 L80 100 L80 88 L98 88" fill="none" stroke="#ef4444" stroke-width="2.2" opacity="0.6"/>
+    
+    
+        <path d="M56 392 C60 286 96 254 150 254 C204 254 240 286 244 392 Z" fill="#27272a"/>
+        <path d="M84 392 C92 312 118 282 150 282 C182 282 208 312 216 392 Z" fill="#dc2626" opacity="0.28"/>
+        <path d="M112 256 L150 296 L188 256" fill="none" stroke="#ef4444" stroke-width="2.4"/>
+    <rect x="137" y="216" width="26" height="44" rx="10" fill="#d9a48a"/>
+    <ellipse cx="150" cy="184" rx="28" ry="34" fill="#d9a48a"/>
+    <path d="M122 174 Q126 140 150 140 Q174 140 178 174 Q165 162 150 162 Q135 162 122 174 Z" fill="#1b1d26"/>
+    <path d="M136 184 L142 184 M158 184 L164 184" stroke="#1e293b" stroke-width="2" stroke-linecap="round" opacity="0.55"/>
+    <path d="M143 200 Q150 204 157 200" fill="none" stroke="#1e293b" stroke-width="1.6" stroke-linecap="round" opacity="0.45"/>
+    
+    <rect x="10" y="10" width="280" height="380" rx="12" fill="none" stroke="#ef4444" stroke-opacity="0.32" stroke-width="1.2"/>
+    <circle cx="32" cy="34" r="4" fill="#ef4444" opacity="0.6"/>
+  </g>
+</svg>

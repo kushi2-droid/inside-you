@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 400" width="300" height="400" role="img" aria-label="Munna Bhai (Murli Prasad Sharma)">
+  <defs>
+    <linearGradient id="bg_mov_munna_bhai" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#451a03"/>
+      <stop offset="52%" stop-color="#92400e"/>
+      <stop offset="100%" stop-color="#291002"/>
+    </linearGradient>
+    <radialGradient id="glow_mov_munna_bhai" cx="50%" cy="44%" r="48%">
+      <stop offset="0%" stop-color="#fbbf24" stop-opacity="0.34"/>
+      <stop offset="100%" stop-color="#fbbf24" stop-opacity="0"/>
+    </radialGradient>
+    <clipPath id="frame_mov_munna_bhai">
+      <rect x="0" y="0" width="300" height="400" rx="18"/>
+    </clipPath>
+  </defs>
+  <g clip-path="url(#frame_mov_munna_bhai)">
+    <rect width="300" height="400" fill="url(#bg_mov_munna_bhai)"/>
+    <circle cx="150" cy="176" r="142" fill="url(#glow_mov_munna_bhai)"/>
+    
+        <g opacity="0.16" stroke="#fbbf24" stroke-width="1.2">
+          <line x1="150" y1="180" x2="20" y2="20"/>
+          <line x1="150" y1="180" x2="150" y2="10"/>
+          <line x1="150" y1="180" x2="280" y2="20"/>
+          <line x1="150" y1="180" x2="10" y2="180"/>
+          <line x1="150" y1="180" x2="290" y2="180"/>
+        </g>
+    
+    <path d="M214 82 C214 70 229 66 234 78 C239 66 254 70 254 82 C254 96 234 110 234 110 C234 110 214 96 214 82Z" fill="#fbbf24" opacity="0.85"/>
+    <path d="M40 94 L66 94 L74 78 L84 108 L92 94 L118 94" fill="none" stroke="#fef08a" stroke-width="1.8" stroke-linecap="round" opacity="0.7"/>
+    
+    
+          <path d="M68 392 C72 296 104 260 150 260 C196 260 228 296 232 392 Z" fill="#ea580c"/>
+          <path d="M122 262 L150 318 L178 262" fill="#fde047" opacity="0.5"/>
+          <path d="M124 262 L150 294 L176 262" fill="none" stroke="#fbbf24" stroke-width="1.8"/>
+    <rect x="137" y="216" width="26" height="44" rx="10" fill="#cc8f63"/>
+    <ellipse cx="150" cy="184" rx="28" ry="34" fill="#cc8f63"/>
+    <path d="M118 184 Q118 134 150 134 Q182 134 182 184 L175 204 Q172 162 150 158 Q128 162 125 204 Z" fill="#1b1d26"/>
+    <path d="M136 184 L142 184 M158 184 L164 184" stroke="#1e293b" stroke-width="2" stroke-linecap="round" opacity="0.55"/>
+    <path d="M143 200 Q150 204 157 200" fill="none" stroke="#1e293b" stroke-width="1.6" stroke-linecap="round" opacity="0.45"/>
+    
+    <rect x="10" y="10" width="280" height="380" rx="12" fill="none" stroke="#fbbf24" stroke-opacity="0.32" stroke-width="1.2"/>
+    <circle cx="32" cy="34" r="4" fill="#fbbf24" opacity="0.6"/>
+  </g>
+</svg>

@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 400" width="300" height="400" role="img" aria-label="Rancho (Phunsukh Wangdu)">
+  <defs>
+    <linearGradient id="bg_mov_rancho" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0f172a"/>
+      <stop offset="52%" stop-color="#1e3a5f"/>
+      <stop offset="100%" stop-color="#09111e"/>
+    </linearGradient>
+    <radialGradient id="glow_mov_rancho" cx="50%" cy="44%" r="48%">
+      <stop offset="0%" stop-color="#38bdf8" stop-opacity="0.34"/>
+      <stop offset="100%" stop-color="#38bdf8" stop-opacity="0"/>
+    </radialGradient>
+    <clipPath id="frame_mov_rancho">
+      <rect x="0" y="0" width="300" height="400" rx="18"/>
+    </clipPath>
+  </defs>
+  <g clip-path="url(#frame_mov_rancho)">
+    <rect width="300" height="400" fill="url(#bg_mov_rancho)"/>
+    <circle cx="150" cy="176" r="142" fill="url(#glow_mov_rancho)"/>
+    
+        <g opacity="0.14" stroke="#bae6fd" stroke-width="0.9">
+          <line x1="60" y1="0" x2="60" y2="400"/>
+          <line x1="150" y1="0" x2="150" y2="400"/>
+          <line x1="240" y1="0" x2="240" y2="400"/>
+          <line x1="0" y1="110" x2="300" y2="110"/>
+          <line x1="0" y1="200" x2="300" y2="200"/>
+          <line x1="0" y1="290" x2="300" y2="290"/>
+        </g>
+    
+    <circle cx="222" cy="86" r="24" fill="none" stroke="#38bdf8" stroke-width="1.5" stroke-dasharray="4 3" opacity="0.7"/>
+    <ellipse cx="222" cy="86" rx="34" ry="12" transform="rotate(-24 222 86)" fill="none" stroke="#bae6fd" stroke-width="1.3" opacity="0.65"/>
+    <circle cx="222" cy="86" r="4" fill="#38bdf8"/>
+    <path d="M52 292 L82 292 M67 277 L67 307" stroke="#38bdf8" stroke-width="1.6" stroke-linecap="round" opacity="0.45"/>
+    
+    
+          <path d="M68 392 C72 296 104 260 150 260 C196 260 228 296 232 392 Z" fill="#e2e8f0"/>
+          <path d="M122 262 L150 318 L178 262" fill="#0284c7" opacity="0.5"/>
+          <path d="M124 262 L150 294 L176 262" fill="none" stroke="#38bdf8" stroke-width="1.8"/>
+    <rect x="137" y="216" width="26" height="44" rx="10" fill="#d4a17a"/>
+    <ellipse cx="150" cy="184" rx="28" ry="34" fill="#d4a17a"/>
+    <path d="M122 174 Q126 140 150 140 Q174 140 178 174 Q165 162 150 162 Q135 162 122 174 Z" fill="#1b1d26"/>
+    <path d="M136 184 L142 184 M158 184 L164 184" stroke="#1e293b" stroke-width="2" stroke-linecap="round" opacity="0.55"/>
+    <path d="M143 200 Q150 204 157 200" fill="none" stroke="#1e293b" stroke-width="1.6" stroke-linecap="round" opacity="0.45"/>
+    
+    <circle cx="136" cy="184" r="10" fill="none" stroke="#38bdf8" stroke-width="2.2"/>
+    <circle cx="164" cy="184" r="10" fill="none" stroke="#38bdf8" stroke-width="2.2"/>
+    <line x1="146" y1="184" x2="154" y2="184" stroke="#38bdf8" stroke-width="2"/>
+    <rect x="10" y="10" width="280" height="380" rx="12" fill="none" stroke="#38bdf8" stroke-opacity="0.32" stroke-width="1.2"/>
+    <circle cx="32" cy="34" r="4" fill="#38bdf8" opacity="0.6"/>
+  </g>
+</svg>

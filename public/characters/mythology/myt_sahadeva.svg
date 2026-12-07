@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 400" width="300" height="400" role="img" aria-label="Sahadeva">
+  <defs>
+    <linearGradient id="bg_myt_sahadeva" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0f172a"/>
+      <stop offset="52%" stop-color="#312e81"/>
+      <stop offset="100%" stop-color="#050814"/>
+    </linearGradient>
+    <radialGradient id="glow_myt_sahadeva" cx="50%" cy="44%" r="48%">
+      <stop offset="0%" stop-color="#818cf8" stop-opacity="0.34"/>
+      <stop offset="100%" stop-color="#818cf8" stop-opacity="0"/>
+    </radialGradient>
+    <clipPath id="frame_myt_sahadeva">
+      <rect x="0" y="0" width="300" height="400" rx="18"/>
+    </clipPath>
+  </defs>
+  <g clip-path="url(#frame_myt_sahadeva)">
+    <rect width="300" height="400" fill="url(#bg_myt_sahadeva)"/>
+    <circle cx="150" cy="176" r="142" fill="url(#glow_myt_sahadeva)"/>
+    
+        <g opacity="0.22" fill="none" stroke="#e0e7ff">
+          <circle cx="150" cy="182" r="76" stroke-width="1"/>
+          <circle cx="150" cy="182" r="102" stroke-width="1" stroke-dasharray="4 4"/>
+          <circle cx="150" cy="182" r="128" stroke-width="0.8"/>
+        </g>
+    
+    <circle cx="230" cy="84" r="22" fill="none" stroke="#818cf8" stroke-width="1.6"/>
+    <ellipse cx="230" cy="84" rx="22" ry="9" fill="none" stroke="#e0e7ff" stroke-width="1.4"/>
+    <circle cx="230" cy="84" r="3.5" fill="#818cf8"/>
+    
+    
+          <path d="M68 392 C72 296 104 260 150 260 C196 260 228 296 232 392 Z" fill="#1e1b4b"/>
+          <path d="M122 262 L150 318 L178 262" fill="#818cf8" opacity="0.5"/>
+          <path d="M124 262 L150 294 L176 262" fill="none" stroke="#818cf8" stroke-width="1.8"/>
+    <rect x="137" y="216" width="26" height="44" rx="10" fill="#cb936e"/>
+    <ellipse cx="150" cy="184" rx="28" ry="34" fill="#cb936e"/>
+    <path d="M120 178 Q120 138 150 136 Q180 138 180 178 Q168 156 150 156 Q132 156 120 178 Z" fill="#1b1d26"/>
+    <path d="M136 184 L142 184 M158 184 L164 184" stroke="#1e293b" stroke-width="2" stroke-linecap="round" opacity="0.55"/>
+    <path d="M143 200 Q150 204 157 200" fill="none" stroke="#1e293b" stroke-width="1.6" stroke-linecap="round" opacity="0.45"/>
+    
+    <rect x="10" y="10" width="280" height="380" rx="12" fill="none" stroke="#818cf8" stroke-opacity="0.32" stroke-width="1.2"/>
+    <circle cx="32" cy="34" r="4" fill="#818cf8" opacity="0.6"/>
+  </g>
+</svg>

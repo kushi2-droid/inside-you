@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 400" width="300" height="400" role="img" aria-label="Kumbhakarna">
+  <defs>
+    <linearGradient id="bg_myt_kumbhakarna" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#1e293b"/>
+      <stop offset="52%" stop-color="#334155"/>
+      <stop offset="100%" stop-color="#0f172a"/>
+    </linearGradient>
+    <radialGradient id="glow_myt_kumbhakarna" cx="50%" cy="44%" r="48%">
+      <stop offset="0%" stop-color="#94a3b8" stop-opacity="0.34"/>
+      <stop offset="100%" stop-color="#94a3b8" stop-opacity="0"/>
+    </radialGradient>
+    <clipPath id="frame_myt_kumbhakarna">
+      <rect x="0" y="0" width="300" height="400" rx="18"/>
+    </clipPath>
+  </defs>
+  <g clip-path="url(#frame_myt_kumbhakarna)">
+    <rect width="300" height="400" fill="url(#bg_myt_kumbhakarna)"/>
+    <circle cx="150" cy="176" r="142" fill="url(#glow_myt_kumbhakarna)"/>
+    
+        <g opacity="0.24" fill="#e2e8f0">
+          <path d="M0 320 Q75 268 150 302 T300 286 L300 400 L0 400 Z"/>
+          <path d="M0 348 Q95 312 180 342 T300 326 L300 400 L0 400 Z" opacity="0.6"/>
+        </g>
+    
+    <polygon points="204,106 230,64 256,106" fill="none" stroke="#94a3b8" stroke-width="2.2"/>
+    <line x1="204" y1="96" x2="256" y2="96" stroke="#e2e8f0" stroke-width="1.5"/>
+    
+    
+        <path d="M56 392 C60 286 96 254 150 254 C204 254 240 286 244 392 Z" fill="#475569"/>
+        <path d="M84 392 C92 312 118 282 150 282 C182 282 208 312 216 392 Z" fill="#cbd5e1" opacity="0.28"/>
+        <path d="M112 256 L150 296 L188 256" fill="none" stroke="#94a3b8" stroke-width="2.4"/>
+    <rect x="137" y="216" width="26" height="44" rx="10" fill="#9a7158"/>
+    <ellipse cx="150" cy="184" rx="28" ry="34" fill="#9a7158"/>
+    <path d="M122 174 Q126 140 150 140 Q174 140 178 174 Q165 162 150 162 Q135 162 122 174 Z" fill="#1b1d26"/>
+    <path d="M136 184 L142 184 M158 184 L164 184" stroke="#1e293b" stroke-width="2" stroke-linecap="round" opacity="0.55"/>
+    <path d="M143 200 Q150 204 157 200" fill="none" stroke="#1e293b" stroke-width="1.6" stroke-linecap="round" opacity="0.45"/>
+    
+    <rect x="10" y="10" width="280" height="380" rx="12" fill="none" stroke="#94a3b8" stroke-opacity="0.32" stroke-width="1.2"/>
+    <circle cx="32" cy="34" r="4" fill="#94a3b8" opacity="0.6"/>
+  </g>
+</svg>

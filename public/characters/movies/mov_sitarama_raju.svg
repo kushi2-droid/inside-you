@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 400" width="300" height="400" role="img" aria-label="Alluri Sitarama Raju">
+  <defs>
+    <linearGradient id="bg_mov_sitarama_raju" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#2b120c"/>
+      <stop offset="52%" stop-color="#7f1d1d"/>
+      <stop offset="100%" stop-color="#180907"/>
+    </linearGradient>
+    <radialGradient id="glow_mov_sitarama_raju" cx="50%" cy="44%" r="48%">
+      <stop offset="0%" stop-color="#fb923c" stop-opacity="0.34"/>
+      <stop offset="100%" stop-color="#fb923c" stop-opacity="0"/>
+    </radialGradient>
+    <clipPath id="frame_mov_sitarama_raju">
+      <rect x="0" y="0" width="300" height="400" rx="18"/>
+    </clipPath>
+  </defs>
+  <g clip-path="url(#frame_mov_sitarama_raju)">
+    <rect width="300" height="400" fill="url(#bg_mov_sitarama_raju)"/>
+    <circle cx="150" cy="176" r="142" fill="url(#glow_mov_sitarama_raju)"/>
+    
+        <g opacity="0.16" stroke="#fb923c" stroke-width="1.2">
+          <line x1="150" y1="180" x2="20" y2="20"/>
+          <line x1="150" y1="180" x2="150" y2="10"/>
+          <line x1="150" y1="180" x2="280" y2="20"/>
+          <line x1="150" y1="180" x2="10" y2="180"/>
+          <line x1="150" y1="180" x2="290" y2="180"/>
+        </g>
+    
+    <path d="M234 52 C248 74 254 96 240 112 C230 124 216 112 222 92 C214 106 206 94 214 78 C222 64 234 52 234 52Z" fill="#fb923c" opacity="0.9"/>
+    <circle cx="231" cy="94" r="24" fill="none" stroke="#fed7aa" stroke-width="1.2" opacity="0.5"/>
+    
+    
+        <path d="M56 392 C60 286 96 254 150 254 C204 254 240 286 244 392 Z" fill="#3f2e21"/>
+        <path d="M84 392 C92 312 118 282 150 282 C182 282 208 312 216 392 Z" fill="#ea580c" opacity="0.28"/>
+        <path d="M112 256 L150 296 L188 256" fill="none" stroke="#fb923c" stroke-width="2.4"/>
+    <rect x="137" y="216" width="26" height="44" rx="10" fill="#b87b52"/>
+    <ellipse cx="150" cy="184" rx="28" ry="34" fill="#b87b52"/>
+    <path d="M122 174 Q126 140 150 140 Q174 140 178 174 Q165 162 150 162 Q135 162 122 174 Z" fill="#1b1d26"/>
+    <path d="M136 184 L142 184 M158 184 L164 184" stroke="#1e293b" stroke-width="2" stroke-linecap="round" opacity="0.55"/>
+    <path d="M143 200 Q150 204 157 200" fill="none" stroke="#1e293b" stroke-width="1.6" stroke-linecap="round" opacity="0.45"/>
+    
+    <rect x="10" y="10" width="280" height="380" rx="12" fill="none" stroke="#fb923c" stroke-opacity="0.32" stroke-width="1.2"/>
+    <circle cx="32" cy="34" r="4" fill="#fb923c" opacity="0.6"/>
+  </g>
+</svg>

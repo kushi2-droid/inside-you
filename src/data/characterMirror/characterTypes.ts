@@ -61,6 +61,8 @@ export interface CharacterProfile {
   category: CharacterCategory
   universe: string
   subRegion: string
+  imagePath: string
+  imageAlt: string
   shortIntro: string
   personalityDescription: string
   dominantDimensions: DimensionId[]
@@ -75,6 +77,24 @@ export interface CharacterProfile {
   dimensionProfile: Partial<Record<DimensionId, CharacterDimensionAnchor>>
   evidenceRules: string[]
   sourceNotes: string
+}
+
+export function createCharacterImageMeta(
+  id: string,
+  name: string,
+  category: CharacterCategory,
+  motifDescription: string,
+): { imagePath: string; imageAlt: string } {
+  return {
+    imagePath: `./characters/${category}/${id}.svg`,
+    imageAlt: `Stylized 3:4 portrait illustration for ${name} featuring ${motifDescription}`,
+  }
+}
+
+export const CHARACTER_FALLBACK_IMAGES: Record<CharacterCategory, string> = {
+  movies: './characters/fallbacks/movies-fallback.svg',
+  superheroes: './characters/fallbacks/superheroes-fallback.svg',
+  mythology: './characters/fallbacks/mythology-fallback.svg',
 }
 
 export type SimilarityLabel =

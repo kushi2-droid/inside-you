@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 400" width="300" height="400" role="img" aria-label="Wonder Woman (Diana Prince)">
+  <defs>
+    <linearGradient id="bg_sup_wonder_woman" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#450a0a"/>
+      <stop offset="52%" stop-color="#1e3a8a"/>
+      <stop offset="100%" stop-color="#290707"/>
+    </linearGradient>
+    <radialGradient id="glow_sup_wonder_woman" cx="50%" cy="44%" r="48%">
+      <stop offset="0%" stop-color="#fbbf24" stop-opacity="0.34"/>
+      <stop offset="100%" stop-color="#fbbf24" stop-opacity="0"/>
+    </radialGradient>
+    <clipPath id="frame_sup_wonder_woman">
+      <rect x="0" y="0" width="300" height="400" rx="18"/>
+    </clipPath>
+  </defs>
+  <g clip-path="url(#frame_sup_wonder_woman)">
+    <rect width="300" height="400" fill="url(#bg_sup_wonder_woman)"/>
+    <circle cx="150" cy="176" r="142" fill="url(#glow_sup_wonder_woman)"/>
+    
+        <g opacity="0.16" stroke="#fbbf24" stroke-width="1.2">
+          <line x1="150" y1="180" x2="20" y2="20"/>
+          <line x1="150" y1="180" x2="150" y2="10"/>
+          <line x1="150" y1="180" x2="280" y2="20"/>
+          <line x1="150" y1="180" x2="10" y2="180"/>
+          <line x1="150" y1="180" x2="290" y2="180"/>
+        </g>
+    
+    <path d="M204 72 L222 72 L230 96 L238 72 L256 72 L238 106 L222 106 Z" fill="none" stroke="#fbbf24" stroke-width="2.2"/>
+    <circle cx="230" cy="64" r="5" fill="#fef08a"/>
+    
+    
+        <path d="M56 392 C60 286 96 254 150 254 C204 254 240 286 244 392 Z" fill="#b91c1c"/>
+        <path d="M84 392 C92 312 118 282 150 282 C182 282 208 312 216 392 Z" fill="#f59e0b" opacity="0.28"/>
+        <path d="M112 256 L150 296 L188 256" fill="none" stroke="#fbbf24" stroke-width="2.4"/>
+    <rect x="137" y="216" width="26" height="44" rx="10" fill="#e8c0aa"/>
+    <ellipse cx="150" cy="184" rx="28" ry="34" fill="#e8c0aa"/>
+    <path d="M122 174 Q126 140 150 140 Q174 140 178 174 Q165 162 150 162 Q135 162 122 174 Z" fill="#1b1d26"/>
+    <path d="M136 184 L142 184 M158 184 L164 184" stroke="#1e293b" stroke-width="2" stroke-linecap="round" opacity="0.55"/>
+    <path d="M143 200 Q150 204 157 200" fill="none" stroke="#1e293b" stroke-width="1.6" stroke-linecap="round" opacity="0.45"/>
+    
+    <path d="M124 162 L150 150 L176 162 L176 170 L150 160 L124 170 Z" fill="#fbbf24"/>
+    <polygon points="150,152 154,159 150,165 146,159" fill="#ef4444"/>
+    <rect x="10" y="10" width="280" height="380" rx="12" fill="none" stroke="#fbbf24" stroke-opacity="0.32" stroke-width="1.2"/>
+    <circle cx="32" cy="34" r="4" fill="#fbbf24" opacity="0.6"/>
+  </g>
+</svg>

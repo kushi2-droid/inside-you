@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 400" width="300" height="400" role="img" aria-label="Black Widow (Natasha Romanoff)">
+  <defs>
+    <linearGradient id="bg_sup_black_widow" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#09090b"/>
+      <stop offset="52%" stop-color="#3f3f46"/>
+      <stop offset="100%" stop-color="#09090b"/>
+    </linearGradient>
+    <radialGradient id="glow_sup_black_widow" cx="50%" cy="44%" r="48%">
+      <stop offset="0%" stop-color="#ef4444" stop-opacity="0.34"/>
+      <stop offset="100%" stop-color="#ef4444" stop-opacity="0"/>
+    </radialGradient>
+    <clipPath id="frame_sup_black_widow">
+      <rect x="0" y="0" width="300" height="400" rx="18"/>
+    </clipPath>
+  </defs>
+  <g clip-path="url(#frame_sup_black_widow)">
+    <rect width="300" height="400" fill="url(#bg_sup_black_widow)"/>
+    <circle cx="150" cy="176" r="142" fill="url(#glow_sup_black_widow)"/>
+    
+        <g opacity="0.14" stroke="#fca5a5" stroke-width="0.9">
+          <line x1="60" y1="0" x2="60" y2="400"/>
+          <line x1="150" y1="0" x2="150" y2="400"/>
+          <line x1="240" y1="0" x2="240" y2="400"/>
+          <line x1="0" y1="110" x2="300" y2="110"/>
+          <line x1="0" y1="200" x2="300" y2="200"/>
+          <line x1="0" y1="290" x2="300" y2="290"/>
+        </g>
+    
+    <polygon points="212,62 248,62 230,84" fill="#ef4444" opacity="0.88"/>
+    <polygon points="212,106 248,106 230,84" fill="#fca5a5" opacity="0.85"/>
+    
+    
+          <path d="M68 392 C72 296 104 260 150 260 C196 260 228 296 232 392 Z" fill="#18181b"/>
+          <path d="M122 262 L150 318 L178 262" fill="#dc2626" opacity="0.5"/>
+          <path d="M124 262 L150 294 L176 262" fill="none" stroke="#ef4444" stroke-width="1.8"/>
+    <rect x="137" y="216" width="26" height="44" rx="10" fill="#efd0be"/>
+    <ellipse cx="150" cy="184" rx="28" ry="34" fill="#efd0be"/>
+    <path d="M122 174 Q126 140 150 140 Q174 140 178 174 Q165 162 150 162 Q135 162 122 174 Z" fill="#1b1d26"/>
+    <path d="M136 184 L142 184 M158 184 L164 184" stroke="#1e293b" stroke-width="2" stroke-linecap="round" opacity="0.55"/>
+    <path d="M143 200 Q150 204 157 200" fill="none" stroke="#1e293b" stroke-width="1.6" stroke-linecap="round" opacity="0.45"/>
+    
+    <rect x="10" y="10" width="280" height="380" rx="12" fill="none" stroke="#ef4444" stroke-opacity="0.32" stroke-width="1.2"/>
+    <circle cx="32" cy="34" r="4" fill="#ef4444" opacity="0.6"/>
+  </g>
+</svg>

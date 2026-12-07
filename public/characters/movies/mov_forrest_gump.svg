@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 400" width="300" height="400" role="img" aria-label="Forrest Gump">
+  <defs>
+    <linearGradient id="bg_mov_forrest_gump" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#1c2b21"/>
+      <stop offset="52%" stop-color="#365314"/>
+      <stop offset="100%" stop-color="#141e16"/>
+    </linearGradient>
+    <radialGradient id="glow_mov_forrest_gump" cx="50%" cy="44%" r="48%">
+      <stop offset="0%" stop-color="#facc15" stop-opacity="0.34"/>
+      <stop offset="100%" stop-color="#facc15" stop-opacity="0"/>
+    </radialGradient>
+    <clipPath id="frame_mov_forrest_gump">
+      <rect x="0" y="0" width="300" height="400" rx="18"/>
+    </clipPath>
+  </defs>
+  <g clip-path="url(#frame_mov_forrest_gump)">
+    <rect width="300" height="400" fill="url(#bg_mov_forrest_gump)"/>
+    <circle cx="150" cy="176" r="142" fill="url(#glow_mov_forrest_gump)"/>
+    
+        <g opacity="0.24" fill="#fef9c3">
+          <path d="M0 320 Q75 268 150 302 T300 286 L300 400 L0 400 Z"/>
+          <path d="M0 348 Q95 312 180 342 T300 326 L300 400 L0 400 Z" opacity="0.6"/>
+        </g>
+    
+    <path d="M216 108 C218 76 238 56 254 54 C248 78 232 98 216 108 Z" fill="#fef9c3" opacity="0.9"/>
+    <path d="M214 112 L252 56" stroke="#facc15" stroke-width="1.6"/>
+    <path d="M52 104 L96 104 M60 94 L88 94" stroke="#facc15" stroke-width="2" opacity="0.45"/>
+    
+    
+          <path d="M68 392 C72 296 104 260 150 260 C196 260 228 296 232 392 Z" fill="#d6d3d1"/>
+          <path d="M122 262 L150 318 L178 262" fill="#2563eb" opacity="0.5"/>
+          <path d="M124 262 L150 294 L176 262" fill="none" stroke="#facc15" stroke-width="1.8"/>
+    <rect x="137" y="216" width="26" height="44" rx="10" fill="#e6beaa"/>
+    <ellipse cx="150" cy="184" rx="28" ry="34" fill="#e6beaa"/>
+    <path d="M122 174 Q126 140 150 140 Q174 140 178 174 Q165 162 150 162 Q135 162 122 174 Z" fill="#1b1d26"/>
+    <path d="M136 184 L142 184 M158 184 L164 184" stroke="#1e293b" stroke-width="2" stroke-linecap="round" opacity="0.55"/>
+    <path d="M143 200 Q150 204 157 200" fill="none" stroke="#1e293b" stroke-width="1.6" stroke-linecap="round" opacity="0.45"/>
+    
+    <rect x="10" y="10" width="280" height="380" rx="12" fill="none" stroke="#facc15" stroke-opacity="0.32" stroke-width="1.2"/>
+    <circle cx="32" cy="34" r="4" fill="#facc15" opacity="0.6"/>
+  </g>
+</svg>

@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 400" width="300" height="400" role="img" aria-label="Spider-Man (Peter Parker)">
+  <defs>
+    <linearGradient id="bg_sup_spiderman" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#450a0a"/>
+      <stop offset="52%" stop-color="#991b1b"/>
+      <stop offset="100%" stop-color="#1e1b4b"/>
+    </linearGradient>
+    <radialGradient id="glow_sup_spiderman" cx="50%" cy="44%" r="48%">
+      <stop offset="0%" stop-color="#38bdf8" stop-opacity="0.34"/>
+      <stop offset="100%" stop-color="#38bdf8" stop-opacity="0"/>
+    </radialGradient>
+    <clipPath id="frame_sup_spiderman">
+      <rect x="0" y="0" width="300" height="400" rx="18"/>
+    </clipPath>
+  </defs>
+  <g clip-path="url(#frame_sup_spiderman)">
+    <rect width="300" height="400" fill="url(#bg_sup_spiderman)"/>
+    <circle cx="150" cy="176" r="142" fill="url(#glow_sup_spiderman)"/>
+    
+        <g opacity="0.18" fill="none" stroke="#38bdf8" stroke-width="1.1">
+          <polygon points="150,74 228,118 228,208 150,252 72,208 72,118"/>
+          <polygon points="150,98 206,130 206,196 150,228 94,196 94,130"/>
+        </g>
+    
+    <polygon points="230,60 250,74 244,104 216,104 210,74" fill="none" stroke="#38bdf8" stroke-width="1.8"/>
+    <path d="M230 60 L230 104 M210 74 L244 104 M250 74 L216 104" stroke="#f8fafc" stroke-width="1.1" opacity="0.65"/>
+    
+    
+          <path d="M68 392 C72 296 104 260 150 260 C196 260 228 296 232 392 Z" fill="#dc2626"/>
+          <path d="M122 262 L150 318 L178 262" fill="#1d4ed8" opacity="0.5"/>
+          <path d="M124 262 L150 294 L176 262" fill="none" stroke="#38bdf8" stroke-width="1.8"/>
+    <rect x="137" y="216" width="26" height="44" rx="10" fill="#ef4444"/>
+    <ellipse cx="150" cy="184" rx="28" ry="34" fill="#ef4444"/>
+    <path d="M118 184 Q118 134 150 134 Q182 134 182 184 L175 204 Q172 162 150 158 Q128 162 125 204 Z" fill="#1b1d26"/>
+    <path d="M136 184 L142 184 M158 184 L164 184" stroke="#1e293b" stroke-width="2" stroke-linecap="round" opacity="0.55"/>
+    <path d="M143 200 Q150 204 157 200" fill="none" stroke="#1e293b" stroke-width="1.6" stroke-linecap="round" opacity="0.45"/>
+    
+    <path d="M123 180 Q123 144 150 144 Q177 144 177 180 Q177 212 150 218 Q123 212 123 180 Z" fill="#dc2626"/>
+    <path d="M130 176 Q142 178 144 188 Q134 188 130 176 Z M170 176 Q158 178 156 188 Q166 188 170 176 Z" fill="#f8fafc" stroke="#38bdf8" stroke-width="1.6"/>
+    <rect x="10" y="10" width="280" height="380" rx="12" fill="none" stroke="#38bdf8" stroke-opacity="0.32" stroke-width="1.2"/>
+    <circle cx="32" cy="34" r="4" fill="#38bdf8" opacity="0.6"/>
+  </g>
+</svg>

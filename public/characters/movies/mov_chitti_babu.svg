@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 400" width="300" height="400" role="img" aria-label="Chitti Babu">
+  <defs>
+    <linearGradient id="bg_mov_chitti_babu" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#451a03"/>
+      <stop offset="52%" stop-color="#c2410c"/>
+      <stop offset="100%" stop-color="#271002"/>
+    </linearGradient>
+    <radialGradient id="glow_mov_chitti_babu" cx="50%" cy="44%" r="48%">
+      <stop offset="0%" stop-color="#fbbf24" stop-opacity="0.34"/>
+      <stop offset="100%" stop-color="#fbbf24" stop-opacity="0"/>
+    </radialGradient>
+    <clipPath id="frame_mov_chitti_babu">
+      <rect x="0" y="0" width="300" height="400" rx="18"/>
+    </clipPath>
+  </defs>
+  <g clip-path="url(#frame_mov_chitti_babu)">
+    <rect width="300" height="400" fill="url(#bg_mov_chitti_babu)"/>
+    <circle cx="150" cy="176" r="142" fill="url(#glow_mov_chitti_babu)"/>
+    
+        <g opacity="0.16" stroke="#fbbf24" stroke-width="1.2">
+          <line x1="150" y1="180" x2="20" y2="20"/>
+          <line x1="150" y1="180" x2="150" y2="10"/>
+          <line x1="150" y1="180" x2="280" y2="20"/>
+          <line x1="150" y1="180" x2="10" y2="180"/>
+          <line x1="150" y1="180" x2="290" y2="180"/>
+        </g>
+    
+    <circle cx="230" cy="82" r="20" fill="none" stroke="#fbbf24" stroke-width="2"/>
+    <path d="M216 82 L244 82 M230 68 L230 96 M220 72 L240 92" stroke="#fef08a" stroke-width="1.5"/>
+    <path d="M44 104 Q72 94 100 104" fill="none" stroke="#fbbf24" stroke-width="2" opacity="0.6"/>
+    
+    
+        <path d="M56 392 C60 286 96 254 150 254 C204 254 240 286 244 392 Z" fill="#9a3412"/>
+        <path d="M84 392 C92 312 118 282 150 282 C182 282 208 312 216 392 Z" fill="#facc15" opacity="0.28"/>
+        <path d="M112 256 L150 296 L188 256" fill="none" stroke="#fbbf24" stroke-width="2.4"/>
+    <rect x="137" y="216" width="26" height="44" rx="10" fill="#c3865c"/>
+    <ellipse cx="150" cy="184" rx="28" ry="34" fill="#c3865c"/>
+    <path d="M118 184 Q118 134 150 134 Q182 134 182 184 L175 204 Q172 162 150 158 Q128 162 125 204 Z" fill="#1b1d26"/>
+    <path d="M136 184 L142 184 M158 184 L164 184" stroke="#1e293b" stroke-width="2" stroke-linecap="round" opacity="0.55"/>
+    <path d="M143 200 Q150 204 157 200" fill="none" stroke="#1e293b" stroke-width="1.6" stroke-linecap="round" opacity="0.45"/>
+    
+    <rect x="10" y="10" width="280" height="380" rx="12" fill="none" stroke="#fbbf24" stroke-opacity="0.32" stroke-width="1.2"/>
+    <circle cx="32" cy="34" r="4" fill="#fbbf24" opacity="0.6"/>
+  </g>
+</svg>

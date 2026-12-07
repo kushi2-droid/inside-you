@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 400" width="300" height="400" role="img" aria-label="Hermione Granger">
+  <defs>
+    <linearGradient id="bg_mov_hermione_granger" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#2e1029"/>
+      <stop offset="52%" stop-color="#581c3a"/>
+      <stop offset="100%" stop-color="#1b0917"/>
+    </linearGradient>
+    <radialGradient id="glow_mov_hermione_granger" cx="50%" cy="44%" r="48%">
+      <stop offset="0%" stop-color="#f59e0b" stop-opacity="0.34"/>
+      <stop offset="100%" stop-color="#f59e0b" stop-opacity="0"/>
+    </radialGradient>
+    <clipPath id="frame_mov_hermione_granger">
+      <rect x="0" y="0" width="300" height="400" rx="18"/>
+    </clipPath>
+  </defs>
+  <g clip-path="url(#frame_mov_hermione_granger)">
+    <rect width="300" height="400" fill="url(#bg_mov_hermione_granger)"/>
+    <circle cx="150" cy="176" r="142" fill="url(#glow_mov_hermione_granger)"/>
+    
+        <g opacity="0.2" fill="none" stroke="#f59e0b" stroke-width="1.3">
+          <path d="M52 380 L52 152 A98 98 0 0 1 248 152 L248 380"/>
+          <path d="M72 380 L72 158 A78 78 0 0 1 228 158 L228 380" stroke-dasharray="4 4"/>
+        </g>
+    
+    <path d="M198 78 Q218 70 232 82 Q246 70 266 78 L266 108 Q246 100 232 112 Q218 100 198 108 Z" fill="none" stroke="#f59e0b" stroke-width="2"/>
+    <path d="M232 82 L232 112" stroke="#fde68a" stroke-width="1.6"/>
+    <path d="M56 108 L76 62 Q86 68 78 90 Z" fill="#f59e0b" opacity="0.7"/>
+    
+    
+          <path d="M68 392 C72 296 104 260 150 260 C196 260 228 296 232 392 Z" fill="#3f1d28"/>
+          <path d="M122 262 L150 318 L178 262" fill="#b45309" opacity="0.5"/>
+          <path d="M124 262 L150 294 L176 262" fill="none" stroke="#f59e0b" stroke-width="1.8"/>
+    <rect x="137" y="216" width="26" height="44" rx="10" fill="#e8c2ab"/>
+    <ellipse cx="150" cy="184" rx="28" ry="34" fill="#e8c2ab"/>
+    <path d="M120 178 Q120 138 150 136 Q180 138 180 178 Q168 156 150 156 Q132 156 120 178 Z" fill="#1b1d26"/>
+    <path d="M136 184 L142 184 M158 184 L164 184" stroke="#1e293b" stroke-width="2" stroke-linecap="round" opacity="0.55"/>
+    <path d="M143 200 Q150 204 157 200" fill="none" stroke="#1e293b" stroke-width="1.6" stroke-linecap="round" opacity="0.45"/>
+    
+    <rect x="10" y="10" width="280" height="380" rx="12" fill="none" stroke="#f59e0b" stroke-opacity="0.32" stroke-width="1.2"/>
+    <circle cx="32" cy="34" r="4" fill="#f59e0b" opacity="0.6"/>
+  </g>
+</svg>

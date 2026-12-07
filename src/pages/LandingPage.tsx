@@ -15,6 +15,7 @@ import {
   Users,
 } from 'lucide-react'
 import { DIMENSIONS } from '../data/dimensions.ts'
+import { ALL_CHARACTERS } from '../data/characterMirror/index.ts'
 import { UserDashboardSection } from '../components/UserDashboardSection.tsx'
 import { useAssessment } from '../context/useAssessment.ts'
 import type { DimensionId } from '../types/assessment.ts'
@@ -518,8 +519,8 @@ export function LandingPage() {
               </h3>
               <p className="mt-2 max-w-2xl text-sm leading-relaxed text-[var(--text-secondary)]">
                 Discover the fictional characters, superheroes and mythological figures whose
-                personalities share similarities with yours. Compare patterns across 36 curated
-                portraits in Movies, Superheroes, and Hindu Mythology.
+                personalities share similarities with yours. Compare patterns across{' '}
+                {ALL_CHARACTERS.length} curated portraits in Movies, Superheroes, and Hindu Mythology.
               </p>
             </div>
             <div className="flex flex-wrap items-center gap-3 md:col-span-4 md:justify-end">

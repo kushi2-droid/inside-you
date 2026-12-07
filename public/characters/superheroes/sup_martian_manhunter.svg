@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 400" width="300" height="400" role="img" aria-label="Martian Manhunter (J'onn J'onzz)">
+  <defs>
+    <linearGradient id="bg_sup_martian_manhunter" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#064e3b"/>
+      <stop offset="52%" stop-color="#0e7490"/>
+      <stop offset="100%" stop-color="#03271e"/>
+    </linearGradient>
+    <radialGradient id="glow_sup_martian_manhunter" cx="50%" cy="44%" r="48%">
+      <stop offset="0%" stop-color="#ef4444" stop-opacity="0.34"/>
+      <stop offset="100%" stop-color="#ef4444" stop-opacity="0"/>
+    </radialGradient>
+    <clipPath id="frame_sup_martian_manhunter">
+      <rect x="0" y="0" width="300" height="400" rx="18"/>
+    </clipPath>
+  </defs>
+  <g clip-path="url(#frame_sup_martian_manhunter)">
+    <rect width="300" height="400" fill="url(#bg_sup_martian_manhunter)"/>
+    <circle cx="150" cy="176" r="142" fill="url(#glow_sup_martian_manhunter)"/>
+    
+        <g opacity="0.22" fill="none" stroke="#6ee7b7" stroke-width="1.8">
+          <path d="M0 120 Q80 80 150 124 T300 112"/>
+          <path d="M0 154 Q100 110 180 154 T300 140"/>
+          <path d="M0 280 Q95 245 190 278 T300 264"/>
+        </g>
+    
+    <circle cx="230" cy="84" r="21" fill="none" stroke="#ef4444" stroke-width="2"/>
+    <path d="M210 74 L250 94 M250 74 L210 94" stroke="#6ee7b7" stroke-width="2.2" stroke-linecap="round"/>
+    
+    
+          <path d="M62 392 C66 292 98 258 150 258 C202 258 234 292 238 392 Z" fill="#1e3a8a"/>
+          <path d="M98 262 Q150 322 202 262" fill="none" stroke="#ef4444" stroke-width="3.2"/>
+          <path d="M114 272 Q150 308 186 272" fill="none" stroke="#6ee7b7" stroke-width="1.6"/>
+    <rect x="137" y="216" width="26" height="44" rx="10" fill="#15803d"/>
+    <ellipse cx="150" cy="184" rx="28" ry="34" fill="#15803d"/>
+    <path d="M120 178 Q120 138 150 136 Q180 138 180 178 Q168 156 150 156 Q132 156 120 178 Z" fill="#1b1d26"/>
+    <path d="M136 184 L142 184 M158 184 L164 184" stroke="#1e293b" stroke-width="2" stroke-linecap="round" opacity="0.55"/>
+    <path d="M143 200 Q150 204 157 200" fill="none" stroke="#1e293b" stroke-width="1.6" stroke-linecap="round" opacity="0.45"/>
+    
+    <rect x="10" y="10" width="280" height="380" rx="12" fill="none" stroke="#ef4444" stroke-opacity="0.32" stroke-width="1.2"/>
+    <circle cx="32" cy="34" r="4" fill="#ef4444" opacity="0.6"/>
+  </g>
+</svg>

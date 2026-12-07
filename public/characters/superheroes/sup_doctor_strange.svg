@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 400" width="300" height="400" role="img" aria-label="Doctor Strange (Stephen Strange)">
+  <defs>
+    <linearGradient id="bg_sup_doctor_strange" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#1e1b4b"/>
+      <stop offset="52%" stop-color="#4c1d95"/>
+      <stop offset="100%" stop-color="#0f0a2b"/>
+    </linearGradient>
+    <radialGradient id="glow_sup_doctor_strange" cx="50%" cy="44%" r="48%">
+      <stop offset="0%" stop-color="#f97316" stop-opacity="0.34"/>
+      <stop offset="100%" stop-color="#f97316" stop-opacity="0"/>
+    </radialGradient>
+    <clipPath id="frame_sup_doctor_strange">
+      <rect x="0" y="0" width="300" height="400" rx="18"/>
+    </clipPath>
+  </defs>
+  <g clip-path="url(#frame_sup_doctor_strange)">
+    <rect width="300" height="400" fill="url(#bg_sup_doctor_strange)"/>
+    <circle cx="150" cy="176" r="142" fill="url(#glow_sup_doctor_strange)"/>
+    
+        <g opacity="0.2" fill="none" stroke="#f97316">
+          <circle cx="150" cy="180" r="88" stroke-width="1.2"/>
+          <circle cx="150" cy="180" r="68" stroke-width="1" stroke-dasharray="3 3"/>
+          <polygon points="150,86 218,150 192,238 108,238 82,150" stroke-width="1"/>
+          <polygon points="150,274 82,210 108,122 192,122 218,210" stroke-width="0.9"/>
+        </g>
+    
+    <circle cx="230" cy="84" r="24" fill="none" stroke="#f97316" stroke-width="1.6" stroke-dasharray="4 3"/>
+    <rect x="213" y="67" width="34" height="34" transform="rotate(45 230 84)" fill="none" stroke="#fde047" stroke-width="1.4"/>
+    <path d="M214 84 Q230 72 246 84 Q230 96 214 84 Z" fill="none" stroke="#f97316" stroke-width="2"/>
+    
+    
+          <path d="M62 392 C66 292 98 258 150 258 C202 258 234 292 238 392 Z" fill="#1e3a8a"/>
+          <path d="M98 262 Q150 322 202 262" fill="none" stroke="#f97316" stroke-width="3.2"/>
+          <path d="M114 272 Q150 308 186 272" fill="none" stroke="#fde047" stroke-width="1.6"/>
+    <rect x="137" y="216" width="26" height="44" rx="10" fill="#e3bba7"/>
+    <ellipse cx="150" cy="184" rx="28" ry="34" fill="#e3bba7"/>
+    <path d="M120 178 Q120 138 150 136 Q180 138 180 178 Q168 156 150 156 Q132 156 120 178 Z" fill="#1b1d26"/>
+    <path d="M136 184 L142 184 M158 184 L164 184" stroke="#1e293b" stroke-width="2" stroke-linecap="round" opacity="0.55"/>
+    <path d="M143 200 Q150 204 157 200" fill="none" stroke="#1e293b" stroke-width="1.6" stroke-linecap="round" opacity="0.45"/>
+    
+    <rect x="10" y="10" width="280" height="380" rx="12" fill="none" stroke="#f97316" stroke-opacity="0.32" stroke-width="1.2"/>
+    <circle cx="32" cy="34" r="4" fill="#f97316" opacity="0.6"/>
+  </g>
+</svg>

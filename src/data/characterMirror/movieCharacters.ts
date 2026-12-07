@@ -1,12 +1,19 @@
-import type { CharacterProfile } from './characterTypes.ts'
+import { createCharacterImageMeta, type CharacterProfile } from './characterTypes.ts'
+import { MOVIE_CHARACTERS_EXPANDED } from './movieCharactersExpanded.ts'
 
-export const MOVIE_CHARACTERS: CharacterProfile[] = [
+const BASE_MOVIE_CHARACTERS: CharacterProfile[] = [
   {
     id: 'mov_rancho',
     name: 'Rancho (Phunsukh Wangdu)',
     category: 'movies',
     universe: '3 Idiots (2009)',
     subRegion: 'Hindi Cinema',
+    ...createCharacterImageMeta(
+      'mov_rancho',
+      'Rancho (Phunsukh Wangdu)',
+      'movies',
+      'a sunlit blackboard arc, schematic paper-plane silhouette, and glowing bulb emblem',
+    ),
     shortIntro:
       'An inventive engineering student who treats understanding as joyful play rather than a race for grades.',
     personalityDescription:
@@ -84,6 +91,12 @@ export const MOVIE_CHARACTERS: CharacterProfile[] = [
     category: 'movies',
     universe: 'Baahubali: The Beginning & The Conclusion',
     subRegion: 'Telugu / Indian Cinema',
+    ...createCharacterImageMeta(
+      'mov_amarendra_bahubali',
+      'Amarendra Bahubali',
+      'movies',
+      'a sandstone palace colonnade, golden shield crest, and proud crown silhouette',
+    ),
     shortIntro:
       'A principled warrior-prince whose authority stems from empathy, shared trust, and moral courage.',
     personalityDescription:
@@ -161,6 +174,12 @@ export const MOVIE_CHARACTERS: CharacterProfile[] = [
     category: 'movies',
     universe: 'Baahubali: The Beginning & The Conclusion',
     subRegion: 'Telugu / Indian Cinema',
+    ...createCharacterImageMeta(
+      'mov_mahendra_bahubali',
+      'Mahendra Bahubali (Sivudu)',
+      'movies',
+      'towering mist-veiled waterfall cliffs, rising crescent dawn, and bold climber silhouette',
+    ),
     shortIntro:
       'An instinctive explorer driven by tangible curiosity, relentless daring, and visceral loyalty.',
     personalityDescription:
@@ -238,6 +257,12 @@ export const MOVIE_CHARACTERS: CharacterProfile[] = [
     category: 'movies',
     universe: 'RRR (2022)',
     subRegion: 'Telugu Cinema',
+    ...createCharacterImageMeta(
+      'mov_sitarama_raju',
+      'Alluri Sitarama Raju',
+      'movies',
+      'deep ember fire-and-water contrast, stoic archer outline, and longbow crescent',
+    ),
     shortIntro:
       'A stoic long-horizon strategist who locks intense emotion behind patient, solitary discipline.',
     personalityDescription:
@@ -314,6 +339,12 @@ export const MOVIE_CHARACTERS: CharacterProfile[] = [
     category: 'movies',
     universe: 'Queen (2013)',
     subRegion: 'Hindi Cinema',
+    ...createCharacterImageMeta(
+      'mov_rani_mehra',
+      'Rani Mehra',
+      'movies',
+      'a warm twilight city arch, compass motif, and solo traveler silhouette in quiet stride',
+    ),
     shortIntro:
       'A sheltered planner who turns unexpected disruption into quiet, grounded self-discovery.',
     personalityDescription:
@@ -390,6 +421,12 @@ export const MOVIE_CHARACTERS: CharacterProfile[] = [
     category: 'movies',
     universe: 'Munna Bhai M.B.B.S. (2003)',
     subRegion: 'Hindi Cinema',
+    ...createCharacterImageMeta(
+      'mov_munna_bhai',
+      'Munna Bhai (Murli Prasad Sharma)',
+      'movies',
+      'vibrant marigold warmth, stethoscope arc, and friendly upbeat street silhouette',
+    ),
     shortIntro:
       'An expansive, street-smart connector who trusts immediate human warmth over institutional jargon.',
     personalityDescription:
@@ -466,6 +503,12 @@ export const MOVIE_CHARACTERS: CharacterProfile[] = [
     category: 'movies',
     universe: 'Sherlock / Classic Detective Cinema',
     subRegion: 'International Cinema',
+    ...createCharacterImageMeta(
+      'mov_sherlock_holmes',
+      'Sherlock Holmes',
+      'movies',
+      'London fog arches, magnifying lens halo, and sharp trench-coat profile',
+    ),
     shortIntro:
       'An incisive, solitary pattern-seeker who dissects puzzles systematically while guarding emotional closeness.',
     personalityDescription:
@@ -542,6 +585,12 @@ export const MOVIE_CHARACTERS: CharacterProfile[] = [
     category: 'movies',
     universe: 'Harry Potter Film Series',
     subRegion: 'International Cinema',
+    ...createCharacterImageMeta(
+      'mov_hermione_granger',
+      'Hermione Granger',
+      'movies',
+      'starlit archive shelves, glowing hourglass astrolabe, and scholar quill silhouette',
+    ),
     shortIntro:
       'A conscientious planner who prepares thoroughly for contingencies while defending friends fiercely.',
     personalityDescription:
@@ -618,6 +667,12 @@ export const MOVIE_CHARACTERS: CharacterProfile[] = [
     category: 'movies',
     universe: 'Forrest Gump (1994)',
     subRegion: 'International Cinema',
+    ...createCharacterImageMeta(
+      'mov_forrest_gump',
+      'Forrest Gump',
+      'movies',
+      'an open highway horizon, drifting white feather emblem, and quiet bench silhouette',
+    ),
     shortIntro:
       'An unhurried, concrete realist whose quiet persistence and open loyalty remain steady across decades.',
     personalityDescription:
@@ -694,6 +749,12 @@ export const MOVIE_CHARACTERS: CharacterProfile[] = [
     category: 'movies',
     universe: 'Rocky Film Series',
     subRegion: 'International Cinema',
+    ...createCharacterImageMeta(
+      'mov_rocky_balboa',
+      'Rocky Balboa',
+      'movies',
+      'dawn stone steps overlooking a muted skyline and determined boxer silhouette',
+    ),
     shortIntro:
       'A concrete, enduring fighter who measures victory by self-respect and absorbing pressure without breaking.',
     personalityDescription:
@@ -770,6 +831,12 @@ export const MOVIE_CHARACTERS: CharacterProfile[] = [
     category: 'movies',
     universe: 'Yeh Jawaani Hai Deewani (2013)',
     subRegion: 'Hindi Cinema',
+    ...createCharacterImageMeta(
+      'mov_naina_talwar',
+      'Naina Talwar',
+      'movies',
+      'snowlit mountain horizon, crisp spectacles outline, and calm reflective journal motif',
+    ),
     shortIntro:
       'A thoughtful, conscientious observer who prefers predictable mastery yet learns balanced spontaneity.',
     personalityDescription:
@@ -846,6 +913,12 @@ export const MOVIE_CHARACTERS: CharacterProfile[] = [
     category: 'movies',
     universe: 'Tamasha (2015)',
     subRegion: 'Hindi Cinema',
+    ...createCharacterImageMeta(
+      'mov_ved_vardhan',
+      'Ved Vardhan Sahni',
+      'movies',
+      'stage curtain split between monochrome routine lines and warm theatrical gold rays',
+    ),
     shortIntro:
       'An imaginative spirit split between external routine compliance and vivid expressive authenticity.',
     personalityDescription:
@@ -916,4 +989,9 @@ export const MOVIE_CHARACTERS: CharacterProfile[] = [
     ],
     sourceNotes: 'Imtiaz Ali film characterization (Tamasha).',
   },
+]
+
+export const MOVIE_CHARACTERS: CharacterProfile[] = [
+  ...BASE_MOVIE_CHARACTERS,
+  ...MOVIE_CHARACTERS_EXPANDED,
 ]

@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 400" width="300" height="400" role="img" aria-label="Naina Talwar">
+  <defs>
+    <linearGradient id="bg_mov_naina_talwar" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#064e3b"/>
+      <stop offset="52%" stop-color="#0f766e"/>
+      <stop offset="100%" stop-color="#042f2e"/>
+    </linearGradient>
+    <radialGradient id="glow_mov_naina_talwar" cx="50%" cy="44%" r="48%">
+      <stop offset="0%" stop-color="#5eead4" stop-opacity="0.34"/>
+      <stop offset="100%" stop-color="#5eead4" stop-opacity="0"/>
+    </radialGradient>
+    <clipPath id="frame_mov_naina_talwar">
+      <rect x="0" y="0" width="300" height="400" rx="18"/>
+    </clipPath>
+  </defs>
+  <g clip-path="url(#frame_mov_naina_talwar)">
+    <rect width="300" height="400" fill="url(#bg_mov_naina_talwar)"/>
+    <circle cx="150" cy="176" r="142" fill="url(#glow_mov_naina_talwar)"/>
+    
+        <g opacity="0.24" fill="#ccfbf1">
+          <path d="M0 320 Q75 268 150 302 T300 286 L300 400 L0 400 Z"/>
+          <path d="M0 348 Q95 312 180 342 T300 326 L300 400 L0 400 Z" opacity="0.6"/>
+        </g>
+    
+    <rect x="206" y="72" width="48" height="34" rx="6" fill="none" stroke="#5eead4" stroke-width="2"/>
+    <circle cx="230" cy="89" r="9" fill="none" stroke="#ccfbf1" stroke-width="2"/>
+    <circle cx="245" cy="79" r="2.2" fill="#5eead4"/>
+    
+    
+          <path d="M68 392 C72 296 104 260 150 260 C196 260 228 296 232 392 Z" fill="#134e4a"/>
+          <path d="M122 262 L150 318 L178 262" fill="#2dd4bf" opacity="0.5"/>
+          <path d="M124 262 L150 294 L176 262" fill="none" stroke="#5eead4" stroke-width="1.8"/>
+    <rect x="137" y="216" width="26" height="44" rx="10" fill="#d8a37f"/>
+    <ellipse cx="150" cy="184" rx="28" ry="34" fill="#d8a37f"/>
+    <path d="M120 178 Q120 138 150 136 Q180 138 180 178 Q168 156 150 156 Q132 156 120 178 Z" fill="#1b1d26"/>
+    <path d="M136 184 L142 184 M158 184 L164 184" stroke="#1e293b" stroke-width="2" stroke-linecap="round" opacity="0.55"/>
+    <path d="M143 200 Q150 204 157 200" fill="none" stroke="#1e293b" stroke-width="1.6" stroke-linecap="round" opacity="0.45"/>
+    
+    <circle cx="136" cy="184" r="10" fill="none" stroke="#5eead4" stroke-width="2.2"/>
+    <circle cx="164" cy="184" r="10" fill="none" stroke="#5eead4" stroke-width="2.2"/>
+    <line x1="146" y1="184" x2="154" y2="184" stroke="#5eead4" stroke-width="2"/>
+    <rect x="10" y="10" width="280" height="380" rx="12" fill="none" stroke="#5eead4" stroke-opacity="0.32" stroke-width="1.2"/>
+    <circle cx="32" cy="34" r="4" fill="#5eead4" opacity="0.6"/>
+  </g>
+</svg>

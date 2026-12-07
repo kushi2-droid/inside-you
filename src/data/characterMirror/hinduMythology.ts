@@ -1,12 +1,19 @@
-import type { CharacterProfile } from './characterTypes.ts'
+import { createCharacterImageMeta, type CharacterProfile } from './characterTypes.ts'
+import { HINDU_MYTHOLOGY_EXPANDED } from './hinduMythologyExpanded.ts'
 
-export const HINDU_MYTHOLOGY_CHARACTERS: CharacterProfile[] = [
+const BASE_HINDU_MYTHOLOGY_CHARACTERS: CharacterProfile[] = [
   {
     id: 'myt_krishna',
     name: 'Sri Krishna (Epic Counsel Tradition)',
     category: 'mythology',
     universe: 'Mahabharata & Bhagavad Gita Tradition',
     subRegion: 'Itihasa & Philosophical Tradition',
+    ...createCharacterImageMeta(
+      'myt_krishna',
+      'Sri Krishna (Epic Counsel Tradition)',
+      'mythology',
+      'sapphire-blue twilight arch, serene peacock-feather crest, and traditional flute motif',
+    ),
     shortIntro:
       'As portrayed in epic narrative and philosophical counsel: serene discernment paired with joyful adaptability.',
     personalityDescription:
@@ -84,6 +91,12 @@ export const HINDU_MYTHOLOGY_CHARACTERS: CharacterProfile[] = [
     category: 'mythology',
     universe: 'Mahabharata',
     subRegion: 'Itihasa Tradition',
+    ...createCharacterImageMeta(
+      'myt_arjuna',
+      'Arjuna',
+      'mythology',
+      'golden-ochre dawn temple arch, Gandiva longbow curve, and radiant focus halo',
+    ),
     shortIntro:
       'A deeply conscientious, mastery-focused archer whose rigorous skill coexists with acute moral introspection.',
     personalityDescription:
@@ -161,6 +174,12 @@ export const HINDU_MYTHOLOGY_CHARACTERS: CharacterProfile[] = [
     category: 'mythology',
     universe: 'Mahabharata',
     subRegion: 'Itihasa & Regional Epic Literature',
+    ...createCharacterImageMeta(
+      'myt_karna',
+      'Karna',
+      'mythology',
+      'crimson solar-chariot wheel radiance, golden armor outline, and dusk horizon',
+    ),
     shortIntro:
       'A fiercely generous, proud warrior whose tragedy unfolds between personal honor and wounded belonging.',
     personalityDescription:
@@ -238,6 +257,12 @@ export const HINDU_MYTHOLOGY_CHARACTERS: CharacterProfile[] = [
     category: 'mythology',
     universe: 'Valmiki Ramayana & Classical Literature',
     subRegion: 'Ramayana Literary Tradition',
+    ...createCharacterImageMeta(
+      'myt_rama',
+      'Sri Rama (Literary Dharma Tradition)',
+      'mythology',
+      'serene emerald forest canopy, sacred arch symmetry, and calm bow-and-lotus crest',
+    ),
     shortIntro:
       'Emblematic in epic literature of steadfast word-keeping (`satya`), calm duty, and composed restraint.',
     personalityDescription:
@@ -314,6 +339,12 @@ export const HINDU_MYTHOLOGY_CHARACTERS: CharacterProfile[] = [
     category: 'mythology',
     universe: 'Valmiki Ramayana (Sundara Kanda Tradition)',
     subRegion: 'Ramayana & Bhakti Traditions',
+    ...createCharacterImageMeta(
+      'myt_hanuman',
+      'Hanuman',
+      'mythology',
+      'saffron-vermilion sunrise peak, stylized mace crest, and boundless mountain horizon',
+    ),
     shortIntro:
       'Fearless resourcefulness, calm adaptive intelligence, and humble service free of ego display.',
     personalityDescription:
@@ -391,6 +422,12 @@ export const HINDU_MYTHOLOGY_CHARACTERS: CharacterProfile[] = [
     category: 'mythology',
     universe: 'Mahabharata',
     subRegion: 'Itihasa Tradition',
+    ...createCharacterImageMeta(
+      'myt_bhishma',
+      'Bhishma',
+      'mythology',
+      'austere silver-ivory stone pillars and sacred river waves echoing unbroken vow',
+    ),
     shortIntro:
       'Towering disciplined continuity bound silently by lifelong oath—even when institutional duties grow agonizing.',
     personalityDescription:
@@ -467,6 +504,12 @@ export const HINDU_MYTHOLOGY_CHARACTERS: CharacterProfile[] = [
     category: 'mythology',
     universe: 'Mahabharata',
     subRegion: 'Itihasa Tradition',
+    ...createCharacterImageMeta(
+      'myt_yudhishthira',
+      'Yudhishthira',
+      'mythology',
+      'quiet parchment-gold equilibrium scales within a contemplative courtyard arch',
+    ),
     shortIntro:
       'A conscientious, ethical deliberator who searches tirelessly for non-violent fairness despite painful trade-offs.',
     personalityDescription:
@@ -543,6 +586,12 @@ export const HINDU_MYTHOLOGY_CHARACTERS: CharacterProfile[] = [
     category: 'mythology',
     universe: 'Mahabharata',
     subRegion: 'Itihasa Tradition',
+    ...createCharacterImageMeta(
+      'myt_draupadi',
+      'Draupadi',
+      'mythology',
+      'sacred ember-flame lotus crest rising boldly inside classical assembly pillars',
+    ),
     shortIntro:
       'An incisive, fiercely candid voice who refuses quiet compromise when dignity and fairness are violated.',
     personalityDescription:
@@ -619,6 +668,12 @@ export const HINDU_MYTHOLOGY_CHARACTERS: CharacterProfile[] = [
     category: 'mythology',
     universe: 'Mahabharata (Vidura Niti Tradition)',
     subRegion: 'Itihasa & Wisdom Literature',
+    ...createCharacterImageMeta(
+      'myt_vidura',
+      'Vidura',
+      'mythology',
+      'calm deep-teal oil lamp illumination over palm-leaf wisdom scrolls',
+    ),
     shortIntro:
       'A quietly lucid counselor whose calm realism and uncorrupted discernment outlast turbulent courts.',
     personalityDescription:
@@ -695,6 +750,12 @@ export const HINDU_MYTHOLOGY_CHARACTERS: CharacterProfile[] = [
     category: 'mythology',
     universe: 'Mahabharata',
     subRegion: 'Itihasa Tradition',
+    ...createCharacterImageMeta(
+      'myt_kunti',
+      'Kunti',
+      'mythology',
+      'soft dusk indigo forest archway, steady earthen diya flame, and dignified shawl silhouette',
+    ),
     shortIntro:
       'An enduring, silently strategic matriarch who absorbs hardship steadily to hold a fractured family together.',
     personalityDescription:
@@ -770,6 +831,12 @@ export const HINDU_MYTHOLOGY_CHARACTERS: CharacterProfile[] = [
     category: 'mythology',
     universe: 'Valmiki Ramayana',
     subRegion: 'Ramayana Literary Tradition',
+    ...createCharacterImageMeta(
+      'myt_lakshmana',
+      'Lakshmana',
+      'mythology',
+      'starlit forest perimeter watchtower, twin protective arrows, and firm sentinel silhouette',
+    ),
     shortIntro:
       'Immediate practical loyalty, fierce protective alertness, and unfiltered directness over cautious delay.',
     personalityDescription:
@@ -846,6 +913,12 @@ export const HINDU_MYTHOLOGY_CHARACTERS: CharacterProfile[] = [
     category: 'mythology',
     universe: 'Valmiki & Classical Ramayana Literature',
     subRegion: 'Ramayana Literary Tradition',
+    ...createCharacterImageMeta(
+      'myt_ravana',
+      'Ravana (Epic Scholar-King Archetype)',
+      'mythology',
+      'gilded citadel silhouette, classical rudra-veena strings, and tenfold symmetry geometry',
+    ),
     shortIntro:
       'In epic literature, towering intellectual ambition and artistic mastery shadowed by rigid unchecked pride.',
     personalityDescription:
@@ -917,4 +990,9 @@ export const HINDU_MYTHOLOGY_CHARACTERS: CharacterProfile[] = [
     sourceNotes:
       'Classical literary study from Valmiki Ramayana and Indian dramatic traditions (tragic hubris study, never demeaning regional cultural readings).',
   },
+]
+
+export const HINDU_MYTHOLOGY_CHARACTERS: CharacterProfile[] = [
+  ...BASE_HINDU_MYTHOLOGY_CHARACTERS,
+  ...HINDU_MYTHOLOGY_EXPANDED,
 ]

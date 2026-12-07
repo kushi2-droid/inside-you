@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 400" width="300" height="400" role="img" aria-label="Vidura">
+  <defs>
+    <linearGradient id="bg_myt_vidura" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#1c1917"/>
+      <stop offset="52%" stop-color="#57534e"/>
+      <stop offset="100%" stop-color="#0c0a09"/>
+    </linearGradient>
+    <radialGradient id="glow_myt_vidura" cx="50%" cy="44%" r="48%">
+      <stop offset="0%" stop-color="#f59e0b" stop-opacity="0.34"/>
+      <stop offset="100%" stop-color="#f59e0b" stop-opacity="0"/>
+    </radialGradient>
+    <clipPath id="frame_myt_vidura">
+      <rect x="0" y="0" width="300" height="400" rx="18"/>
+    </clipPath>
+  </defs>
+  <g clip-path="url(#frame_myt_vidura)">
+    <rect width="300" height="400" fill="url(#bg_myt_vidura)"/>
+    <circle cx="150" cy="176" r="142" fill="url(#glow_myt_vidura)"/>
+    
+        <g opacity="0.2" fill="none" stroke="#f59e0b" stroke-width="1.3">
+          <path d="M52 380 L52 152 A98 98 0 0 1 248 152 L248 380"/>
+          <path d="M72 380 L72 158 A78 78 0 0 1 228 158 L228 380" stroke-dasharray="4 4"/>
+        </g>
+    
+    <path d="M212 96 L248 96 L242 108 L218 108 Z" fill="none" stroke="#f59e0b" stroke-width="2"/>
+    <path d="M230 68 C236 78 236 88 230 94 C224 88 224 78 230 68 Z" fill="#fef3c7"/>
+    
+    
+          <path d="M68 392 C72 296 104 260 150 260 C196 260 228 296 232 392 Z" fill="#78716c"/>
+          <path d="M122 262 L150 318 L178 262" fill="#f59e0b" opacity="0.5"/>
+          <path d="M124 262 L150 294 L176 262" fill="none" stroke="#f59e0b" stroke-width="1.8"/>
+    <rect x="137" y="216" width="26" height="44" rx="10" fill="#cfa07b"/>
+    <ellipse cx="150" cy="184" rx="28" ry="34" fill="#cfa07b"/>
+    <path d="M118 184 Q118 134 150 134 Q182 134 182 184 L175 204 Q172 162 150 158 Q128 162 125 204 Z" fill="#1b1d26"/>
+    <path d="M136 184 L142 184 M158 184 L164 184" stroke="#1e293b" stroke-width="2" stroke-linecap="round" opacity="0.55"/>
+    <path d="M143 200 Q150 204 157 200" fill="none" stroke="#1e293b" stroke-width="1.6" stroke-linecap="round" opacity="0.45"/>
+    
+    <rect x="10" y="10" width="280" height="380" rx="12" fill="none" stroke="#f59e0b" stroke-opacity="0.32" stroke-width="1.2"/>
+    <circle cx="32" cy="34" r="4" fill="#f59e0b" opacity="0.6"/>
+  </g>
+</svg>

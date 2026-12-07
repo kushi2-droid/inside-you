@@ -1,12 +1,19 @@
-import type { CharacterProfile } from './characterTypes.ts'
+import { createCharacterImageMeta, type CharacterProfile } from './characterTypes.ts'
+import { SUPERHERO_CHARACTERS_EXPANDED } from './superheroesExpanded.ts'
 
-export const SUPERHERO_CHARACTERS: CharacterProfile[] = [
+const BASE_SUPERHERO_CHARACTERS: CharacterProfile[] = [
   {
     id: 'sup_spiderman',
     name: 'Spider-Man (Peter Parker)',
     category: 'superheroes',
     universe: 'Marvel Universe',
     subRegion: 'Marvel',
+    ...createCharacterImageMeta(
+      'sup_spiderman',
+      'Spider-Man (Peter Parker)',
+      'superheroes',
+      'crimson and midnight geometric web symmetry with agile rooftop silhouette',
+    ),
     shortIntro:
       'An agile, self-critical problem-solver balancing scientific curiosity with deep personal responsibility.',
     personalityDescription:
@@ -83,6 +90,12 @@ export const SUPERHERO_CHARACTERS: CharacterProfile[] = [
     category: 'superheroes',
     universe: 'Marvel Universe',
     subRegion: 'Marvel',
+    ...createCharacterImageMeta(
+      'sup_ironman',
+      'Iron Man (Tony Stark)',
+      'superheroes',
+      'ruby and metallic-gold armored visor lines with glowing cyan triangular core',
+    ),
     shortIntro:
       'A visionary inventor who leaps ahead into bold prototypes before slowing down to check fallout.',
     personalityDescription:
@@ -159,6 +172,12 @@ export const SUPERHERO_CHARACTERS: CharacterProfile[] = [
     category: 'superheroes',
     universe: 'Marvel Universe',
     subRegion: 'Marvel',
+    ...createCharacterImageMeta(
+      'sup_captain_america',
+      'Captain America (Steve Rogers)',
+      'superheroes',
+      'cobalt, ivory, and crimson concentric shield rings anchored by a crisp star crest',
+    ),
     shortIntro:
       'A principled standard-bearer whose unwavering internal compass rallies shared courage under pressure.',
     personalityDescription:
@@ -235,6 +254,12 @@ export const SUPERHERO_CHARACTERS: CharacterProfile[] = [
     category: 'superheroes',
     universe: 'DC Universe',
     subRegion: 'DC',
+    ...createCharacterImageMeta(
+      'sup_batman',
+      'Batman (Bruce Wayne)',
+      'superheroes',
+      'obsidian gothic skyline horizon, crescent moon halo, and sharp winged cowl outline',
+    ),
     shortIntro:
       'A solitary contingency architect driven by methodical preparation, guarded vigilance, and enduring vow.',
     personalityDescription:
@@ -311,6 +336,12 @@ export const SUPERHERO_CHARACTERS: CharacterProfile[] = [
     category: 'superheroes',
     universe: 'DC Universe',
     subRegion: 'DC',
+    ...createCharacterImageMeta(
+      'sup_superman',
+      'Superman (Clark Kent)',
+      'superheroes',
+      'sunrise amber clouds behind azure sky and stylized geometric diamond emblem',
+    ),
     shortIntro:
       'A deeply regulated, humble listener whose gentleness and steady optimism come from rural rootedness.',
     personalityDescription:
@@ -387,6 +418,12 @@ export const SUPERHERO_CHARACTERS: CharacterProfile[] = [
     category: 'superheroes',
     universe: 'Marvel Universe',
     subRegion: 'Marvel',
+    ...createCharacterImageMeta(
+      'sup_doctor_strange',
+      'Doctor Strange (Stephen Strange)',
+      'superheroes',
+      'mystic gold sacred geometry rings and high-collared crimson sanctum silhouette',
+    ),
     shortIntro:
       'A brilliant, exacting scholar forced out of rigid control into cosmic conceptual mastery.',
     personalityDescription:
@@ -463,6 +500,12 @@ export const SUPERHERO_CHARACTERS: CharacterProfile[] = [
     category: 'superheroes',
     universe: 'Marvel Universe',
     subRegion: 'Marvel',
+    ...createCharacterImageMeta(
+      'sup_black_panther',
+      "Black Panther (T'Challa)",
+      'superheroes',
+      'luminous violet kinetic circuitry over obsidian vibranium collar geometry',
+    ),
     shortIntro:
       'A poised diplomat-strategist balancing ancient stewardship with calm, transparent modernization.',
     personalityDescription:
@@ -539,6 +582,12 @@ export const SUPERHERO_CHARACTERS: CharacterProfile[] = [
     category: 'superheroes',
     universe: 'DC Universe',
     subRegion: 'DC',
+    ...createCharacterImageMeta(
+      'sup_wonder_woman',
+      'Wonder Woman (Diana Prince)',
+      'superheroes',
+      'golden tiara star crest, warm royal crimson, and classical winged brass emblem',
+    ),
     shortIntro:
       'An earnest, courageous diplomat combining compassionate optimism with direct moral action.',
     personalityDescription:
@@ -615,6 +664,12 @@ export const SUPERHERO_CHARACTERS: CharacterProfile[] = [
     category: 'superheroes',
     universe: 'DC Universe',
     subRegion: 'DC',
+    ...createCharacterImageMeta(
+      'sup_flash',
+      'The Flash (Barry Allen)',
+      'superheroes',
+      'scarlet motion trails framing a crisp amber lightning-bolt crest',
+    ),
     shortIntro:
       'An enthusiastic, quick-moving optimist who leaps into chaos with warmth, humor, and genuine wonder.',
     personalityDescription:
@@ -691,6 +746,12 @@ export const SUPERHERO_CHARACTERS: CharacterProfile[] = [
     category: 'superheroes',
     universe: 'Marvel Universe',
     subRegion: 'Marvel',
+    ...createCharacterImageMeta(
+      'sup_daredevil',
+      'Daredevil (Matt Murdock)',
+      'superheroes',
+      'sonar acoustic ripple rings against deep oxblood crimson and rain-slick rooftops',
+    ),
     shortIntro:
       'A fiercely principled lawyer-vigilante torn between procedural trust and visceral inner intensity.',
     personalityDescription:
@@ -767,6 +828,12 @@ export const SUPERHERO_CHARACTERS: CharacterProfile[] = [
     category: 'superheroes',
     universe: 'Marvel Universe',
     subRegion: 'Marvel',
+    ...createCharacterImageMeta(
+      'sup_black_widow',
+      'Black Widow (Natasha Romanoff)',
+      'superheroes',
+      'sleek charcoal espionage framing and razor-sharp scarlet hourglass emblem',
+    ),
     shortIntro:
       'A poised, razor-adaptable realist who reads human motive swiftly and adapts cleanly in chaos.',
     personalityDescription:
@@ -843,6 +910,12 @@ export const SUPERHERO_CHARACTERS: CharacterProfile[] = [
     category: 'superheroes',
     universe: 'Marvel / X-Men Universe',
     subRegion: 'Marvel',
+    ...createCharacterImageMeta(
+      'sup_wolverine',
+      'Wolverine (Logan)',
+      'superheroes',
+      'amber-and-slate timberland horizon sliced cleanly by three metallic silver arcs',
+    ),
     shortIntro:
       'A fiercely autonomous realist who favors concrete grit and solitary boundaries over polished theory.',
     personalityDescription:
@@ -913,4 +986,9 @@ export const SUPERHERO_CHARACTERS: CharacterProfile[] = [
     ],
     sourceNotes: 'Logan / Wolverine X-Men comics and Logan (2017) characterization.',
   },
+]
+
+export const SUPERHERO_CHARACTERS: CharacterProfile[] = [
+  ...BASE_SUPERHERO_CHARACTERS,
+  ...SUPERHERO_CHARACTERS_EXPANDED,
 ]

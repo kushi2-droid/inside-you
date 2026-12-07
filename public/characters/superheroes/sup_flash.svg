@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 400" width="300" height="400" role="img" aria-label="The Flash (Barry Allen)">
+  <defs>
+    <linearGradient id="bg_sup_flash" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#450a0a"/>
+      <stop offset="52%" stop-color="#b91c1c"/>
+      <stop offset="100%" stop-color="#250505"/>
+    </linearGradient>
+    <radialGradient id="glow_sup_flash" cx="50%" cy="44%" r="48%">
+      <stop offset="0%" stop-color="#facc15" stop-opacity="0.34"/>
+      <stop offset="100%" stop-color="#facc15" stop-opacity="0"/>
+    </radialGradient>
+    <clipPath id="frame_sup_flash">
+      <rect x="0" y="0" width="300" height="400" rx="18"/>
+    </clipPath>
+  </defs>
+  <g clip-path="url(#frame_sup_flash)">
+    <rect width="300" height="400" fill="url(#bg_sup_flash)"/>
+    <circle cx="150" cy="176" r="142" fill="url(#glow_sup_flash)"/>
+    
+        <g opacity="0.16" stroke="#facc15" stroke-width="1.2">
+          <line x1="150" y1="180" x2="20" y2="20"/>
+          <line x1="150" y1="180" x2="150" y2="10"/>
+          <line x1="150" y1="180" x2="280" y2="20"/>
+          <line x1="150" y1="180" x2="10" y2="180"/>
+          <line x1="150" y1="180" x2="290" y2="180"/>
+        </g>
+    
+    <circle cx="230" cy="84" r="22" fill="none" stroke="#facc15" stroke-width="2"/>
+    <polygon points="234,62 218,86 229,86 224,108 243,82 232,82" fill="#fef9c3"/>
+    
+    
+          <path d="M68 392 C72 296 104 260 150 260 C196 260 228 296 232 392 Z" fill="#dc2626"/>
+          <path d="M122 262 L150 318 L178 262" fill="#facc15" opacity="0.5"/>
+          <path d="M124 262 L150 294 L176 262" fill="none" stroke="#facc15" stroke-width="1.8"/>
+    <rect x="137" y="216" width="26" height="44" rx="10" fill="#ecc4b0"/>
+    <ellipse cx="150" cy="184" rx="28" ry="34" fill="#ecc4b0"/>
+    <path d="M118 184 Q118 134 150 134 Q182 134 182 184 L175 204 Q172 162 150 158 Q128 162 125 204 Z" fill="#1b1d26"/>
+    <path d="M136 184 L142 184 M158 184 L164 184" stroke="#1e293b" stroke-width="2" stroke-linecap="round" opacity="0.55"/>
+    <path d="M143 200 Q150 204 157 200" fill="none" stroke="#1e293b" stroke-width="1.6" stroke-linecap="round" opacity="0.45"/>
+    
+    <rect x="10" y="10" width="280" height="380" rx="12" fill="none" stroke="#facc15" stroke-opacity="0.32" stroke-width="1.2"/>
+    <circle cx="32" cy="34" r="4" fill="#facc15" opacity="0.6"/>
+  </g>
+</svg>
