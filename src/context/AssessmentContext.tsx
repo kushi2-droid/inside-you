@@ -77,7 +77,7 @@ export function AssessmentProvider({ children }: { children: ReactNode }) {
     root.classList.add(theme)
     const metaTheme = document.querySelector('meta[name="theme-color"]')
     if (metaTheme) {
-      metaTheme.setAttribute('content', theme === 'dark' ? '#080b12' : '#f5f6fa')
+      metaTheme.setAttribute('content', theme === 'dark' ? '#10100f' : '#f5f2eb')
     }
     saveThemePreference(theme)
   }, [theme])

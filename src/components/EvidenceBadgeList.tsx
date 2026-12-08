@@ -29,11 +29,11 @@ export function EvidenceBadgeList({
       : undefined
 
   return (
-    <div className="mt-3">
+    <div className="mt-3.5">
       <div className="flex flex-wrap items-center gap-1.5">
-        <span className="inline-flex items-center gap-1 text-[10px] font-semibold uppercase tracking-wider text-[var(--text-muted)]">
+        <span className="inline-flex items-center gap-1 text-[10px] font-semibold uppercase tracking-[0.16em] text-[var(--text-muted)]">
           <FileText className="h-3 w-3" />
-          Evidence:
+          Basis:
         </span>
         {evidence.map((ref) => {
           const isOpen = selectedQId === ref.questionId
@@ -43,23 +43,24 @@ export function EvidenceBadgeList({
               type="button"
               onClick={() => setSelectedQId(isOpen ? null : ref.questionId)}
               title={`Inspect supporting evidence from Question ${ref.order}`}
-              className={`rounded-md border px-2 py-0.5 text-[11px] font-medium transition ${
+              className={`rounded-full border px-2.5 py-0.5 text-[11px] font-medium transition ${
                 isOpen
-                  ? 'border-[var(--accent-secondary)] bg-[var(--accent-secondary-soft)] text-[var(--accent-secondary)]'
-                  : 'border-[var(--border-subtle)] bg-[var(--bg-canvas)]/70 text-[var(--text-secondary)] hover:border-[var(--border-accent)] hover:text-[var(--text-primary)]'
+                  ? 'border-[var(--border-accent)] bg-[var(--accent-primary-soft)] text-[var(--accent-primary)]'
+                  : 'border-[var(--border-subtle)] bg-[var(--bg-inset)] text-[var(--text-secondary)] hover:border-[var(--border-accent)] hover:text-[var(--text-primary)]'
               }`}
             >
-              Q{ref.order} &middot; {DIMENSIONS_MAP[ref.dimensionId].shortName}
+              <span className="font-mono-num">Q{ref.order}</span> &middot;{' '}
+              {DIMENSIONS_MAP[ref.dimensionId].shortName}
             </button>
           )
         })}
       </div>
 
       {activeRef && (
-        <div className="no-print mt-2 rounded-xl border border-[var(--border-accent)] bg-[var(--bg-canvas)]/90 p-3 text-xs">
-          <div className="flex items-center justify-between gap-2 text-[11px] font-semibold text-[var(--accent-secondary)]">
+        <div className="no-print mt-2.5 rounded-2xl border border-[var(--border-accent)] bg-[var(--bg-inset)] p-3.5 text-xs">
+          <div className="flex items-center justify-between gap-2 text-[11px] font-semibold text-[var(--accent-primary)]">
             <span>
-              Question {activeRef.order} &bull; {DIMENSIONS_MAP[activeRef.dimensionId].name}
+              Prompt {activeRef.order} &bull; {DIMENSIONS_MAP[activeRef.dimensionId].name}
             </span>
             <button
               type="button"
@@ -69,13 +70,15 @@ export function EvidenceBadgeList({
               Close
             </button>
           </div>
-          <p className="mt-1 text-[var(--text-secondary)]">{activeRef.summaryCue}</p>
+          <p className="mt-1.5 leading-relaxed text-[var(--text-secondary)]">
+            {activeRef.summaryCue}
+          </p>
           {activeQuestion && !readOnly && (
-            <div className="mt-2 border-t border-[var(--border-subtle)] pt-2 text-[11px] text-[var(--text-muted)]">
-              <div>Prompt: “{activeQuestion.text}”</div>
+            <div className="mt-2.5 border-t border-[var(--border-subtle)] pt-2 text-[11px] text-[var(--text-muted)]">
+              <div className="italic">“{activeQuestion.text}”</div>
               {activeChoice && (
                 <div className="mt-1 text-[var(--text-primary)]">
-                  Your answer: <span className="font-medium">{activeChoice.label}</span>
+                  Your selection: <span className="font-medium">{activeChoice.label}</span>
                 </div>
               )}
             </div>

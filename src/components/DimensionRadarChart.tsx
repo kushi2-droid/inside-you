@@ -63,13 +63,16 @@ export function DimensionRadarChart({
     fullMark: 100,
   }))
 
-  const strokeGrid = theme === 'dark' ? 'rgba(255, 255, 255, 0.14)' : 'rgba(15, 23, 42, 0.14)'
-  const labelFill = theme === 'dark' ? '#cbd5e1' : '#334155'
-  const radarStroke = theme === 'dark' ? '#8e7df8' : '#6858d6'
-  const radarFill = theme === 'dark' ? 'rgba(142, 125, 248, 0.26)' : 'rgba(104, 88, 214, 0.20)'
-  const compareStroke = theme === 'dark' ? '#56cfe1' : '#0e8fa6'
-  const compareFill = theme === 'dark' ? 'rgba(86, 207, 225, 0.14)' : 'rgba(14, 143, 166, 0.12)'
-  const dotStroke = theme === 'dark' ? '#56cfe1' : '#0e8fa6'
+  const strokeGrid =
+    theme === 'dark' ? 'rgba(241, 237, 228, 0.13)' : 'rgba(22, 22, 20, 0.13)'
+  const labelFill = theme === 'dark' ? '#c8c2b7' : '#3e3a33'
+  const radarStroke = theme === 'dark' ? '#c7ad83' : '#8c6e42'
+  const radarFill =
+    theme === 'dark' ? 'rgba(199, 173, 131, 0.22)' : 'rgba(140, 110, 66, 0.18)'
+  const compareStroke = theme === 'dark' ? '#8b9a84' : '#4e6752'
+  const compareFill =
+    theme === 'dark' ? 'rgba(139, 154, 132, 0.14)' : 'rgba(78, 103, 82, 0.12)'
+  const dotFill = theme === 'dark' ? '#f1ede4' : '#171715'
 
   return (
     <div>
@@ -104,7 +107,7 @@ export function DimensionRadarChart({
               angle={67.5}
               domain={[0, 100]}
               tickCount={5}
-              tick={{ fill: theme === 'dark' ? '#64748b' : '#94a3b8', fontSize: 9 }}
+              tick={{ fill: theme === 'dark' ? '#78736a' : '#787368', fontSize: 9 }}
               axisLine={false}
             />
             {comparisonScoring && (
@@ -112,7 +115,7 @@ export function DimensionRadarChart({
                 name={comparisonLabel}
                 dataKey="comparisonScore"
                 stroke={compareStroke}
-                strokeWidth={2}
+                strokeWidth={1.8}
                 strokeDasharray="4 4"
                 fill={compareFill}
                 dot={{ r: 3, fill: compareStroke, strokeWidth: 0 }}
@@ -123,9 +126,9 @@ export function DimensionRadarChart({
               name="Current Profile"
               dataKey="score"
               stroke={radarStroke}
-              strokeWidth={2.2}
+              strokeWidth={2.1}
               fill={radarFill}
-              dot={{ r: 3.5, fill: dotStroke, strokeWidth: 0 }}
+              dot={{ r: 3.5, fill: dotFill, stroke: radarStroke, strokeWidth: 1.5 }}
               isAnimationActive={false}
             />
             <Tooltip
@@ -133,15 +136,15 @@ export function DimensionRadarChart({
                 if (!active || !payload || payload.length === 0) return null
                 const item = payload[0].payload as RadarDatum
                 return (
-                  <div className="rounded-xl border border-[var(--border-accent)] bg-[var(--bg-elevated)] px-3.5 py-2.5 text-xs shadow-lg">
-                    <div className="font-display font-semibold text-[var(--text-primary)]">
+                  <div className="editorial-elevated rounded-2xl border border-[var(--border-accent)] px-4 py-3 text-xs">
+                    <div className="font-display text-sm font-semibold text-[var(--text-primary)]">
                       {item.fullName}
                     </div>
-                    <div className="mt-1 text-[var(--accent-primary)]">
-                      Current: <span className="font-semibold">{item.score}</span> / 100
+                    <div className="mt-1 font-mono-num text-[var(--accent-primary)]">
+                      Profile: <span className="font-semibold">{item.score}</span> / 100
                     </div>
                     {typeof item.comparisonScore === 'number' && (
-                      <div className="mt-0.5 text-[var(--accent-secondary)]">
+                      <div className="mt-0.5 font-mono-num text-[var(--accent-secondary)]">
                         {comparisonLabel}:{' '}
                         <span className="font-semibold">{item.comparisonScore}</span> / 100
                       </div>

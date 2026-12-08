@@ -25,10 +25,11 @@ export class ErrorBoundary extends Component<{ children: ReactNode }, ErrorBound
       return (
         <div className="flex min-h-screen items-center justify-center bg-[var(--bg-canvas)] px-4">
           <div className="editorial-surface max-w-md rounded-3xl p-8 text-center">
-            <h1 className="font-display text-xl font-bold text-[var(--text-primary)]">
-              Something went wrong
+            <div className="atelier-label text-[var(--accent-primary)]">Notice</div>
+            <h1 className="font-display mt-2 text-2xl font-semibold text-[var(--text-primary)]">
+              Something interrupted this view
             </h1>
-            <p className="mt-2 text-sm text-[var(--text-secondary)]">
+            <p className="mt-2.5 text-sm leading-relaxed text-[var(--text-secondary)]">
               {this.state.message}
             </p>
             <button
@@ -37,7 +38,7 @@ export class ErrorBoundary extends Component<{ children: ReactNode }, ErrorBound
                 this.setState({ hasError: false, message: '' })
                 navigateTo('landing')
               }}
-              className="mt-6 rounded-xl bg-[var(--accent-primary)] px-5 py-2.5 text-sm font-semibold text-white"
+              className="btn-luxury-primary mt-6 rounded-full px-6 py-2.5 text-xs font-semibold tracking-wide"
             >
               Return Home
             </button>

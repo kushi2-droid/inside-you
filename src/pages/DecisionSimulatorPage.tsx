@@ -14,6 +14,7 @@ import { SessionLimitPicker } from '../components/SessionLimitPicker.tsx'
 import { DECISION_DILEMMAS } from '../data/decisionDilemmas.ts'
 import { DIMENSIONS_MAP } from '../data/dimensions.ts'
 import type { DimensionId, ModuleLimit } from '../types/assessment.ts'
+import { QUICK_TRANSITION } from '../utils/motion.ts'
 import { navigateTo } from '../utils/router.ts'
 import { loadSimulatorLimit, saveSimulatorLimit } from '../utils/storage.ts'
 
@@ -72,32 +73,32 @@ export function DecisionSimulatorPage() {
   return (
     <div className="ambient-backdrop">
       <div className="mx-auto max-w-6xl px-4 py-10 sm:px-6 sm:py-14">
-        {/* Studio Header */}
-        <section className="editorial-surface rounded-3xl p-6 sm:p-8">
+        {/* Header */}
+        <section className="editorial-elevated rounded-[2rem] border border-[var(--border-accent)] p-6 sm:p-9">
           <div className="flex flex-col justify-between gap-4 lg:flex-row lg:items-start">
             <div className="max-w-2xl">
-              <div className="inline-flex items-center gap-2 rounded-full border border-[var(--border-accent)] bg-[var(--accent-primary-soft)] px-3.5 py-1 text-[11px] font-semibold uppercase tracking-[0.14em] text-[var(--accent-primary)]">
+              <div className="atelier-label inline-flex items-center gap-2 rounded-full border border-[var(--border-accent)] bg-[var(--accent-primary-soft)] px-3.5 py-1 text-[var(--accent-primary)]">
                 <Compass className="h-3.5 w-3.5" />
-                Optional Scenario Studio
+                Scenario Studio
               </div>
-              <h1 className="font-display mt-3 text-3xl font-bold text-[var(--text-primary)]">
+              <h1 className="font-display mt-3.5 text-3xl font-semibold text-[var(--text-primary)] sm:text-4xl">
                 Decision Simulator
               </h1>
               <p className="mt-2 text-sm leading-relaxed text-[var(--text-secondary)]">
-                Choose a custom session length (5, 10, 15, or 20 dilemmas—much lighter than the
-                standard 50-question assessment) and test choices freely to watch which tendencies
-                and trade-offs emerge.
+                Select a 5, 10, 15, or 20-dilemma session and test differing responses freely to
+                observe real-world trade-offs and dimensional pulls without altering your scored
+                assessment.
               </p>
             </div>
 
-            <div className="flex flex-wrap items-center gap-2">
-              <div className="inline-flex rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-subtle)] p-1">
+            <div className="flex flex-wrap items-center gap-2.5">
+              <div className="inline-flex rounded-full border border-[var(--border-subtle)] bg-[var(--bg-inset)] p-1">
                 <button
                   type="button"
                   onClick={() => setViewMode('focused')}
-                  className={`inline-flex items-center gap-1.5 rounded-lg px-3 py-1.5 text-xs font-semibold transition ${
+                  className={`inline-flex items-center gap-1.5 rounded-full px-3.5 py-1.5 text-xs font-semibold transition ${
                     viewMode === 'focused'
-                      ? 'bg-[var(--accent-primary)] text-white'
+                      ? 'btn-luxury-primary'
                       : 'text-[var(--text-secondary)] hover:text-[var(--text-primary)]'
                   }`}
                 >
@@ -107,9 +108,9 @@ export function DecisionSimulatorPage() {
                 <button
                   type="button"
                   onClick={() => setViewMode('all')}
-                  className={`inline-flex items-center gap-1.5 rounded-lg px-3 py-1.5 text-xs font-semibold transition ${
+                  className={`inline-flex items-center gap-1.5 rounded-full px-3.5 py-1.5 text-xs font-semibold transition ${
                     viewMode === 'all'
-                      ? 'bg-[var(--accent-primary)] text-white'
+                      ? 'btn-luxury-primary'
                       : 'text-[var(--text-secondary)] hover:text-[var(--text-primary)]'
                   }`}
                 >
@@ -125,7 +126,7 @@ export function DecisionSimulatorPage() {
                     setSelectedByDilemma({})
                     setActiveIndex(0)
                   }}
-                  className="inline-flex items-center gap-1.5 rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-subtle)] px-3.5 py-2 text-xs font-medium text-[var(--text-secondary)] hover:border-rose-500/40 hover:text-rose-400"
+                  className="inline-flex items-center gap-1.5 rounded-full border border-[var(--tone-danger)]/40 bg-[var(--tone-danger-soft)] px-4 py-2 text-xs font-semibold text-[var(--tone-danger)] transition hover:opacity-90"
                 >
                   <RotateCcw className="h-3.5 w-3.5" />
                   Reset Choices
@@ -138,26 +139,26 @@ export function DecisionSimulatorPage() {
             <SessionLimitPicker value={limit} onChange={handleChangeLimit} unitLabel="dilemma" />
           </div>
 
-          <div className="mt-4 flex flex-col justify-between gap-3 rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-subtle)] px-4 py-3 text-xs text-[var(--text-secondary)] sm:flex-row sm:items-center">
+          <div className="mt-4 flex flex-col justify-between gap-3 rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-inset)] px-4.5 py-3.5 text-xs text-[var(--text-secondary)] sm:flex-row sm:items-center">
             <div className="flex items-start gap-2">
               <Info className="mt-0.5 h-4 w-4 shrink-0 text-[var(--accent-secondary)]" />
               <span>
-                <strong>Separate from scored assessment:</strong> Exploratory choices here never
-                modify your 50-question assessment scores.
+                <strong className="text-[var(--text-primary)]">
+                  Separate from scored assessment:
+                </strong>{' '}
+                Exploratory choices here never change your 50-question dossier.
               </span>
             </div>
-            <div className="shrink-0 font-semibold text-[var(--text-primary)]">
+            <div className="font-mono-num shrink-0 font-semibold text-[var(--text-primary)]">
               Explored {exploredInSession}/{activeDilemmas.length} ({progressPct}%)
             </div>
           </div>
         </section>
 
-        {/* Focused Two-Column Interactive Studio */}
+        {/* Focused Two-Column Studio */}
         {viewMode === 'focused' ? (
           <div className="mt-6 grid items-start gap-6 lg:grid-cols-12">
-            {/* Left: Dilemma Card + Step Strip */}
             <div className="space-y-4 lg:col-span-7">
-              {/* Quick Step Pill Strip */}
               <div className="editorial-surface rounded-2xl p-3.5">
                 <div className="flex flex-wrap items-center gap-1.5">
                   {activeDilemmas.map((item, idx) => {
@@ -169,12 +170,12 @@ export function DecisionSimulatorPage() {
                         type="button"
                         onClick={() => setActiveIndex(idx)}
                         aria-label={`Dilemma ${idx + 1}${explored ? ' (explored)' : ''}`}
-                        className={`flex h-7 min-w-[28px] items-center justify-center rounded-lg px-2 text-xs font-semibold transition ${
+                        className={`font-mono-num flex h-7 min-w-[28px] items-center justify-center rounded-lg px-2 text-xs font-semibold transition ${
                           current
-                            ? 'bg-[var(--accent-primary)] text-white'
+                            ? 'btn-luxury-primary'
                             : explored
                               ? 'border border-[var(--border-accent)] bg-[var(--accent-primary-soft)] text-[var(--text-primary)]'
-                              : 'border border-[var(--border-subtle)] bg-[var(--bg-subtle)] text-[var(--text-muted)] hover:text-[var(--text-primary)]'
+                              : 'border border-[var(--border-subtle)] bg-[var(--bg-inset)] text-[var(--text-muted)] hover:text-[var(--text-primary)]'
                         }`}
                       >
                         {idx + 1}
@@ -190,20 +191,20 @@ export function DecisionSimulatorPage() {
                   initial={{ opacity: 0, y: 8 }}
                   animate={{ opacity: 1, y: 0 }}
                   exit={{ opacity: 0, y: -6 }}
-                  transition={{ duration: 0.18 }}
+                  transition={QUICK_TRANSITION}
                   className="editorial-surface rounded-3xl p-6 sm:p-8"
                 >
                   <div className="flex flex-wrap items-center justify-between gap-2">
-                    <span className="rounded-full border border-[var(--border-subtle)] bg-[var(--bg-subtle)] px-3 py-0.5 text-[11px] font-medium text-[var(--accent-secondary)]">
+                    <span className="rounded-full border border-[var(--border-subtle)] bg-[var(--bg-inset)] px-3 py-1 text-[11px] font-medium text-[var(--accent-secondary)]">
                       Dilemma {boundedIndex + 1} of {activeDilemmas.length} &bull;{' '}
                       {currentDilemma.category}
                     </span>
                     <span className="text-[11px] text-[var(--text-muted)]">
-                      Click any option to inspect trade-offs
+                      Select any option to inspect trade-offs
                     </span>
                   </div>
 
-                  <h2 className="font-display mt-3 text-xl font-bold text-[var(--text-primary)] sm:text-2xl">
+                  <h2 className="font-display mt-3.5 text-2xl font-semibold text-[var(--text-primary)] sm:text-3xl">
                     {currentDilemma.title}
                   </h2>
                   <p className="mt-2.5 text-sm leading-relaxed text-[var(--text-secondary)]">
@@ -226,14 +227,14 @@ export function DecisionSimulatorPage() {
                           }
                           className={`flex w-full items-start gap-3.5 rounded-2xl border p-4 text-left transition ${
                             isSelected
-                              ? 'border-[var(--accent-primary)] bg-[var(--accent-primary-soft)]'
-                              : 'border-[var(--border-subtle)] bg-[var(--bg-subtle)] hover:border-[var(--border-accent)] hover:bg-[var(--bg-card-hover)]'
+                              ? 'border-[var(--border-accent)] bg-[var(--accent-primary-soft)]'
+                              : 'border-[var(--border-subtle)] bg-[var(--bg-inset)] hover:border-[var(--border-accent)] hover:bg-[var(--bg-card-hover)]'
                           }`}
                         >
                           <span
                             className={`mt-0.5 flex h-6 w-6 shrink-0 items-center justify-center rounded-full border text-xs font-semibold ${
                               isSelected
-                                ? 'border-[var(--accent-primary)] bg-[var(--accent-primary)] text-white'
+                                ? 'btn-luxury-primary border-transparent'
                                 : 'border-[var(--border-subtle)] text-[var(--text-muted)]'
                             }`}
                           >
@@ -252,10 +253,10 @@ export function DecisionSimulatorPage() {
                       type="button"
                       onClick={() => setActiveIndex((prev) => Math.max(0, prev - 1))}
                       disabled={boundedIndex === 0}
-                      className="inline-flex items-center gap-2 rounded-xl border border-[var(--border-subtle)] px-4 py-2 text-xs font-medium text-[var(--text-primary)] disabled:opacity-40"
+                      className="btn-luxury-secondary inline-flex items-center gap-2 rounded-full px-4 py-2 text-xs font-semibold disabled:opacity-40"
                     >
                       <ArrowLeft className="h-3.5 w-3.5" />
-                      Previous Dilemma
+                      Previous
                     </button>
 
                     <button
@@ -264,7 +265,7 @@ export function DecisionSimulatorPage() {
                         setActiveIndex((prev) => Math.min(activeDilemmas.length - 1, prev + 1))
                       }
                       disabled={boundedIndex >= activeDilemmas.length - 1}
-                      className="inline-flex items-center gap-2 rounded-xl bg-[var(--accent-primary)] px-4 py-2 text-xs font-semibold text-white transition hover:bg-[var(--accent-primary-strong)] disabled:opacity-40"
+                      className="btn-luxury-primary inline-flex items-center gap-2 rounded-full px-4.5 py-2 text-xs font-semibold disabled:opacity-40"
                     >
                       Next Dilemma
                       <ArrowRight className="h-3.5 w-3.5" />
@@ -274,10 +275,9 @@ export function DecisionSimulatorPage() {
               </AnimatePresence>
             </div>
 
-            {/* Right: Live Simulation Lens + Session Tally */}
             <aside className="space-y-5 lg:sticky lg:top-24 lg:col-span-5">
               <div className="editorial-surface rounded-3xl p-6">
-                <div className="flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-[var(--accent-secondary)]">
+                <div className="atelier-label flex items-center gap-2 text-[var(--accent-secondary)]">
                   <Sparkles className="h-3.5 w-3.5" />
                   Live Decision Lens
                 </div>
@@ -285,14 +285,14 @@ export function DecisionSimulatorPage() {
                 {activeChoice ? (
                   <div className="mt-4 space-y-4">
                     <div>
-                      <div className="text-[11px] font-semibold uppercase tracking-wider text-[var(--text-muted)]">
+                      <div className="atelier-label text-[var(--text-muted)]">
                         Tendencies Reflected
                       </div>
                       <div className="mt-2 flex flex-wrap gap-2">
                         {activeChoice.reflectedTendencies.map((t) => (
                           <span
                             key={`${t.dimensionId}_${t.direction}`}
-                            className="rounded-xl border border-[var(--border-accent)] bg-[var(--accent-primary-soft)] px-3 py-1.5 text-xs text-[var(--text-primary)]"
+                            className="rounded-full border border-[var(--border-accent)] bg-[var(--accent-primary-soft)] px-3 py-1 text-xs text-[var(--text-primary)]"
                           >
                             <strong>{DIMENSIONS_MAP[t.dimensionId].name}:</strong> {t.direction}
                           </span>
@@ -301,7 +301,7 @@ export function DecisionSimulatorPage() {
                     </div>
 
                     <div>
-                      <div className="text-[11px] font-semibold uppercase tracking-wider text-[var(--text-muted)]">
+                      <div className="atelier-label text-[var(--text-muted)]">
                         Real-World Trade-Off
                       </div>
                       <p className="mt-1.5 text-sm leading-relaxed text-[var(--text-secondary)]">
@@ -309,48 +309,45 @@ export function DecisionSimulatorPage() {
                       </p>
                     </div>
 
-                    <div className="rounded-xl border border-[var(--border-accent)] bg-[var(--bg-subtle)] p-3.5 text-xs italic text-[var(--text-primary)]">
+                    <div className="rounded-2xl border border-[var(--border-accent)] bg-[var(--bg-inset)] p-4 text-xs italic text-[var(--text-primary)]">
                       Reflect: “{activeChoice.followUpQuestion}”
                     </div>
                   </div>
                 ) : (
-                  <div className="mt-4 rounded-2xl border border-dashed border-[var(--border-subtle)] bg-[var(--bg-subtle)] p-5 text-xs leading-relaxed text-[var(--text-secondary)]">
-                    Select any option on the left to inspect its reflected tendencies and
-                    trade-offs. Switch between options freely to compare directions!
+                  <div className="mt-4 rounded-2xl border border-dashed border-[var(--border-subtle)] bg-[var(--bg-inset)] p-5 text-xs leading-relaxed text-[var(--text-secondary)]">
+                    Select any option on the left to examine reflected tendencies and trade-offs.
+                    Switch options freely to compare directions.
                   </div>
                 )}
               </div>
 
               <div className="editorial-surface rounded-3xl p-6">
                 <div className="flex items-center justify-between text-xs">
-                  <span className="font-semibold uppercase tracking-wider text-[var(--accent-primary)]">
+                  <span className="atelier-label text-[var(--accent-primary)]">
                     Session Tendency Signal
                   </span>
-                  <span className="text-[var(--text-muted)]">
+                  <span className="font-mono-num text-[var(--text-muted)]">
                     {exploredInSession}/{limit} explored
                   </span>
                 </div>
 
                 {sessionTendencyTally.length === 0 ? (
                   <p className="mt-3 text-xs text-[var(--text-muted)]">
-                    As you test dilemmas in this {limit}-dilemma session, your recurring pulls
-                    accumulate here.
+                    As you test dilemmas across this {limit}-scenario session, recurring tendencies
+                    surface here.
                   </p>
                 ) : (
                   <div className="mt-4 space-y-2.5">
                     {sessionTendencyTally.slice(0, 4).map((item) => (
                       <div
                         key={item.dimensionId}
-                        className="rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-subtle)] px-3.5 py-2.5"
+                        className="rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-inset)] px-4 py-3"
                       >
                         <div className="flex items-center justify-between text-xs">
                           <span className="font-semibold text-[var(--text-primary)]">
                             {item.name}
                           </span>
-                          <span
-                            className="font-semibold"
-                            style={{ color: item.accentHex }}
-                          >
+                          <span className="font-mono-num font-semibold" style={{ color: item.accentHex }}>
                             {item.weight} signal{item.weight === 1 ? '' : 's'}
                           </span>
                         </div>
@@ -365,7 +362,6 @@ export function DecisionSimulatorPage() {
             </aside>
           </div>
         ) : (
-          /* List All View for quick scanning */
           <div className="mt-6 space-y-5">
             {activeDilemmas.map((dilemma, idx) => {
               const activeChoiceId = selectedByDilemma[dilemma.id]
@@ -373,10 +369,10 @@ export function DecisionSimulatorPage() {
 
               return (
                 <section key={dilemma.id} className="editorial-surface rounded-3xl p-6 sm:p-7">
-                  <span className="rounded-full border border-[var(--border-subtle)] bg-[var(--bg-subtle)] px-3 py-0.5 text-[11px] font-medium text-[var(--accent-secondary)]">
+                  <span className="rounded-full border border-[var(--border-subtle)] bg-[var(--bg-inset)] px-3 py-1 text-[11px] font-medium text-[var(--accent-secondary)]">
                     Dilemma {idx + 1} &bull; {dilemma.category}
                   </span>
-                  <h2 className="font-display mt-3 text-lg font-bold text-[var(--text-primary)] sm:text-xl">
+                  <h2 className="font-display mt-3 text-xl font-semibold text-[var(--text-primary)] sm:text-2xl">
                     {dilemma.title}
                   </h2>
                   <p className="mt-2 text-sm leading-relaxed text-[var(--text-secondary)]">
@@ -399,14 +395,14 @@ export function DecisionSimulatorPage() {
                           }
                           className={`flex w-full items-start gap-3 rounded-2xl border p-3.5 text-left transition ${
                             isSelected
-                              ? 'border-[var(--accent-primary)] bg-[var(--accent-primary-soft)]'
-                              : 'border-[var(--border-subtle)] bg-[var(--bg-subtle)] hover:border-[var(--border-accent)]'
+                              ? 'border-[var(--border-accent)] bg-[var(--accent-primary-soft)]'
+                              : 'border-[var(--border-subtle)] bg-[var(--bg-inset)] hover:border-[var(--border-accent)]'
                           }`}
                         >
                           <span
-                            className={`mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-full border text-[11px] font-semibold ${
+                            className={`mt-0.5 flex h-6 w-6 shrink-0 items-center justify-center rounded-full border text-[11px] font-semibold ${
                               isSelected
-                                ? 'border-[var(--accent-primary)] bg-[var(--accent-primary)] text-white'
+                                ? 'btn-luxury-primary border-transparent'
                                 : 'border-[var(--border-subtle)] text-[var(--text-muted)]'
                             }`}
                           >
@@ -419,12 +415,12 @@ export function DecisionSimulatorPage() {
                   </div>
 
                   {choiceObj && (
-                    <div className="mt-4 rounded-2xl border border-[var(--border-accent)] bg-[var(--bg-elevated)] p-4">
+                    <div className="mt-4 rounded-2xl border border-[var(--border-accent)] bg-[var(--bg-inset)] p-4">
                       <div className="flex flex-wrap gap-2">
                         {choiceObj.reflectedTendencies.map((t) => (
                           <span
                             key={`${t.dimensionId}_${t.direction}`}
-                            className="rounded-lg bg-[var(--accent-primary-soft)] px-2.5 py-1 text-xs text-[var(--text-primary)]"
+                            className="rounded-full border border-[var(--border-accent)] bg-[var(--accent-primary-soft)] px-3 py-1 text-xs text-[var(--text-primary)]"
                           >
                             <strong>{DIMENSIONS_MAP[t.dimensionId].name}:</strong> {t.direction}
                           </span>
@@ -446,7 +442,7 @@ export function DecisionSimulatorPage() {
           <button
             type="button"
             onClick={() => navigateTo('intro')}
-            className="inline-flex items-center gap-2 rounded-xl bg-[var(--accent-primary)] px-5 py-3 text-sm font-semibold text-white transition hover:bg-[var(--accent-primary-strong)]"
+            className="btn-luxury-primary inline-flex items-center gap-2 rounded-full px-6 py-3 text-xs font-semibold tracking-wide"
           >
             Take Standard 50-Question Assessment
             <ArrowRight className="h-4 w-4" />
@@ -454,7 +450,7 @@ export function DecisionSimulatorPage() {
           <button
             type="button"
             onClick={() => navigateTo('other-perspective')}
-            className="inline-flex items-center gap-2 rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-card)] px-5 py-3 text-sm font-medium text-[var(--text-primary)] hover:border-[var(--border-accent)]"
+            className="btn-luxury-secondary inline-flex items-center gap-2 rounded-full px-6 py-3 text-xs font-semibold"
           >
             Open The Other Perspective
             <ArrowRight className="h-4 w-4" />

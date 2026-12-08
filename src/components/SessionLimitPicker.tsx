@@ -16,17 +16,17 @@ const LIMIT_DESCRIPTIONS: Record<ModuleLimit, string> = {
 
 export function SessionLimitPicker({ value, onChange, unitLabel }: SessionLimitPickerProps) {
   return (
-    <div className="flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
+    <div className="flex flex-col gap-2.5 sm:flex-row sm:items-center sm:justify-between">
       <div className="flex items-center gap-2 text-xs text-[var(--text-secondary)]">
-        <SlidersHorizontal className="h-3.5 w-3.5 text-[var(--accent-secondary)]" />
+        <SlidersHorizontal className="h-3.5 w-3.5 text-[var(--accent-primary)]" />
         <span>
-          <strong className="text-[var(--text-primary)]">Session length:</strong> pick your{' '}
-          {unitLabel} limit (vs. 50 standard)
+          <strong className="text-[var(--text-primary)]">Session length:</strong> select{' '}
+          {unitLabel} scope
         </span>
       </div>
 
       <div
-        className="inline-flex flex-wrap gap-1.5 rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-canvas)]/70 p-1"
+        className="inline-flex flex-wrap gap-1.5 rounded-full border border-[var(--border-subtle)] bg-[var(--bg-inset)] p-1"
         role="group"
         aria-label={`Select ${unitLabel} limit`}
       >
@@ -38,16 +38,14 @@ export function SessionLimitPicker({ value, onChange, unitLabel }: SessionLimitP
               type="button"
               onClick={() => onChange(option)}
               aria-pressed={active}
-              className={`rounded-lg px-3 py-1.5 text-xs font-semibold transition ${
+              className={`rounded-full px-3.5 py-1.5 text-xs font-semibold transition ${
                 active
-                  ? 'bg-[var(--accent-primary)] text-white shadow-sm'
+                  ? 'btn-luxury-primary'
                   : 'text-[var(--text-secondary)] hover:bg-[var(--bg-subtle)] hover:text-[var(--text-primary)]'
               }`}
             >
-              {option}{' '}
-              <span className={`font-normal ${active ? 'text-white/85' : 'text-[var(--text-muted)]'}`}>
-                ({LIMIT_DESCRIPTIONS[option]})
-              </span>
+              <span className="font-mono-num">{option}</span>{' '}
+              <span className="font-normal opacity-80">({LIMIT_DESCRIPTIONS[option]})</span>
             </button>
           )
         })}

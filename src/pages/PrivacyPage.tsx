@@ -46,16 +46,16 @@ export function PrivacyPage() {
     <div className="ambient-backdrop">
       <div className="mx-auto max-w-4xl px-4 py-12 sm:px-6 sm:py-16">
         <div>
-          <span className="text-xs font-semibold uppercase tracking-[0.18em] text-[var(--accent-secondary)]">
-            Privacy &amp; Data Control
+          <span className="atelier-label text-[var(--accent-primary)]">
+            About &amp; Local Privacy Control
           </span>
-          <h1 className="font-display mt-2 text-3xl font-bold text-[var(--text-primary)] sm:text-4xl">
+          <h1 className="font-display mt-2.5 text-3xl font-semibold text-[var(--text-primary)] sm:text-5xl">
             How Your Information Is Handled
           </h1>
           <p className="mt-4 text-base leading-relaxed text-[var(--text-secondary)]">
             INSIDE YOU was engineered so your reflections remain strictly personal. Everything runs
-            in your browser—no accounts, no backend database, and no transmission of individual
-            answers.
+            inside your browser—zero accounts, zero server storage, and zero transmission of
+            individual answers.
           </p>
         </div>
 
@@ -63,35 +63,35 @@ export function PrivacyPage() {
           {[
             {
               icon: ServerOff,
-              title: 'No External Transmission',
-              text: 'All 50 questions, scoring algorithms, and report synthesis execute locally in browser JavaScript. Your answers are never uploaded to a server.',
+              title: 'Zero External Transmission',
+              text: 'All 50 assessment items, scoring rules, and report synthesis execute locally in JavaScript. Individual selections never leave your device.',
             },
             {
               icon: EyeOff,
               title: 'No Registration or Tracking',
-              text: 'No sign-up, email address, cookies, or third-party behavioral analytics track how you answer sensitive reflection prompts.',
+              text: 'Zero login gates, zero email collection, zero advertising cookies, and zero behavioral analytics watching how you respond.',
             },
             {
               icon: Database,
-              title: 'LocalStorage Only for Continuity',
-              text: 'In-progress answers, active question index, theme mode, and any reports you choose to save stay strictly inside this browser’s LocalStorage.',
+              title: 'LocalStorage Exclusively',
+              text: 'In-progress responses, active prompt position, private reflection notes, theme preference, and saved snapshots reside solely in this browser.',
             },
             {
               icon: Share2,
-              title: 'Privacy-Preserving Opt-In Sharing',
-              text: 'Sharing is strictly opt-in. Generated share links encode only the 8 numerical summary scores (0–100)—never your individual answers or personal notes.',
+              title: 'Strictly Opt-In Summary Sharing',
+              text: 'Generated summary links encode only the 8 normalized dimension scores (0–100)—never your individual answers or Reflection Room notes.',
             },
           ].map((card) => {
             const Icon = card.icon
             return (
-              <div key={card.title} className="editorial-surface rounded-2xl p-6">
-                <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-[var(--accent-primary-soft)] text-[var(--accent-primary)]">
+              <div key={card.title} className="editorial-surface rounded-3xl p-6">
+                <div className="flex h-10 w-10 items-center justify-center rounded-2xl border border-[var(--border-accent)] bg-[var(--accent-primary-soft)] text-[var(--accent-primary)]">
                   <Icon className="h-5 w-5" />
                 </div>
-                <h2 className="font-display mt-4 text-base font-semibold text-[var(--text-primary)]">
+                <h2 className="font-display mt-4 text-xl font-semibold text-[var(--text-primary)]">
                   {card.title}
                 </h2>
-                <p className="mt-2 text-sm leading-relaxed text-[var(--text-secondary)]">
+                <p className="mt-2 text-xs leading-relaxed text-[var(--text-secondary)]">
                   {card.text}
                 </p>
               </div>
@@ -99,45 +99,49 @@ export function PrivacyPage() {
           })}
         </div>
 
-        {/* High-Stakes Disclaimer */}
-        <div className="editorial-surface mt-6 rounded-2xl p-6">
-          <div className="flex items-start gap-3.5">
+        {/* Boundaries */}
+        <div className="editorial-surface mt-6 rounded-3xl p-6 sm:p-7">
+          <div className="flex items-start gap-4">
             <Lock className="mt-0.5 h-5 w-5 shrink-0 text-[var(--accent-primary)]" />
             <div>
-              <h2 className="font-display text-base font-semibold text-[var(--text-primary)]">
+              <h2 className="font-display text-xl font-semibold text-[var(--text-primary)]">
                 Intended Scope &amp; Boundaries
               </h2>
               <p className="mt-1.5 text-sm leading-relaxed text-[var(--text-secondary)]">
-                Scores generated here are meant solely for personal insight. They must not be used
-                for employment screening, educational admissions, clinical evaluation, or any
-                high-stakes selection decisions.
+                Dossiers prepared here exist solely for self-reflection. They must never be used for
+                employment screening, academic selection, clinical care, or evaluating other
+                individuals without consent.
               </p>
             </div>
           </div>
         </div>
 
         {/* Local Data Management */}
-        <section className="editorial-surface mt-8 rounded-2xl p-6 sm:p-7">
+        <section className="editorial-elevated mt-8 rounded-3xl border border-[var(--border-accent)] p-6 sm:p-8">
           <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-center">
             <div>
-              <h2 className="font-display text-lg font-semibold text-[var(--text-primary)]">
+              <h2 className="font-display text-2xl font-semibold text-[var(--text-primary)]">
                 Manage Stored Browser Data
               </h2>
-              <p className="mt-1 text-sm text-[var(--text-secondary)]">
-                Current session:{' '}
-                <strong className="text-[var(--text-primary)]">
+              <p className="mt-1.5 text-xs leading-relaxed text-[var(--text-secondary)]">
+                Session:{' '}
+                <strong className="font-mono-num text-[var(--text-primary)]">
                   {answeredCount}/{totalQuestions}
                 </strong>{' '}
-                answers &bull; Other Perspective:{' '}
-                <strong className="text-[var(--text-primary)]">
+                &bull; Other Perspective:{' '}
+                <strong className="font-mono-num text-[var(--text-primary)]">
                   {activeOtherPerspectiveCount}/{otherPerspectiveLimit}
                 </strong>{' '}
-                &bull; Saved snapshots:{' '}
-                <strong className="text-[var(--text-primary)]">{savedSnapshots.length}</strong>{' '}
-                &bull; Private reflections:{' '}
-                <strong className="text-[var(--text-primary)]">{notesCount}</strong>{' '}
-                &bull; Character Mirror scenarios:{' '}
-                <strong className="text-[var(--text-primary)]">{mirrorScenarioCount}</strong>
+                &bull; Snapshots:{' '}
+                <strong className="font-mono-num text-[var(--text-primary)]">
+                  {savedSnapshots.length}
+                </strong>{' '}
+                &bull; Notes:{' '}
+                <strong className="font-mono-num text-[var(--text-primary)]">{notesCount}</strong>{' '}
+                &bull; Character Mirror:{' '}
+                <strong className="font-mono-num text-[var(--text-primary)]">
+                  {mirrorScenarioCount}
+                </strong>
               </p>
             </div>
 
@@ -151,7 +155,7 @@ export function PrivacyPage() {
                 notesCount === 0 &&
                 mirrorScenarioCount === 0
               }
-              className="inline-flex items-center justify-center gap-2 rounded-xl border border-rose-500/35 bg-rose-500/10 px-4 py-2.5 text-sm font-semibold text-rose-400 transition hover:bg-rose-500/20 disabled:cursor-not-allowed disabled:opacity-45"
+              className="inline-flex items-center justify-center gap-2 rounded-full border border-[var(--tone-danger)]/40 bg-[var(--tone-danger-soft)] px-5 py-2.5 text-xs font-semibold text-[var(--tone-danger)] transition hover:opacity-90 disabled:cursor-not-allowed disabled:opacity-40"
             >
               <Trash2 className="h-4 w-4" />
               Clear All Stored Data
@@ -159,28 +163,27 @@ export function PrivacyPage() {
           </div>
 
           {clearedFeedback && (
-            <div className="mt-4 flex items-center gap-2 rounded-xl border border-emerald-500/30 bg-emerald-500/10 px-4 py-2.5 text-sm text-emerald-300">
-              <Check className="h-4 w-4" />
-              All local assessment answers and saved snapshots have been cleared from this browser.
+            <div className="mt-4 flex items-center gap-2 rounded-2xl border border-[var(--tone-positive)]/40 bg-[var(--tone-positive-soft)] px-4 py-3 text-xs font-medium text-[var(--tone-positive)]">
+              <Check className="h-4 w-4 shrink-0" />
+              All local assessment answers, reflections, and snapshots have been cleared from this
+              browser.
             </div>
           )}
 
           {savedSnapshots.length > 0 && (
-            <div className="mt-6 border-t border-[var(--border-subtle)] pt-5">
-              <h3 className="text-xs font-semibold uppercase tracking-wider text-[var(--text-muted)]">
-                Saved Report Snapshots
-              </h3>
-              <div className="mt-3 space-y-2.5">
+            <div className="mt-6 border-t border-[var(--border-subtle)] pt-6">
+              <h3 className="atelier-label text-[var(--text-muted)]">Saved Report Snapshots</h3>
+              <div className="mt-3.5 space-y-2.5">
                 {savedSnapshots.map((snap) => (
                   <div
                     key={snap.id}
-                    className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-subtle)] px-4 py-3"
+                    className="flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-inset)] px-4.5 py-3.5"
                   >
                     <div>
-                      <div className="text-sm font-semibold text-[var(--text-primary)]">
+                      <div className="font-display text-base font-semibold text-[var(--text-primary)]">
                         {snap.archetypeTitle}
                       </div>
-                      <div className="text-xs text-[var(--text-muted)]">
+                      <div className="font-mono-num text-[11px] text-[var(--text-muted)]">
                         Saved {new Date(snap.createdAt).toLocaleString()}
                       </div>
                     </div>
@@ -188,15 +191,15 @@ export function PrivacyPage() {
                       <button
                         type="button"
                         onClick={() => navigateTo('results', { snapshot: snap.id })}
-                        className="rounded-lg border border-[var(--border-subtle)] px-3 py-1.5 text-xs font-medium text-[var(--text-primary)] transition hover:border-[var(--border-accent)]"
+                        className="btn-luxury-secondary rounded-full px-3.5 py-1.5 text-xs font-semibold"
                       >
-                        View
+                        Open Dossier
                       </button>
                       <button
                         type="button"
                         onClick={() => removeSnapshot(snap.id)}
                         aria-label={`Delete saved report ${snap.archetypeTitle}`}
-                        className="rounded-lg p-1.5 text-[var(--text-muted)] transition hover:bg-rose-500/15 hover:text-rose-400"
+                        className="rounded-full p-2 text-[var(--text-muted)] transition hover:bg-[var(--tone-danger-soft)] hover:text-[var(--tone-danger)]"
                       >
                         <Trash2 className="h-4 w-4" />
                       </button>
@@ -212,7 +215,7 @@ export function PrivacyPage() {
       <ConfirmModal
         open={confirmClearOpen}
         title="Clear all stored assessment data?"
-        description="This permanently removes your saved assessment progress and any saved report snapshots from this browser's LocalStorage."
+        description="This permanently removes your saved assessment progress, private reflections, and any archived report snapshots from this browser's LocalStorage."
         confirmLabel="Clear all data"
         destructive
         onConfirm={handleConfirmClear}

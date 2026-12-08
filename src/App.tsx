@@ -1,3 +1,4 @@
+import { MotionConfig } from 'framer-motion'
 import { lazy, Suspense, useEffect, useState } from 'react'
 import { ErrorBoundary } from './components/ErrorBoundary.tsx'
 import { Footer } from './components/Footer.tsx'
@@ -135,9 +136,11 @@ function AppShell() {
 export function App() {
   return (
     <ErrorBoundary>
-      <AssessmentProvider>
-        <AppShell />
-      </AssessmentProvider>
+      <MotionConfig reducedMotion="user">
+        <AssessmentProvider>
+          <AppShell />
+        </AssessmentProvider>
+      </MotionConfig>
     </ErrorBoundary>
   )
 }

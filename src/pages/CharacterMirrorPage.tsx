@@ -39,6 +39,7 @@ import {
   type LibrarySortOption,
 } from '../engine/characterLibrary.ts'
 import { extractScoreMap, generateCharacterMirrorMatches } from '../engine/characterMirror.ts'
+import { QUICK_TRANSITION } from '../utils/motion.ts'
 import { navigateTo } from '../utils/router.ts'
 
 function CategoryBadgeIcon({
@@ -64,10 +65,10 @@ function SimilarityPill({
 }) {
   const styles =
     role === 'primary'
-      ? 'border-emerald-500/35 bg-emerald-500/12 text-emerald-400'
+      ? 'border-[var(--tone-positive)]/45 bg-[var(--tone-positive-soft)] text-[var(--tone-positive)]'
       : role === 'secondary'
         ? 'border-[var(--border-accent)] bg-[var(--accent-primary-soft)] text-[var(--accent-primary)]'
-        : 'border-amber-500/35 bg-amber-500/12 text-amber-400'
+        : 'border-[var(--tone-caution)]/45 bg-[var(--tone-caution-soft)] text-[var(--tone-caution)]'
 
   return (
     <div className="flex flex-wrap items-center gap-2">
@@ -76,8 +77,8 @@ function SimilarityPill({
       >
         {label}
       </span>
-      <span className="rounded-full border border-[var(--border-subtle)] bg-[var(--bg-subtle)] px-2.5 py-1 text-[11px] font-medium text-[var(--text-secondary)]">
-        Alignment pattern: {alignmentIndex}/100
+      <span className="font-mono-num rounded-full border border-[var(--border-subtle)] bg-[var(--bg-inset)] px-3 py-1 text-[11px] font-medium text-[var(--text-secondary)]">
+        Alignment: {alignmentIndex}/100
       </span>
     </div>
   )
@@ -107,9 +108,9 @@ function MatchReportCard({
       : 'border-[var(--border-subtle)]'
 
   return (
-    <article className={`editorial-surface rounded-3xl border p-5 sm:p-7 ${accentBorder}`}>
+    <article className={`editorial-surface rounded-3xl border p-6 sm:p-8 ${accentBorder}`}>
       <div className="flex flex-col justify-between gap-4 lg:flex-row lg:items-start">
-        <div className="flex flex-col gap-4 sm:flex-row sm:items-start">
+        <div className="flex flex-col gap-5 sm:flex-row sm:items-start">
           <button
             type="button"
             onClick={() => onInspectCharacter(report.character)}
@@ -127,21 +128,21 @@ function MatchReportCard({
 
           <div>
             <div className="flex flex-wrap items-center gap-2">
-              <span className="inline-flex items-center gap-1.5 text-[11px] font-semibold uppercase tracking-[0.16em] text-[var(--accent-secondary)]">
+              <span className="atelier-label inline-flex items-center gap-1.5 text-[var(--accent-primary)]">
                 <CategoryBadgeIcon category={report.character.category} className="h-3.5 w-3.5" />
                 {roleHeading}
               </span>
-              <span className="rounded-full border border-[var(--border-subtle)] bg-[var(--bg-subtle)] px-2.5 py-0.5 text-[11px] text-[var(--text-muted)]">
+              <span className="rounded-full border border-[var(--border-subtle)] bg-[var(--bg-inset)] px-2.5 py-0.5 text-[11px] text-[var(--text-muted)]">
                 {report.character.subRegion}
               </span>
             </div>
-            <h2 className="font-display mt-1.5 text-2xl font-bold text-[var(--text-primary)]">
+            <h2 className="font-display mt-2 text-2xl font-semibold text-[var(--text-primary)] sm:text-3xl">
               {report.character.name}
             </h2>
-            <p className="mt-0.5 text-xs font-medium text-[var(--text-muted)]">
+            <p className="mt-0.5 text-xs font-medium text-[var(--accent-secondary)]">
               {report.character.universe}
             </p>
-            <p className="mt-2 max-w-xl text-xs leading-relaxed text-[var(--text-secondary)]">
+            <p className="mt-2.5 max-w-xl text-xs leading-relaxed text-[var(--text-secondary)]">
               {report.character.shortIntro}
             </p>
           </div>
@@ -156,20 +157,18 @@ function MatchReportCard({
         </div>
       </div>
 
-      {/* 1. Character Portrait & Values + 2. Why This Character */}
-      <div className="mt-5 grid gap-4 lg:grid-cols-12">
-        <div className="rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-subtle)] p-4 lg:col-span-5">
-          <div className="text-[11px] font-semibold uppercase tracking-wider text-[var(--text-muted)]">
-            Character Overview
-          </div>
+      {/* 1. Character Overview + 2. Why This Character */}
+      <div className="mt-6 grid gap-4 lg:grid-cols-12">
+        <div className="rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-inset)] p-4.5 lg:col-span-5">
+          <div className="atelier-label text-[var(--text-muted)]">Character Study</div>
           <p className="mt-2 text-xs leading-relaxed text-[var(--text-secondary)]">
             {report.character.personalityDescription}
           </p>
-          <div className="mt-3 flex flex-wrap gap-1.5">
+          <div className="mt-3.5 flex flex-wrap gap-1.5">
             {report.character.coreValues.map((val) => (
               <span
                 key={val}
-                className="rounded-full border border-[var(--border-subtle)] bg-[var(--bg-elevated)] px-2.5 py-0.5 text-[11px] font-medium text-[var(--text-secondary)]"
+                className="rounded-full border border-[var(--border-subtle)] bg-[var(--bg-card)] px-2.5 py-0.5 text-[11px] font-medium text-[var(--text-secondary)]"
               >
                 {val}
               </span>
@@ -177,26 +176,24 @@ function MatchReportCard({
           </div>
         </div>
 
-        <div className="rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-subtle)] p-4 lg:col-span-7">
-          <div className="text-[11px] font-semibold uppercase tracking-wider text-[var(--accent-primary)]">
-            Why This Character?
-          </div>
+        <div className="rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-inset)] p-4.5 lg:col-span-7">
+          <div className="atelier-label text-[var(--accent-primary)]">Why This Character?</div>
           <p className="mt-2 text-sm leading-relaxed text-[var(--text-primary)]">
             {report.whyThisCharacter}
           </p>
-          <div className="mt-3 flex flex-wrap items-center justify-between gap-2">
+          <div className="mt-4 flex flex-wrap items-center justify-between gap-3">
             <button
               type="button"
               onClick={() => setExpanded((prev) => !prev)}
-              className="inline-flex items-center gap-1.5 rounded-xl border border-[var(--border-accent)] bg-[var(--accent-primary-soft)] px-3.5 py-1.5 text-xs font-semibold text-[var(--accent-primary)] transition hover:opacity-90"
+              className="btn-luxury-accent inline-flex items-center gap-1.5 rounded-full px-4 py-1.5 text-xs font-semibold"
             >
-              {expanded ? 'Hide Full Breakdown' : 'Inspect 7-Part Mirror Report'}
+              {expanded ? 'Hide Breakdown' : 'Inspect 7-Part Mirror Report'}
               <ArrowRight className={`h-3.5 w-3.5 transition ${expanded ? 'rotate-90' : ''}`} />
             </button>
             <button
               type="button"
               onClick={() => onInspectCharacter(report.character)}
-              className="text-xs font-medium text-[var(--text-secondary)] underline decoration-[var(--border-accent)] underline-offset-4 hover:text-[var(--text-primary)]"
+              className="text-xs font-semibold text-[var(--text-secondary)] underline decoration-[var(--border-accent)] underline-offset-4 transition hover:text-[var(--accent-primary)]"
             >
               Open Full Visual Profile
             </button>
@@ -205,18 +202,17 @@ function MatchReportCard({
       </div>
 
       {expanded && (
-        <div className="mt-5 space-y-5 border-t border-[var(--border-subtle)] pt-5">
-          {/* 3. Shared Traits + 4. Dimension Connections */}
+        <div className="mt-6 space-y-5 border-t border-[var(--border-subtle)] pt-6">
           <div className="grid gap-4 lg:grid-cols-12">
-            <div className="rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-subtle)] p-4 lg:col-span-5">
-              <div className="text-xs font-semibold uppercase tracking-wider text-[var(--text-muted)]">
+            <div className="rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-inset)] p-4.5 lg:col-span-5">
+              <div className="atelier-label text-[var(--text-muted)]">
                 Shared Traits &amp; Values
               </div>
               <ul className="mt-3 space-y-2.5">
                 {report.sharedTraits.map((trait) => (
                   <li
                     key={trait}
-                    className="flex items-start gap-2 text-xs leading-relaxed text-[var(--text-secondary)]"
+                    className="flex items-start gap-2.5 text-xs leading-relaxed text-[var(--text-secondary)]"
                   >
                     <span className="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-[var(--accent-secondary)]" />
                     <span>{trait}</span>
@@ -225,46 +221,46 @@ function MatchReportCard({
               </ul>
             </div>
 
-            <div className="rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-subtle)] p-4 lg:col-span-7">
-              <div className="text-xs font-semibold uppercase tracking-wider text-[var(--text-muted)]">
+            <div className="rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-inset)] p-4.5 lg:col-span-7">
+              <div className="atelier-label text-[var(--text-muted)]">
                 Dimension Connections (Your Profile vs. Portrayal)
               </div>
-              <div className="mt-3 space-y-3.5">
+              <div className="mt-3 space-y-3">
                 {report.dimensionConnections.map((conn) => (
                   <div
                     key={conn.dimensionId}
-                    className="rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-elevated)] p-3"
+                    className="rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-card)] p-3.5"
                   >
                     <div className="flex flex-wrap items-center justify-between gap-2">
                       <span className="text-xs font-semibold text-[var(--text-primary)]">
                         {conn.dimensionName}
                       </span>
-                      <span className="text-[11px] font-medium text-[var(--accent-secondary)]">
+                      <span className="font-mono-num text-[11px] font-medium text-[var(--accent-secondary)]">
                         {conn.difference}-pt gap ({conn.userTendencyLabel})
                       </span>
                     </div>
                     <div className="mt-2 grid gap-1.5">
                       <div className="flex items-center gap-2 text-[11px] text-[var(--text-secondary)]">
                         <span className="w-16 shrink-0 text-[var(--text-muted)]">You</span>
-                        <div className="h-1.5 flex-1 overflow-hidden rounded-full bg-[var(--bg-subtle)]">
+                        <div className="h-1.5 flex-1 overflow-hidden rounded-full bg-[var(--bg-inset)]">
                           <div
                             className="h-full rounded-full bg-[var(--accent-primary)]"
                             style={{ width: `${conn.userScore}%` }}
                           />
                         </div>
-                        <span className="w-10 text-right font-semibold text-[var(--text-primary)]">
+                        <span className="font-mono-num w-10 text-right font-semibold text-[var(--text-primary)]">
                           {conn.userScore}
                         </span>
                       </div>
                       <div className="flex items-center gap-2 text-[11px] text-[var(--text-secondary)]">
                         <span className="w-16 shrink-0 text-[var(--text-muted)]">Character</span>
-                        <div className="h-1.5 flex-1 overflow-hidden rounded-full bg-[var(--bg-subtle)]">
+                        <div className="h-1.5 flex-1 overflow-hidden rounded-full bg-[var(--bg-inset)]">
                           <div
                             className="h-full rounded-full bg-[var(--accent-secondary)]"
                             style={{ width: `${conn.characterScore}%` }}
                           />
                         </div>
-                        <span className="w-10 text-right font-semibold text-[var(--text-primary)]">
+                        <span className="font-mono-num w-10 text-right font-semibold text-[var(--text-primary)]">
                           {conn.characterScore}
                         </span>
                       </div>
@@ -278,12 +274,9 @@ function MatchReportCard({
             </div>
           </div>
 
-          {/* 5. Where You Differ + 6. Interesting Connection + 7. Reflection Question */}
           <div className="grid gap-4 lg:grid-cols-3">
-            <div className="rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-subtle)] p-4">
-              <div className="text-xs font-semibold uppercase tracking-wider text-amber-400">
-                Where You Differ
-              </div>
+            <div className="rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-inset)] p-4.5">
+              <div className="atelier-label text-[var(--tone-caution)]">Where You Differ</div>
               <div className="mt-2.5 space-y-2.5">
                 {report.whereYouDiffer.map((diff) => (
                   <p
@@ -297,8 +290,8 @@ function MatchReportCard({
               </div>
             </div>
 
-            <div className="rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-subtle)] p-4">
-              <div className="text-xs font-semibold uppercase tracking-wider text-[var(--accent-primary)]">
+            <div className="rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-inset)] p-4.5">
+              <div className="atelier-label text-[var(--accent-primary)]">
                 The Interesting Connection
               </div>
               <p className="mt-2.5 text-xs leading-relaxed text-[var(--text-secondary)]">
@@ -309,8 +302,8 @@ function MatchReportCard({
               </div>
             </div>
 
-            <div className="rounded-2xl border border-[var(--border-accent)] bg-[var(--accent-primary-soft)] p-4">
-              <div className="flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wider text-[var(--accent-primary)]">
+            <div className="rounded-2xl border border-[var(--border-accent)] bg-[var(--accent-primary-soft)] p-4.5">
+              <div className="atelier-label flex items-center gap-1.5 text-[var(--accent-primary)]">
                 <HelpCircle className="h-3.5 w-3.5" />
                 Reflection Prompt
               </div>
@@ -357,14 +350,14 @@ function CharacterLibraryCard({
             <span className="truncate">{character.subRegion}</span>
             <CategoryBadgeIcon
               category={character.category}
-              className="h-3.5 w-3.5 shrink-0 text-[var(--accent-secondary)]"
+              className="h-3.5 w-3.5 shrink-0 text-[var(--accent-primary)]"
             />
           </div>
 
-          <h3 className="font-display mt-1 text-base font-bold leading-snug text-[var(--text-primary)]">
+          <h3 className="font-display mt-1.5 text-lg font-semibold leading-snug text-[var(--text-primary)]">
             {character.name}
           </h3>
-          <div className="mt-0.5 truncate text-[11px] font-semibold text-[var(--accent-secondary)]">
+          <div className="mt-0.5 truncate text-[11px] font-medium text-[var(--accent-secondary)]">
             {character.universe}
           </div>
           <p className="mt-2 text-xs leading-relaxed text-[var(--text-secondary)] line-clamp-3">
@@ -378,11 +371,11 @@ function CharacterLibraryCard({
               {matchRole}
             </span>
           ) : typeof alignmentIndex === 'number' ? (
-            <span className="rounded-full border border-[var(--border-subtle)] bg-[var(--bg-subtle)] px-2.5 py-0.5 text-[10px] font-medium text-[var(--text-secondary)]">
+            <span className="font-mono-num rounded-full border border-[var(--border-subtle)] bg-[var(--bg-inset)] px-2.5 py-0.5 text-[10px] font-medium text-[var(--text-secondary)]">
               Alignment {alignmentIndex}/100
             </span>
           ) : (
-            <span className="rounded-full border border-[var(--border-subtle)] bg-[var(--bg-subtle)] px-2.5 py-0.5 text-[10px] font-medium text-[var(--text-muted)]">
+            <span className="rounded-full border border-[var(--border-subtle)] bg-[var(--bg-inset)] px-2.5 py-0.5 text-[10px] font-medium text-[var(--text-muted)]">
               {CHARACTER_CATEGORY_META[character.category].shortLabel}
             </span>
           )}
@@ -569,42 +562,42 @@ export function CharacterMirrorPage() {
     <div className="ambient-backdrop">
       <div className="mx-auto max-w-6xl px-4 py-10 sm:px-6 sm:py-14">
         {/* Header Bar */}
-        <section className="editorial-surface rounded-3xl p-6 sm:p-8">
-          <div className="flex flex-col justify-between gap-4 lg:flex-row lg:items-start">
+        <section className="editorial-elevated rounded-[2rem] border border-[var(--border-accent)] p-6 sm:p-9">
+          <div className="flex flex-col justify-between gap-5 lg:flex-row lg:items-start">
             <div className="max-w-2xl">
-              <div className="flex flex-wrap items-center gap-2">
+              <div className="flex flex-wrap items-center gap-2.5">
                 <button
                   type="button"
                   onClick={() => navigateTo(scoring.canGenerateReport ? 'results' : 'landing')}
-                  className="inline-flex items-center gap-1.5 rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-subtle)] px-3 py-1.5 text-xs font-medium text-[var(--text-secondary)] transition hover:border-[var(--border-accent)] hover:text-[var(--text-primary)]"
+                  className="btn-luxury-secondary inline-flex items-center gap-1.5 rounded-full px-3.5 py-1.5 text-xs font-medium"
                 >
                   <ArrowLeft className="h-3.5 w-3.5" />
-                  {scoring.canGenerateReport ? 'Back to Report' : 'Back to Home'}
+                  {scoring.canGenerateReport ? 'Back to Dossier' : 'Back to Home'}
                 </button>
-                <div className="inline-flex items-center gap-1.5 rounded-full border border-[var(--border-accent)] bg-[var(--accent-primary-soft)] px-3.5 py-1 text-[11px] font-semibold uppercase tracking-[0.15em] text-[var(--accent-primary)]">
+                <div className="inline-flex items-center gap-1.5 rounded-full border border-[var(--border-accent)] bg-[var(--accent-primary-soft)] px-3.5 py-1 text-[11px] font-semibold uppercase tracking-[0.18em] text-[var(--accent-primary)]">
                   <Sparkles className="h-3.5 w-3.5" />
                   CHARACTER MIRROR
                 </div>
               </div>
 
-              <h1 className="font-display mt-3 text-3xl font-bold text-[var(--text-primary)] sm:text-4xl">
+              <h1 className="font-display mt-4 text-3xl font-semibold text-[var(--text-primary)] sm:text-5xl">
                 Character Mirror
               </h1>
-              <p className="mt-2 text-sm leading-relaxed text-[var(--text-secondary)]">
+              <p className="mt-2.5 text-sm leading-relaxed text-[var(--text-secondary)]">
                 Explore {ALL_CHARACTERS.length} illustrated character portraits across Indian &amp;
                 international cinema, superheroes, and Hindu epic literature—comparing personality
                 tendencies calmly against your assessment profile.
               </p>
             </div>
 
-            <div className="flex flex-wrap items-center gap-2">
-              <div className="inline-flex max-w-full rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-subtle)] p-1">
+            <div className="flex flex-wrap items-center gap-2.5">
+              <div className="inline-flex max-w-full rounded-full border border-[var(--border-subtle)] bg-[var(--bg-inset)] p-1">
                 <button
                   type="button"
                   onClick={() => setViewTab('matches')}
-                  className={`inline-flex items-center gap-1.5 whitespace-nowrap rounded-lg px-2.5 py-1.5 text-[11px] font-semibold transition sm:px-3 sm:text-xs ${
+                  className={`inline-flex items-center gap-1.5 whitespace-nowrap rounded-full px-3.5 py-1.5 text-xs font-semibold transition ${
                     viewTab === 'matches'
-                      ? 'bg-[var(--accent-primary)] text-white'
+                      ? 'btn-luxury-primary'
                       : 'text-[var(--text-secondary)] hover:text-[var(--text-primary)]'
                   }`}
                 >
@@ -614,9 +607,9 @@ export function CharacterMirrorPage() {
                 <button
                   type="button"
                   onClick={() => setViewTab('library')}
-                  className={`inline-flex items-center gap-1.5 whitespace-nowrap rounded-lg px-2.5 py-1.5 text-[11px] font-semibold transition sm:px-3 sm:text-xs ${
+                  className={`inline-flex items-center gap-1.5 whitespace-nowrap rounded-full px-3.5 py-1.5 text-xs font-semibold transition ${
                     viewTab === 'library'
-                      ? 'bg-[var(--accent-primary)] text-white'
+                      ? 'btn-luxury-primary'
                       : 'text-[var(--text-secondary)] hover:text-[var(--text-primary)]'
                   }`}
                 >
@@ -629,7 +622,7 @@ export function CharacterMirrorPage() {
                 <button
                   type="button"
                   onClick={handleResetMirrorPreferences}
-                  className="inline-flex items-center gap-1.5 rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-subtle)] px-3.5 py-2 text-xs font-medium text-[var(--text-secondary)] transition hover:border-rose-500/40 hover:text-rose-400"
+                  className="inline-flex items-center gap-1.5 rounded-full border border-[var(--tone-danger)]/40 bg-[var(--tone-danger-soft)] px-4 py-2 text-xs font-semibold text-[var(--tone-danger)] transition hover:opacity-90"
                 >
                   <RotateCcw className="h-3.5 w-3.5" />
                   Reset Mirror State
@@ -638,13 +631,13 @@ export function CharacterMirrorPage() {
             </div>
           </div>
 
-          <div className="mt-5 flex items-start gap-2.5 rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-subtle)] p-3.5 text-xs leading-relaxed text-[var(--text-secondary)]">
-            <Info className="mt-0.5 h-4 w-4 shrink-0 text-[var(--accent-secondary)]" />
+          <div className="mt-6 flex items-start gap-2.5 rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-inset)] p-4 text-xs leading-relaxed text-[var(--text-secondary)]">
+            <Info className="mt-0.5 h-4 w-4 shrink-0 text-[var(--accent-primary)]" />
             <span>
-              <strong>Interpretive Notice:</strong> Character Mirror maps your 8 INSIDE YOU dimension
-              tendencies to curated literary and cinematic portraits purely for self-reflection.
-              Portraits use original stylized local SVG illustrations created purely for this visual
-              library. All computation stays 100% inside your browser.
+              <strong className="text-[var(--text-primary)]">Interpretive Notice:</strong> Character
+              Mirror maps your 8 INSIDE YOU dimension tendencies to curated literary and cinematic
+              portraits purely for self-reflection. Portraits use original stylized local SVG
+              illustrations created for this library. All computation stays 100% inside your browser.
             </span>
           </div>
         </section>
@@ -653,21 +646,21 @@ export function CharacterMirrorPage() {
         {viewTab === 'matches' && (
           <div className="mt-7 space-y-6">
             {!scoring.canGenerateReport ? (
-              <div className="editorial-surface rounded-3xl p-7 text-center sm:p-10">
+              <div className="editorial-surface rounded-3xl p-8 text-center sm:p-11">
                 <Compass className="mx-auto h-10 w-10 text-[var(--accent-primary)]" />
-                <h2 className="font-display mt-3 text-xl font-bold text-[var(--text-primary)]">
+                <h2 className="font-display mt-3 text-2xl font-semibold text-[var(--text-primary)] sm:text-3xl">
                   Complete Your Assessment to Unlock Personal Character Matches
                 </h2>
-                <p className="mx-auto mt-2 max-w-xl text-sm text-[var(--text-secondary)]">
+                <p className="mx-auto mt-2.5 max-w-xl text-sm text-[var(--text-secondary)]">
                   Character Mirror compares all eight personality dimensions from your completed
                   50-question assessment against our curated library. Finish the assessment first—or
                   browse all {ALL_CHARACTERS.length} character studies directly right now.
                 </p>
-                <div className="mt-6 flex flex-wrap justify-center gap-3">
+                <div className="mt-7 flex flex-wrap justify-center gap-3">
                   <button
                     type="button"
                     onClick={() => navigateTo('intro')}
-                    className="inline-flex items-center gap-2 rounded-xl bg-[var(--accent-primary)] px-5 py-2.5 text-sm font-semibold text-white transition hover:bg-[var(--accent-primary-strong)]"
+                    className="btn-luxury-primary inline-flex items-center gap-2 rounded-full px-6 py-3 text-xs font-semibold sm:text-sm"
                   >
                     Start / Resume Assessment
                     <ArrowRight className="h-4 w-4" />
@@ -675,7 +668,7 @@ export function CharacterMirrorPage() {
                   <button
                     type="button"
                     onClick={() => setViewTab('library')}
-                    className="inline-flex items-center gap-2 rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-subtle)] px-5 py-2.5 text-sm font-medium text-[var(--text-primary)] transition hover:border-[var(--border-accent)]"
+                    className="btn-luxury-secondary inline-flex items-center gap-2 rounded-full px-6 py-3 text-xs font-semibold sm:text-sm"
                   >
                     Browse All {ALL_CHARACTERS.length} Characters
                   </button>
@@ -684,7 +677,7 @@ export function CharacterMirrorPage() {
             ) : (
               <>
                 {/* Category Tabs */}
-                <div className="grid gap-3 sm:grid-cols-3">
+                <div className="grid gap-3.5 sm:grid-cols-3">
                   {CHARACTER_CATEGORIES.map((cat) => {
                     const meta = CHARACTER_CATEGORY_META[cat]
                     const active = selectedCategory === cat
@@ -693,27 +686,27 @@ export function CharacterMirrorPage() {
                         key={cat}
                         type="button"
                         onClick={() => handleSelectCategory(cat)}
-                        className={`editorial-surface flex items-start gap-3.5 rounded-2xl border p-4 text-left transition ${
+                        className={`editorial-surface flex items-start gap-3.5 rounded-2xl border p-4.5 text-left transition ${
                           active
-                            ? 'border-[var(--accent-primary)] bg-[var(--accent-primary-soft)]'
+                            ? 'border-[var(--border-accent)] bg-[var(--accent-primary-soft)]'
                             : 'border-[var(--border-subtle)] hover:border-[var(--border-accent)]'
                         }`}
                       >
                         <div
                           className={`flex h-10 w-10 shrink-0 items-center justify-center rounded-xl ${
                             active
-                              ? 'bg-[var(--accent-primary)] text-white'
-                              : 'bg-[var(--bg-subtle)] text-[var(--accent-secondary)]'
+                              ? 'btn-luxury-primary'
+                              : 'bg-[var(--bg-inset)] text-[var(--accent-primary)]'
                           }`}
                         >
                           <CategoryBadgeIcon category={cat} className="h-5 w-5" />
                         </div>
                         <div className="min-w-0 flex-1">
                           <div className="flex items-center justify-between gap-2">
-                            <div className="font-display text-sm font-bold text-[var(--text-primary)]">
+                            <div className="font-display text-lg font-semibold text-[var(--text-primary)]">
                               {meta.label}
                             </div>
-                            <span className="rounded-full bg-[var(--bg-elevated)] px-2 py-0.5 text-[10px] font-semibold text-[var(--text-muted)]">
+                            <span className="font-mono-num rounded-full border border-[var(--border-subtle)] bg-[var(--bg-inset)] px-2 py-0.5 text-[10px] font-semibold text-[var(--text-muted)]">
                               {countsByCategory[cat]}
                             </span>
                           </div>
@@ -727,13 +720,13 @@ export function CharacterMirrorPage() {
                 </div>
 
                 {/* Category Description & Cultural Respect Note */}
-                <div className="editorial-surface rounded-2xl p-5">
+                <div className="editorial-surface rounded-2xl p-5 sm:p-6">
                   <div className="flex flex-col justify-between gap-3 sm:flex-row sm:items-center">
                     <div>
-                      <span className="text-[11px] font-semibold uppercase tracking-[0.15em] text-[var(--accent-secondary)]">
+                      <span className="atelier-label text-[var(--accent-secondary)]">
                         {activeCategoryMeta.eyebrow}
                       </span>
-                      <p className="mt-1 text-xs leading-relaxed text-[var(--text-secondary)]">
+                      <p className="mt-1.5 text-xs leading-relaxed text-[var(--text-secondary)]">
                         {activeCategoryMeta.description}
                       </p>
                     </div>
@@ -743,8 +736,8 @@ export function CharacterMirrorPage() {
                         <span
                           className={`rounded-full border px-3 py-1 text-[11px] font-semibold ${
                             compareBaselineOnly
-                              ? 'border-[var(--border-subtle)] bg-[var(--bg-subtle)] text-[var(--text-secondary)]'
-                              : 'border-emerald-500/35 bg-emerald-500/12 text-emerald-400'
+                              ? 'border-[var(--border-subtle)] bg-[var(--bg-inset)] text-[var(--text-secondary)]'
+                              : 'border-[var(--tone-positive)]/40 bg-[var(--tone-positive-soft)] text-[var(--tone-positive)]'
                           }`}
                         >
                           {compareBaselineOnly
@@ -754,7 +747,7 @@ export function CharacterMirrorPage() {
                         <button
                           type="button"
                           onClick={() => setCompareBaselineOnly((p) => !p)}
-                          className="rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-subtle)] px-2.5 py-1 text-[11px] font-medium text-[var(--text-primary)] hover:border-[var(--border-accent)]"
+                          className="btn-luxury-secondary rounded-full px-3 py-1 text-[11px] font-medium"
                         >
                           {compareBaselineOnly
                             ? 'Show Refined Match'
@@ -765,7 +758,7 @@ export function CharacterMirrorPage() {
                   </div>
 
                   {activeCategoryMeta.culturalNote && (
-                    <div className="mt-3.5 rounded-xl border border-amber-500/30 bg-amber-500/10 p-3 text-xs leading-relaxed text-[var(--text-primary)]">
+                    <div className="mt-4 rounded-2xl border border-[var(--tone-caution)]/40 bg-[var(--tone-caution-soft)] p-3.5 text-xs leading-relaxed text-[var(--text-primary)]">
                       <strong>Cultural &amp; Literary Framing Note:</strong>{' '}
                       {activeCategoryMeta.culturalNote}
                     </div>
@@ -803,11 +796,11 @@ export function CharacterMirrorPage() {
                           onInspectCharacter={setSelectedCharacter}
                         />
                       ) : (
-                        <div className="editorial-surface rounded-2xl p-5 text-xs leading-relaxed text-[var(--text-secondary)]">
+                        <div className="editorial-surface rounded-3xl p-6 text-xs leading-relaxed text-[var(--text-secondary)]">
                           <strong className="text-[var(--text-primary)]">
                             Contrasting Match Not Forced:
                           </strong>{' '}
-                          Because your dimension pattern spans balanced or wide middle tendencies in{' '}
+                          Because your dimension pattern spans balanced or middle tendencies in{' '}
                           {activeCategoryMeta.label}, no single character showed strong enough
                           opposite polarity to label a meaningful contrast foil honestly.
                         </div>
@@ -816,25 +809,24 @@ export function CharacterMirrorPage() {
                   </div>
                 )}
 
-                {/* Optional Refinement Scenarios (Section 10) */}
-                <section className="editorial-surface rounded-3xl p-6 sm:p-7">
+                {/* Optional Refinement Scenarios */}
+                <section className="editorial-surface rounded-3xl p-6 sm:p-8">
                   <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-center">
                     <div>
                       <div className="flex flex-wrap items-center gap-2">
-                        <span className="text-[11px] font-semibold uppercase tracking-[0.16em] text-[var(--accent-primary)]">
+                        <span className="atelier-label text-[var(--accent-primary)]">
                           Optional Behavioural Nuance
                         </span>
-                        <span className="rounded-full border border-[var(--border-subtle)] bg-[var(--bg-subtle)] px-2.5 py-0.5 text-[11px] text-[var(--text-muted)]">
+                        <span className="rounded-full border border-[var(--border-subtle)] bg-[var(--bg-inset)] px-2.5 py-0.5 text-[11px] text-[var(--text-muted)]">
                           Never modifies your 50-question assessment scores
                         </span>
                       </div>
-                      <h2 className="font-display mt-1.5 text-xl font-bold text-[var(--text-primary)]">
+                      <h2 className="font-display mt-2 text-2xl font-semibold text-[var(--text-primary)]">
                         Want a more detailed character match?
                       </h2>
                       <p className="mt-1 text-xs leading-relaxed text-[var(--text-secondary)]">
                         Explore six quick situational prompts around uncertainty, loyalty, and
-                        leadership. Your responses refine Character Mirror comparisons locally while
-                        keeping your core assessment report completely untouched.
+                        leadership to refine Character Mirror comparisons privately.
                       </p>
                     </div>
 
@@ -846,16 +838,15 @@ export function CharacterMirrorPage() {
                             setCompareBaselineOnly(false)
                             clearCharacterMirrorScenarios()
                           }}
-                          className="inline-flex items-center gap-1.5 rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-subtle)] px-3 py-2 text-xs font-medium text-[var(--text-secondary)] hover:border-rose-500/40 hover:text-rose-400"
+                          className="inline-flex items-center gap-1.5 rounded-full border border-[var(--tone-danger)]/40 bg-[var(--tone-danger-soft)] px-3.5 py-2 text-xs font-semibold text-[var(--tone-danger)] transition hover:opacity-90"
                         >
-                          Clear Scenario Answers ({answeredScenarios.length}/
-                          {CHARACTER_MIRROR_SCENARIOS.length})
+                          Clear ({answeredScenarios.length}/{CHARACTER_MIRROR_SCENARIOS.length})
                         </button>
                       )}
                       <button
                         type="button"
                         onClick={() => setShowRefinementPanel((p) => !p)}
-                        className="inline-flex items-center gap-1.5 rounded-xl bg-[var(--accent-primary)] px-4 py-2 text-xs font-semibold text-white transition hover:bg-[var(--accent-primary-strong)]"
+                        className="btn-luxury-primary inline-flex items-center gap-1.5 rounded-full px-4.5 py-2 text-xs font-semibold"
                       >
                         {showRefinementPanel
                           ? 'Hide Scenarios'
@@ -873,18 +864,22 @@ export function CharacterMirrorPage() {
                         return (
                           <div
                             key={sc.id}
-                            className="rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-subtle)] p-4.5"
+                            className="rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-inset)] p-5"
                           >
-                            <div className="flex items-center justify-between gap-2 text-[11px] font-semibold uppercase tracking-wider text-[var(--accent-secondary)]">
-                              <span>
+                            <div className="flex items-center justify-between gap-2">
+                              <span className="atelier-label text-[var(--accent-secondary)]">
                                 Scenario {sc.order} &bull; {sc.theme}
                               </span>
-                              {chosen && <span className="text-emerald-400">Answered</span>}
+                              {chosen && (
+                                <span className="text-[11px] font-semibold text-[var(--tone-positive)]">
+                                  Answered
+                                </span>
+                              )}
                             </div>
-                            <p className="mt-2 text-sm font-medium leading-snug text-[var(--text-primary)]">
+                            <p className="mt-2.5 text-sm font-medium leading-snug text-[var(--text-primary)]">
                               {sc.prompt}
                             </p>
-                            <div className="mt-3 space-y-2">
+                            <div className="mt-3.5 space-y-2">
                               {sc.choices.map((choice) => {
                                 const active = chosen === choice.id
                                 return (
@@ -892,10 +887,10 @@ export function CharacterMirrorPage() {
                                     key={choice.id}
                                     type="button"
                                     onClick={() => handleSelectScenarioChoice(sc.id, choice.id)}
-                                    className={`w-full rounded-xl border p-3 text-left transition ${
+                                    className={`w-full rounded-2xl border p-3.5 text-left transition ${
                                       active
-                                        ? 'border-[var(--accent-primary)] bg-[var(--accent-primary-soft)]'
-                                        : 'border-[var(--border-subtle)] bg-[var(--bg-elevated)] hover:border-[var(--border-accent)]'
+                                        ? 'border-[var(--border-accent)] bg-[var(--accent-primary-soft)]'
+                                        : 'border-[var(--border-subtle)] bg-[var(--bg-card)] hover:border-[var(--border-accent)]'
                                     }`}
                                   >
                                     <div className="text-xs font-semibold text-[var(--text-primary)]">
@@ -922,17 +917,17 @@ export function CharacterMirrorPage() {
         {/* TAB 2: VISUAL CHARACTER LIBRARY */}
         {viewTab === 'library' && (
           <div className="mt-7 space-y-7">
-            <section className="editorial-surface rounded-2xl p-5">
+            <section className="editorial-surface rounded-3xl p-5 sm:p-6">
               <div className="grid gap-3 md:grid-cols-12">
                 <div className="relative md:col-span-5">
-                  <Search className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-[var(--text-muted)]" />
+                  <Search className="pointer-events-none absolute left-4 top-1/2 h-4 w-4 -translate-y-1/2 text-[var(--text-muted)]" />
                   <input
                     type="text"
                     value={searchQuery}
                     onChange={(e) => setSearchQuery(e.target.value)}
                     placeholder="Search name, film, universe, or value..."
                     aria-label="Search characters in library"
-                    className="w-full rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-elevated)] py-2.5 pl-10 pr-3 text-xs text-[var(--text-primary)] placeholder:text-[var(--text-muted)] focus:border-[var(--accent-primary)] focus:outline-none"
+                    className="w-full rounded-full border border-[var(--border-subtle)] bg-[var(--bg-inset)] py-2.5 pl-10 pr-4 text-xs text-[var(--text-primary)] placeholder:text-[var(--text-muted)] focus:border-[var(--border-accent)] focus:outline-none"
                   />
                 </div>
 
@@ -944,7 +939,7 @@ export function CharacterMirrorPage() {
                       setLibraryCategory(e.target.value as CharacterCategory | 'all')
                       setLibraryUniverse('all')
                     }}
-                    className="w-full rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-elevated)] px-3 py-2.5 text-xs text-[var(--text-primary)] focus:border-[var(--accent-primary)] focus:outline-none"
+                    className="w-full rounded-full border border-[var(--border-subtle)] bg-[var(--bg-inset)] px-4 py-2.5 text-xs text-[var(--text-primary)] focus:border-[var(--border-accent)] focus:outline-none"
                   >
                     <option value="all">All Categories ({ALL_CHARACTERS.length})</option>
                     <option value="movies">Movie Characters ({countsByCategory.movies})</option>
@@ -957,12 +952,12 @@ export function CharacterMirrorPage() {
 
                 <div className="md:col-span-4">
                   <div className="relative">
-                    <Filter className="pointer-events-none absolute left-3 top-1/2 h-3.5 w-3.5 -translate-y-1/2 text-[var(--text-muted)]" />
+                    <Filter className="pointer-events-none absolute left-4 top-1/2 h-3.5 w-3.5 -translate-y-1/2 text-[var(--text-muted)]" />
                     <select
                       aria-label="Filter by universe, franchise or tradition"
                       value={libraryUniverse}
                       onChange={(e) => setLibraryUniverse(e.target.value)}
-                      className="w-full rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-elevated)] py-2.5 pl-9 pr-3 text-xs text-[var(--text-primary)] focus:border-[var(--accent-primary)] focus:outline-none"
+                      className="w-full rounded-full border border-[var(--border-subtle)] bg-[var(--bg-inset)] py-2.5 pl-10 pr-4 text-xs text-[var(--text-primary)] focus:border-[var(--border-accent)] focus:outline-none"
                     >
                       <option value="all">All Cinemas, Universes &amp; Traditions</option>
                       <optgroup label="Cinema, Comic Universe & Tradition">
@@ -984,15 +979,15 @@ export function CharacterMirrorPage() {
                 </div>
               </div>
 
-              <div className="mt-3.5 flex flex-wrap items-center justify-between gap-3 border-t border-[var(--border-subtle)] pt-3.5">
+              <div className="mt-4 flex flex-wrap items-center justify-between gap-3 border-t border-[var(--border-subtle)] pt-4">
                 <div className="flex flex-wrap items-center gap-2.5">
                   <div className="relative flex items-center">
-                    <ArrowUpDown className="pointer-events-none absolute left-3 h-3.5 w-3.5 text-[var(--text-muted)]" />
+                    <ArrowUpDown className="pointer-events-none absolute left-3.5 h-3.5 w-3.5 text-[var(--text-muted)]" />
                     <select
                       aria-label="Sort character library"
                       value={sortBy}
                       onChange={(e) => setSortBy(e.target.value as LibrarySortOption)}
-                      className="rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-elevated)] py-1.5 pl-8 pr-3 text-xs text-[var(--text-primary)] focus:border-[var(--accent-primary)] focus:outline-none"
+                      className="rounded-full border border-[var(--border-subtle)] bg-[var(--bg-inset)] py-1.5 pl-9 pr-4 text-xs text-[var(--text-primary)] focus:border-[var(--border-accent)] focus:outline-none"
                     >
                       <option value="curated">Sort: Curated Sections</option>
                       {scoring.canGenerateReport && (
@@ -1008,10 +1003,8 @@ export function CharacterMirrorPage() {
                       type="button"
                       aria-pressed={recommendedOnly}
                       onClick={() => setRecommendedOnly((p) => !p)}
-                      className={`inline-flex items-center gap-1.5 rounded-xl border px-3 py-1.5 text-xs font-semibold transition ${
-                        recommendedOnly
-                          ? 'border-[var(--accent-primary)] bg-[var(--accent-primary)] text-white'
-                          : 'border-[var(--border-subtle)] bg-[var(--bg-elevated)] text-[var(--text-secondary)] hover:border-[var(--border-accent)] hover:text-[var(--text-primary)]'
+                      className={`inline-flex items-center gap-1.5 rounded-full border px-3.5 py-1.5 text-xs font-semibold transition ${
+                        recommendedOnly ? 'btn-luxury-primary' : 'btn-luxury-secondary'
                       }`}
                     >
                       <Sparkles className="h-3.5 w-3.5" />
@@ -1023,14 +1016,14 @@ export function CharacterMirrorPage() {
                     <button
                       type="button"
                       onClick={handleClearFilters}
-                      className="rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-subtle)] px-3 py-1.5 text-xs font-medium text-[var(--text-secondary)] transition hover:border-rose-500/40 hover:text-rose-400"
+                      className="rounded-full border border-[var(--tone-danger)]/40 bg-[var(--tone-danger-soft)] px-3.5 py-1.5 text-xs font-semibold text-[var(--tone-danger)] transition hover:opacity-90"
                     >
                       Clear Filters
                     </button>
                   )}
                 </div>
 
-                <div className="text-xs font-medium text-[var(--text-muted)]">
+                <div className="font-mono-num text-xs font-medium text-[var(--text-muted)]">
                   Showing <strong className="text-[var(--text-primary)]">{filteredLibrary.length}</strong> of{' '}
                   {ALL_CHARACTERS.length} portraits
                 </div>
@@ -1042,22 +1035,22 @@ export function CharacterMirrorPage() {
               const meta = CHARACTER_CATEGORY_META[category]
               return (
                 <section key={category} className="space-y-4">
-                  <div className="editorial-surface rounded-2xl border border-[var(--border-subtle)] p-5 sm:p-6">
+                  <div className="editorial-surface rounded-3xl border border-[var(--border-subtle)] p-5 sm:p-7">
                     <div className="flex flex-col justify-between gap-3 sm:flex-row sm:items-center">
-                      <div className="flex items-start gap-3.5">
-                        <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl border border-[var(--border-accent)] bg-[var(--accent-primary-soft)] text-[var(--accent-primary)]">
+                      <div className="flex items-start gap-4">
+                        <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl border border-[var(--border-accent)] bg-[var(--accent-primary-soft)] text-[var(--accent-primary)]">
                           <CategoryBadgeIcon category={category} className="h-5 w-5" />
                         </div>
                         <div>
-                          <div className="flex flex-wrap items-center gap-2">
-                            <span className="text-[11px] font-semibold uppercase tracking-[0.16em] text-[var(--accent-secondary)]">
+                          <div className="flex flex-wrap items-center gap-2.5">
+                            <span className="atelier-label text-[var(--accent-primary)]">
                               {meta.eyebrow}
                             </span>
-                            <span className="rounded-full border border-[var(--border-subtle)] bg-[var(--bg-subtle)] px-2.5 py-0.5 text-[10px] font-semibold text-[var(--text-secondary)]">
+                            <span className="font-mono-num rounded-full border border-[var(--border-subtle)] bg-[var(--bg-inset)] px-2.5 py-0.5 text-[10px] font-semibold text-[var(--text-secondary)]">
                               {items.length} portraits
                             </span>
                           </div>
-                          <h2 className="font-display mt-1 text-2xl font-bold text-[var(--text-primary)]">
+                          <h2 className="font-display mt-1.5 text-2xl font-semibold text-[var(--text-primary)] sm:text-3xl">
                             {meta.label}
                           </h2>
                           <p className="mt-1 max-w-3xl text-xs leading-relaxed text-[var(--text-secondary)]">
@@ -1068,7 +1061,7 @@ export function CharacterMirrorPage() {
                     </div>
 
                     {meta.culturalNote && (
-                      <div className="mt-4 rounded-xl border border-amber-500/30 bg-amber-500/10 p-3 text-xs leading-relaxed text-[var(--text-primary)]">
+                      <div className="mt-4 rounded-2xl border border-[var(--tone-caution)]/40 bg-[var(--tone-caution-soft)] p-3.5 text-xs leading-relaxed text-[var(--text-primary)]">
                         <strong>Cultural &amp; Literary Framing Note:</strong> {meta.culturalNote}
                       </div>
                     )}
@@ -1090,7 +1083,7 @@ export function CharacterMirrorPage() {
             })}
 
             {filteredLibrary.length === 0 && (
-              <div className="editorial-surface rounded-2xl p-8 text-center text-sm text-[var(--text-secondary)]">
+              <div className="editorial-surface rounded-3xl p-8 text-center text-sm text-[var(--text-secondary)]">
                 No characters match those active search or filter criteria.
               </div>
             )}
@@ -1105,25 +1098,26 @@ export function CharacterMirrorPage() {
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
-            className="fixed inset-0 z-50 flex items-center justify-center bg-black/70 p-4 backdrop-blur-sm"
+            transition={QUICK_TRANSITION}
+            className="fixed inset-0 z-50 flex items-center justify-center bg-black/75 p-4 backdrop-blur-md"
             onClick={() => setSelectedCharacter(null)}
           >
             <motion.div
               initial={{ opacity: 0, scale: 0.96 }}
               animate={{ opacity: 1, scale: 1 }}
               exit={{ opacity: 0, scale: 0.96 }}
+              transition={QUICK_TRANSITION}
               role="dialog"
               aria-modal="true"
               aria-label={selectedCharacter.name}
               onClick={(e) => e.stopPropagation()}
-              className="editorial-surface max-h-[90vh] w-full max-w-4xl overflow-y-auto rounded-3xl border border-[var(--border-accent)] p-6 sm:p-8"
+              className="editorial-elevated max-h-[90vh] w-full max-w-4xl overflow-y-auto rounded-[2rem] border border-[var(--border-accent)] p-6 sm:p-9"
             >
-              {/* Modal Navigation Top Bar */}
               <div className="flex items-center justify-between gap-3 border-b border-[var(--border-subtle)] pb-4">
                 <button
                   type="button"
                   onClick={() => setSelectedCharacter(null)}
-                  className="inline-flex items-center gap-1.5 rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-subtle)] px-3 py-1.5 text-xs font-semibold text-[var(--text-primary)] transition hover:border-[var(--border-accent)]"
+                  className="btn-luxury-secondary inline-flex items-center gap-1.5 rounded-full px-3.5 py-1.5 text-xs font-semibold"
                 >
                   <ArrowLeft className="h-3.5 w-3.5" />
                   Back to {CHARACTER_CATEGORY_META[selectedCharacter.category].label}
@@ -1132,14 +1126,13 @@ export function CharacterMirrorPage() {
                   type="button"
                   onClick={() => setSelectedCharacter(null)}
                   aria-label="Close character detail"
-                  className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-subtle)] text-[var(--text-secondary)] hover:text-[var(--text-primary)]"
+                  className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full border border-[var(--border-subtle)] bg-[var(--bg-inset)] text-[var(--text-secondary)] hover:text-[var(--text-primary)]"
                 >
                   <X className="h-4 w-4" />
                 </button>
               </div>
 
-              {/* Hero Portrait + Core Profile */}
-              <div className="mt-5 flex flex-col gap-6 md:flex-row md:items-start">
+              <div className="mt-6 flex flex-col gap-6 md:flex-row md:items-start">
                 <div className="flex justify-center md:justify-start">
                   <CharacterPortrait
                     src={selectedCharacter.imagePath}
@@ -1156,12 +1149,12 @@ export function CharacterMirrorPage() {
                       <CategoryBadgeIcon category={selectedCharacter.category} className="h-3 w-3" />
                       {CHARACTER_CATEGORY_META[selectedCharacter.category].label}
                     </span>
-                    <span className="rounded-full border border-[var(--border-subtle)] bg-[var(--bg-subtle)] px-2.5 py-0.5 text-[11px] text-[var(--text-muted)]">
+                    <span className="rounded-full border border-[var(--border-subtle)] bg-[var(--bg-inset)] px-2.5 py-0.5 text-[11px] text-[var(--text-muted)]">
                       {selectedCharacter.subRegion}
                     </span>
                   </div>
 
-                  <h2 className="font-display mt-2.5 text-2xl font-bold text-[var(--text-primary)] sm:text-3xl">
+                  <h2 className="font-display mt-3 text-3xl font-semibold text-[var(--text-primary)] sm:text-4xl">
                     {selectedCharacter.name}
                   </h2>
                   <p className="mt-0.5 text-xs font-semibold text-[var(--accent-secondary)]">
@@ -1175,14 +1168,12 @@ export function CharacterMirrorPage() {
                   </p>
 
                   <div className="mt-4">
-                    <div className="text-[11px] font-semibold uppercase tracking-wider text-[var(--text-muted)]">
-                      Core Values
-                    </div>
+                    <div className="atelier-label text-[var(--text-muted)]">Core Values</div>
                     <div className="mt-2 flex flex-wrap gap-1.5">
                       {selectedCharacter.coreValues.map((val) => (
                         <span
                           key={val}
-                          className="rounded-full border border-[var(--border-subtle)] bg-[var(--bg-elevated)] px-3 py-1 text-[11px] font-medium text-[var(--text-secondary)]"
+                          className="rounded-full border border-[var(--border-subtle)] bg-[var(--bg-inset)] px-3 py-1 text-[11px] font-medium text-[var(--text-secondary)]"
                         >
                           {val}
                         </span>
@@ -1192,11 +1183,10 @@ export function CharacterMirrorPage() {
                 </div>
               </div>
 
-              {/* Personalized "Why This Character Matches You" Section */}
               {selectedDetailReport ? (
                 <div className="mt-6 rounded-2xl border border-[var(--border-accent)] bg-[var(--accent-primary-soft)] p-5">
                   <div className="flex flex-wrap items-center justify-between gap-2">
-                    <div className="text-xs font-semibold uppercase tracking-wider text-[var(--accent-primary)]">
+                    <div className="atelier-label text-[var(--accent-primary)]">
                       Why This Character Matches Your Profile
                     </div>
                     <SimilarityPill
@@ -1214,7 +1204,7 @@ export function CharacterMirrorPage() {
                   </p>
                 </div>
               ) : (
-                <div className="mt-6 flex flex-col justify-between gap-3 rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-subtle)] p-4 sm:flex-row sm:items-center">
+                <div className="mt-6 flex flex-col justify-between gap-3 rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-inset)] p-4.5 sm:flex-row sm:items-center">
                   <p className="text-xs leading-relaxed text-[var(--text-secondary)]">
                     Complete the 50-question assessment to see your personal alignment index and why{' '}
                     <strong className="text-[var(--text-primary)]">{selectedCharacter.name}</strong>{' '}
@@ -1226,7 +1216,7 @@ export function CharacterMirrorPage() {
                       setSelectedCharacter(null)
                       navigateTo('intro')
                     }}
-                    className="inline-flex shrink-0 items-center gap-1.5 rounded-xl bg-[var(--accent-primary)] px-3.5 py-2 text-xs font-semibold text-white transition hover:bg-[var(--accent-primary-strong)]"
+                    className="btn-luxury-primary inline-flex shrink-0 items-center gap-1.5 rounded-full px-4 py-2 text-xs font-semibold"
                   >
                     Take Assessment
                     <ArrowRight className="h-3.5 w-3.5" />
@@ -1234,15 +1224,14 @@ export function CharacterMirrorPage() {
                 </div>
               )}
 
-              {/* Behavioural Tendencies & Strengths/Limitations */}
               <div className="mt-5 grid gap-4 md:grid-cols-2">
-                <div className="rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-subtle)] p-4">
-                  <div className="text-xs font-semibold uppercase tracking-wider text-[var(--text-muted)]">
+                <div className="rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-inset)] p-4.5">
+                  <div className="atelier-label text-[var(--text-muted)]">
                     Behavioural Tendencies
                   </div>
                   <ul className="mt-2.5 space-y-2 text-xs text-[var(--text-secondary)]">
                     {selectedCharacter.behaviouralPatterns.map((p) => (
-                      <li key={p} className="flex items-start gap-2 leading-relaxed">
+                      <li key={p} className="flex items-start gap-2.5 leading-relaxed">
                         <span className="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-[var(--accent-primary)]" />
                         <span>{p}</span>
                       </li>
@@ -1250,15 +1239,15 @@ export function CharacterMirrorPage() {
                   </ul>
                 </div>
 
-                <div className="rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-subtle)] p-4">
-                  <div className="text-xs font-semibold uppercase tracking-wider text-[var(--text-muted)]">
+                <div className="rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-inset)] p-4.5">
+                  <div className="atelier-label text-[var(--text-muted)]">
                     Strengths &amp; Contradictions
                   </div>
-                  <div className="mt-2 flex flex-wrap gap-1.5">
+                  <div className="mt-2.5 flex flex-wrap gap-1.5">
                     {selectedCharacter.strengths.map((s) => (
                       <span
                         key={s}
-                        className="rounded-full border border-emerald-500/30 bg-emerald-500/10 px-2.5 py-0.5 text-[11px] font-medium text-emerald-400"
+                        className="rounded-full border border-[var(--tone-positive)]/35 bg-[var(--tone-positive-soft)] px-2.5 py-0.5 text-[11px] font-medium text-[var(--tone-positive)]"
                       >
                         {s}
                       </span>
@@ -1272,17 +1261,16 @@ export function CharacterMirrorPage() {
                 </div>
               </div>
 
-              {/* Complete 8 Personality Dimensions Map */}
-              <div className="mt-5 rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-subtle)] p-4 sm:p-5">
+              <div className="mt-5 rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-inset)] p-4.5 sm:p-5">
                 <div className="flex flex-wrap items-center justify-between gap-2">
-                  <div className="text-xs font-semibold uppercase tracking-wider text-[var(--text-muted)]">
+                  <div className="atelier-label text-[var(--text-muted)]">
                     All 8 INSIDE YOU Personality Dimensions
                   </div>
                   <div className="text-[11px] text-[var(--text-muted)]">
-                    Editorial matching anchors &bull; Dominant traits highlighted
+                    Editorial anchors &bull; Dominant traits highlighted
                   </div>
                 </div>
-                <div className="mt-3 grid gap-2.5 sm:grid-cols-2">
+                <div className="mt-3.5 grid gap-2.5 sm:grid-cols-2">
                   {DIMENSIONS.map((dim) => {
                     const anchor = selectedCharacter.dimensionProfile[dim.id]
                     if (!anchor) return null
@@ -1292,7 +1280,7 @@ export function CharacterMirrorPage() {
                     return (
                       <div
                         key={dim.id}
-                        className="rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-elevated)] p-3"
+                        className="rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-card)] p-3.5"
                       >
                         <div className="flex flex-wrap items-center justify-between gap-1.5 text-xs font-semibold text-[var(--text-primary)]">
                           <span>{DIMENSIONS_MAP[dim.id].name}</span>
@@ -1303,16 +1291,18 @@ export function CharacterMirrorPage() {
                               </span>
                             )}
                             {!isDominant && isSecondary && (
-                              <span className="rounded-full border border-[var(--border-subtle)] bg-[var(--bg-subtle)] px-2 py-0.5 text-[10px] font-medium text-[var(--accent-secondary)]">
+                              <span className="rounded-full border border-[var(--border-subtle)] bg-[var(--bg-inset)] px-2 py-0.5 text-[10px] font-medium text-[var(--accent-secondary)]">
                                 Secondary
                               </span>
                             )}
-                            <span className="text-[var(--accent-secondary)]">{anchor.score}/100</span>
+                            <span className="font-mono-num text-[var(--accent-primary)]">
+                              {anchor.score}/100
+                            </span>
                           </div>
                         </div>
 
                         <div className="mt-2 space-y-1">
-                          <div className="h-1.5 w-full overflow-hidden rounded-full bg-[var(--bg-subtle)]">
+                          <div className="h-1.5 w-full overflow-hidden rounded-full bg-[var(--bg-inset)]">
                             <div
                               className="h-full rounded-full bg-[var(--accent-secondary)]"
                               style={{ width: `${anchor.score}%` }}
@@ -1320,8 +1310,8 @@ export function CharacterMirrorPage() {
                           </div>
                           {typeof userDimScore === 'number' && (
                             <div className="flex items-center gap-2 text-[10px] text-[var(--text-muted)]">
-                              <span>You: {userDimScore}/100</span>
-                              <div className="h-1 flex-1 overflow-hidden rounded-full bg-[var(--bg-subtle)]">
+                              <span className="font-mono-num">You: {userDimScore}/100</span>
+                              <div className="h-1 flex-1 overflow-hidden rounded-full bg-[var(--bg-inset)]">
                                 <div
                                   className="h-full rounded-full bg-[var(--accent-primary)]"
                                   style={{ width: `${userDimScore}%` }}
@@ -1340,31 +1330,28 @@ export function CharacterMirrorPage() {
                 </div>
               </div>
 
-              {/* Reflection Question & Cultural/Source Notes */}
-              <div className="mt-4 rounded-2xl border border-[var(--border-accent)] bg-[var(--accent-primary-soft)] p-4">
-                <div className="text-xs font-semibold uppercase tracking-wider text-[var(--accent-primary)]">
-                  Reflection Prompt
-                </div>
+              <div className="mt-4 rounded-2xl border border-[var(--border-accent)] bg-[var(--accent-primary-soft)] p-4.5">
+                <div className="atelier-label text-[var(--accent-primary)]">Reflection Prompt</div>
                 <p className="mt-1.5 text-sm font-medium text-[var(--text-primary)]">
                   {selectedCharacter.reflectionQuestion}
                 </p>
               </div>
 
               {CHARACTER_CATEGORY_META[selectedCharacter.category].culturalNote && (
-                <div className="mt-4 rounded-xl border border-amber-500/30 bg-amber-500/10 p-3 text-xs leading-relaxed text-[var(--text-primary)]">
+                <div className="mt-4 rounded-2xl border border-[var(--tone-caution)]/40 bg-[var(--tone-caution-soft)] p-3.5 text-xs leading-relaxed text-[var(--text-primary)]">
                   <strong>Cultural &amp; Interpretive Note:</strong>{' '}
                   {CHARACTER_CATEGORY_META[selectedCharacter.category].culturalNote}
                 </div>
               )}
 
-              <div className="mt-4 flex flex-col justify-between gap-3 border-t border-[var(--border-subtle)] pt-4 sm:flex-row sm:items-center">
+              <div className="mt-5 flex flex-col justify-between gap-3 border-t border-[var(--border-subtle)] pt-4 sm:flex-row sm:items-center">
                 <p className="text-[11px] text-[var(--text-muted)]">
                   <strong>Source &amp; Context Note:</strong> {selectedCharacter.sourceNotes}
                 </p>
                 <button
                   type="button"
                   onClick={() => setSelectedCharacter(null)}
-                  className="inline-flex shrink-0 items-center gap-1.5 rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-subtle)] px-4 py-2 text-xs font-semibold text-[var(--text-primary)] transition hover:border-[var(--border-accent)]"
+                  className="btn-luxury-secondary inline-flex shrink-0 items-center gap-1.5 rounded-full px-4.5 py-2 text-xs font-semibold"
                 >
                   <ArrowLeft className="h-3.5 w-3.5" />
                   Return to Character Mirror

@@ -77,20 +77,19 @@ export function CompareProfilesPanel({
     : null
 
   return (
-    <section className="editorial-surface print-break-avoid mt-6 rounded-2xl p-6 sm:p-7">
+    <section className="editorial-surface print-break-avoid mt-7 rounded-3xl p-6 sm:p-8">
       <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-start">
         <div>
-          <div className="flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.16em] text-[var(--accent-secondary)]">
-            <GitCompareArrows className="h-4 w-4" />
-            Personality Evolution &amp; Profile Mirror
+          <div className="atelier-label flex items-center gap-2 text-[var(--accent-secondary)]">
+            <GitCompareArrows className="h-3.5 w-3.5" />
+            Evolution &amp; Profile Mirror
           </div>
-          <h2 className="font-display mt-1.5 text-xl font-bold text-[var(--text-primary)]">
+          <h2 className="font-display mt-2 text-2xl font-semibold text-[var(--text-primary)] sm:text-3xl">
             Track Changes Over Time or Compare With Someone Else
           </h2>
-          <p className="mt-1.5 max-w-2xl text-sm text-[var(--text-secondary)]">
-            Save snapshots before retaking the assessment to observe how your tendencies shift over
-            time (changes reflect evolving contexts—never automatic improvement or decline), or paste
-            another person’s opt-in summary link.
+          <p className="mt-1.5 max-w-2xl text-sm leading-relaxed text-[var(--text-secondary)]">
+            Save snapshots before retaking the assessment to trace how your patterns evolve across
+            life chapters, or overlay another person’s opt-in summary link onto your radar geometry.
           </p>
         </div>
 
@@ -99,7 +98,7 @@ export function CompareProfilesPanel({
             <button
               type="button"
               onClick={onSaveAndRetake}
-              className="inline-flex shrink-0 items-center gap-1.5 rounded-xl border border-[var(--border-accent)] bg-[var(--accent-primary-soft)] px-3.5 py-2 text-xs font-semibold text-[var(--accent-primary)] transition hover:opacity-90"
+              className="btn-luxury-accent inline-flex shrink-0 items-center gap-1.5 rounded-full px-4 py-2 text-xs font-semibold"
             >
               <RotateCcw className="h-3.5 w-3.5" />
               Save Snapshot &amp; Retake
@@ -109,7 +108,7 @@ export function CompareProfilesPanel({
             <button
               type="button"
               onClick={() => onSelectComparison(null)}
-              className="inline-flex shrink-0 items-center gap-1.5 rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-subtle)] px-3.5 py-2 text-xs font-medium text-[var(--text-secondary)] transition hover:border-rose-500/40 hover:text-rose-400"
+              className="inline-flex shrink-0 items-center gap-1.5 rounded-full border border-[var(--tone-danger)]/40 bg-[var(--tone-danger-soft)] px-4 py-2 text-xs font-semibold text-[var(--tone-danger)] transition hover:opacity-90"
             >
               <X className="h-3.5 w-3.5" />
               Clear Overlay
@@ -119,16 +118,16 @@ export function CompareProfilesPanel({
       </div>
 
       {/* Controls */}
-      <div className="no-print mt-5 grid gap-4 lg:grid-cols-12">
-        <div className="rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-subtle)] p-4 lg:col-span-6">
+      <div className="no-print mt-6 grid gap-4 lg:grid-cols-12">
+        <div className="rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-inset)] p-4.5 lg:col-span-6">
           <label
             htmlFor="compare-share-input"
             className="flex items-center gap-2 text-xs font-semibold text-[var(--text-primary)]"
           >
-            <Link2 className="h-3.5 w-3.5 text-[var(--accent-secondary)]" />
+            <Link2 className="h-3.5 w-3.5 text-[var(--accent-primary)]" />
             Paste another person’s opt-in summary link or share code
           </label>
-          <div className="mt-2.5 flex flex-col gap-2 sm:flex-row">
+          <div className="mt-3 flex flex-col gap-2.5 sm:flex-row">
             <input
               id="compare-share-input"
               type="text"
@@ -138,39 +137,39 @@ export function CompareProfilesPanel({
                 if (linkError) setLinkError(null)
               }}
               placeholder="https://.../#/results?share=v1... or token"
-              className="flex-1 rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-canvas)] px-3.5 py-2.5 text-xs text-[var(--text-primary)] placeholder:text-[var(--text-muted)]"
+              className="flex-1 rounded-full border border-[var(--border-subtle)] bg-[var(--bg-canvas)] px-4 py-2.5 text-xs text-[var(--text-primary)] placeholder:text-[var(--text-muted)] focus:border-[var(--border-accent)] focus:outline-none"
             />
             <button
               type="button"
               onClick={handleLoadSharedComparison}
               disabled={linkInput.trim().length === 0}
-              className="inline-flex items-center justify-center gap-1.5 rounded-xl bg-[var(--accent-primary)] px-4 py-2.5 text-xs font-semibold text-white transition hover:bg-[var(--accent-primary-strong)] disabled:cursor-not-allowed disabled:opacity-45"
+              className="btn-luxury-primary inline-flex items-center justify-center gap-1.5 rounded-full px-5 py-2.5 text-xs font-semibold disabled:cursor-not-allowed disabled:opacity-40"
             >
-              Compare Overlay
+              Compare
               <ArrowRight className="h-3.5 w-3.5" />
             </button>
           </div>
           {linkError && (
-            <p className="mt-2 flex items-center gap-1.5 text-xs text-rose-400">
+            <p className="mt-2.5 flex items-center gap-1.5 text-xs text-[var(--tone-danger)]">
               <AlertCircle className="h-3.5 w-3.5 shrink-0" />
               <span>{linkError}</span>
             </p>
           )}
         </div>
 
-        <div className="rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-subtle)] p-4 lg:col-span-6">
+        <div className="rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-inset)] p-4.5 lg:col-span-6">
           <div className="flex items-center gap-2 text-xs font-semibold text-[var(--text-primary)]">
-            <History className="h-3.5 w-3.5 text-[var(--accent-primary)]" />
+            <History className="h-3.5 w-3.5 text-[var(--accent-secondary)]" />
             Personality Evolution Timeline (Saved Local Snapshots)
           </div>
           {savedSnapshots.length === 0 ? (
-            <p className="mt-2 text-xs leading-relaxed text-[var(--text-muted)]">
-              No saved snapshots yet. Click <strong>Save Report</strong> or{' '}
-              <strong>Save Snapshot &amp; Retake</strong> to record your current profile baseline for
-              longitudinal comparison.
+            <p className="mt-2.5 text-xs leading-relaxed text-[var(--text-muted)]">
+              No saved snapshots yet. Use <strong>Save Report</strong> or{' '}
+              <strong>Save Snapshot &amp; Retake</strong> to record a baseline for longitudinal
+              comparison.
             </p>
           ) : (
-            <div className="mt-2.5 flex flex-wrap gap-2">
+            <div className="mt-3 flex flex-wrap gap-2">
               {savedSnapshots.slice(0, 6).map((snap) => {
                 const dateStr = new Date(snap.createdAt).toLocaleDateString()
                 return (
@@ -178,12 +177,14 @@ export function CompareProfilesPanel({
                     key={snap.id}
                     type="button"
                     onClick={() => handleSelectSnapshot(snap)}
-                    className="rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-card)] px-3 py-1.5 text-left text-xs transition hover:border-[var(--border-accent)]"
+                    className="rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-card)] px-3.5 py-2 text-left text-xs transition hover:border-[var(--border-accent)]"
                   >
                     <div className="font-medium text-[var(--text-primary)]">
                       {snap.archetypeTitle}
                     </div>
-                    <div className="text-[10px] text-[var(--text-muted)]">{dateStr}</div>
+                    <div className="font-mono-num text-[10px] text-[var(--text-muted)]">
+                      {dateStr}
+                    </div>
                   </button>
                 )
               })}
@@ -197,18 +198,16 @@ export function CompareProfilesPanel({
         <div className="mt-6 space-y-5 border-t border-[var(--border-subtle)] pt-6">
           <div className="flex flex-wrap items-center justify-between gap-4 rounded-2xl border border-[var(--border-accent)] bg-[var(--accent-primary-soft)] px-5 py-4">
             <div>
-              <span className="text-[11px] font-semibold uppercase tracking-wider text-[var(--accent-secondary)]">
-                Comparing Against
-              </span>
-              <div className="font-display text-base font-bold text-[var(--text-primary)]">
+              <span className="atelier-label text-[var(--accent-primary)]">Comparing Against</span>
+              <div className="font-display mt-0.5 text-xl font-semibold text-[var(--text-primary)]">
                 {comparisonResult.comparisonLabel}
               </div>
               <div className="text-xs text-[var(--text-secondary)]">
-                Profile archetype: {comparisonResult.comparisonArchetype}
+                Archetype: {comparisonResult.comparisonArchetype}
               </div>
             </div>
             <div className="text-right">
-              <div className="font-display text-2xl font-bold text-[var(--text-primary)]">
+              <div className="font-mono-num text-2xl font-semibold text-[var(--text-primary)]">
                 {comparisonResult.alignmentPercent}%
               </div>
               <div className="text-[11px] text-[var(--text-muted)]">Overall Pattern Alignment</div>
@@ -219,12 +218,12 @@ export function CompareProfilesPanel({
             {comparisonResult.deltas.map((item) => (
               <div
                 key={item.dimensionId}
-                className="rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-subtle)] p-3.5"
+                className="rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-inset)] p-4"
               >
                 <div className="flex items-center justify-between text-xs">
                   <span className="font-semibold text-[var(--text-primary)]">{item.shortName}</span>
                   <span
-                    className={`font-semibold ${
+                    className={`font-mono-num font-semibold ${
                       item.absDelta <= 6
                         ? 'text-[var(--accent-secondary)]'
                         : 'text-[var(--accent-primary)]'
@@ -233,10 +232,10 @@ export function CompareProfilesPanel({
                     {item.delta > 0 ? `+${item.delta}` : item.delta} pts
                   </span>
                 </div>
-                <div className="mt-2 space-y-1.5">
-                  <div className="flex items-center justify-between text-[11px] text-[var(--text-muted)]">
-                    <span>Current: {item.primaryScore}</span>
-                    <span>Previous/Other: {item.comparisonScore}</span>
+                <div className="mt-2.5 space-y-1.5">
+                  <div className="flex items-center justify-between font-mono-num text-[11px] text-[var(--text-muted)]">
+                    <span>You: {item.primaryScore}</span>
+                    <span>Other: {item.comparisonScore}</span>
                   </div>
                   <div className="relative h-1.5 w-full overflow-hidden rounded-full bg-[var(--bg-canvas)]">
                     <div
@@ -259,16 +258,16 @@ export function CompareProfilesPanel({
             {comparisonResult.insights.map((insight) => (
               <div
                 key={insight.title}
-                className="rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-subtle)] p-4"
+                className="rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-inset)] p-4.5"
               >
-                <h3 className="font-display text-sm font-semibold text-[var(--text-primary)]">
+                <h3 className="font-display text-base font-semibold text-[var(--text-primary)]">
                   {insight.title}
                 </h3>
                 <p className="mt-1.5 text-xs leading-relaxed text-[var(--text-secondary)]">
                   {insight.detail}
                 </p>
                 {insight.prompt && (
-                  <p className="mt-2.5 rounded-lg border border-[var(--border-accent)] bg-[var(--accent-primary-soft)] px-3 py-2 text-[11px] italic text-[var(--text-primary)]">
+                  <p className="mt-3 rounded-xl border border-[var(--border-accent)] bg-[var(--accent-primary-soft)] px-3 py-2 text-[11px] italic text-[var(--text-primary)]">
                     Dialogue idea: {insight.prompt}
                   </p>
                 )}

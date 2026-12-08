@@ -7,12 +7,14 @@ interface PersonalityIdentityCardProps {
   shareUrl: string
 }
 
+const RANK_LABELS = ['I', 'II', 'III'] as const
+
 export function PersonalityIdentityCard({ card, shareUrl }: PersonalityIdentityCardProps) {
   const [copiedSummary, setCopiedSummary] = useState(false)
   const [copiedLink, setCopiedLink] = useState(false)
 
   const summaryText = [
-    `INSIDE YOU — Personality Identity Card`,
+    `INSIDE YOU — Personality Identity Plate`,
     `${card.profileTitle}`,
     card.shortDescription,
     ``,
@@ -47,43 +49,43 @@ export function PersonalityIdentityCard({ card, shareUrl }: PersonalityIdentityC
   }
 
   return (
-    <section className="editorial-surface print-break-avoid mt-6 overflow-hidden rounded-3xl border-[var(--border-accent)]">
-      <div className="bg-gradient-to-br from-[var(--accent-primary-soft)] via-transparent to-[var(--accent-secondary-soft)] p-6 sm:p-8">
+    <section className="editorial-elevated print-break-avoid mt-7 overflow-hidden rounded-[2rem] border border-[var(--border-accent)]">
+      <div className="bg-gradient-to-br from-[var(--accent-primary-soft)] via-transparent to-[var(--accent-secondary-soft)] p-6 sm:p-9">
         <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-start">
           <div>
-            <div className="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.16em] text-[var(--accent-secondary)]">
+            <div className="atelier-label inline-flex items-center gap-2 text-[var(--accent-primary)]">
               <Sparkles className="h-3.5 w-3.5" />
-              Shareable Personality Identity Card
+              Shareable Identity Plate
             </div>
-            <h2 className="font-display mt-2 text-2xl font-bold text-[var(--text-primary)] sm:text-3xl">
+            <h2 className="font-display mt-2 text-3xl font-semibold text-[var(--text-primary)] sm:text-4xl">
               {card.profileTitle}
             </h2>
-            <p className="mt-1.5 max-w-2xl text-sm text-[var(--text-secondary)]">
+            <p className="mt-2 max-w-2xl text-sm leading-relaxed text-[var(--text-secondary)]">
               {card.shortDescription}
             </p>
           </div>
 
-          <div className="inline-flex shrink-0 items-center gap-1.5 rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-card)] px-3 py-1.5 text-xs text-[var(--text-secondary)]">
+          <div className="inline-flex shrink-0 items-center gap-2 rounded-full border border-[var(--border-subtle)] bg-[var(--bg-card)] px-3.5 py-1.5 text-xs text-[var(--text-secondary)]">
             <Calendar className="h-3.5 w-3.5 text-[var(--accent-primary)]" />
-            <span>{card.assessmentDate}</span>
+            <span className="font-mono-num">{card.assessmentDate}</span>
           </div>
         </div>
 
-        <div className="mt-6 grid gap-3 sm:grid-cols-3">
+        <div className="mt-7 grid gap-3.5 sm:grid-cols-3">
           {card.topThreeDimensions.map((dim, idx) => (
             <div
               key={dim.dimensionId}
-              className="rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-card)]/90 p-4"
+              className="rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-card)]/95 p-4.5"
             >
               <div className="flex items-center justify-between text-xs">
-                <span className="font-semibold text-[var(--text-muted)]">
-                  #{idx + 1} Prominent
+                <span className="font-mono-num text-[var(--text-muted)]">
+                  ANCHOR {RANK_LABELS[idx] ?? idx + 1}
                 </span>
-                <span className="font-display text-base font-bold text-[var(--accent-secondary)]">
+                <span className="font-mono-num text-sm font-semibold text-[var(--accent-primary)]">
                   {dim.score}/100
                 </span>
               </div>
-              <div className="font-display mt-1.5 text-sm font-semibold text-[var(--text-primary)]">
+              <div className="font-display mt-2 text-lg font-semibold text-[var(--text-primary)]">
                 {dim.name}
               </div>
               <div className="mt-0.5 text-xs text-[var(--text-secondary)]">{dim.poleLabel}</div>
@@ -91,10 +93,10 @@ export function PersonalityIdentityCard({ card, shareUrl }: PersonalityIdentityC
           ))}
         </div>
 
-        <div className="mt-4 flex flex-col justify-between gap-4 rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-card)]/90 p-4 sm:flex-row sm:items-center">
+        <div className="mt-4 flex flex-col justify-between gap-4 rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-card)]/95 p-4.5 sm:flex-row sm:items-center">
           <div>
-            <div className="text-[11px] font-semibold uppercase tracking-wider text-[var(--accent-primary)]">
-              Distinctive Behavioural Tendency
+            <div className="atelier-label text-[var(--accent-secondary)]">
+              Distinctive Tendency
             </div>
             <p className="mt-1 text-sm text-[var(--text-primary)]">{card.interestingTendency}</p>
           </div>
@@ -103,15 +105,19 @@ export function PersonalityIdentityCard({ card, shareUrl }: PersonalityIdentityC
             <button
               type="button"
               onClick={copyText}
-              className="inline-flex items-center gap-1.5 rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-subtle)] px-3.5 py-2 text-xs font-semibold text-[var(--text-primary)] transition hover:border-[var(--border-accent)]"
+              className="btn-luxury-secondary inline-flex items-center gap-1.5 rounded-full px-4 py-2 text-xs font-semibold"
             >
-              {copiedSummary ? <Check className="h-3.5 w-3.5 text-[var(--accent-secondary)]" /> : <Copy className="h-3.5 w-3.5" />}
-              {copiedSummary ? 'Copied Card Text' : 'Copy Card Text'}
+              {copiedSummary ? (
+                <Check className="h-3.5 w-3.5 text-[var(--accent-secondary)]" />
+              ) : (
+                <Copy className="h-3.5 w-3.5" />
+              )}
+              {copiedSummary ? 'Copied Text' : 'Copy Card Text'}
             </button>
             <button
               type="button"
               onClick={copyLink}
-              className="inline-flex items-center gap-1.5 rounded-xl bg-[var(--accent-primary)] px-3.5 py-2 text-xs font-semibold text-white transition hover:bg-[var(--accent-primary-strong)]"
+              className="btn-luxury-primary inline-flex items-center gap-1.5 rounded-full px-4 py-2 text-xs font-semibold"
             >
               {copiedLink ? <Check className="h-3.5 w-3.5" /> : <Link2 className="h-3.5 w-3.5" />}
               {copiedLink ? 'Copied Link' : 'Copy Share Link'}
@@ -119,9 +125,9 @@ export function PersonalityIdentityCard({ card, shareUrl }: PersonalityIdentityC
           </div>
         </div>
 
-        <p className="mt-3 text-[11px] text-[var(--text-muted)]">
-          Privacy guarantee: Neither the shareable summary card nor share links expose raw answers
-          or private reflection notes.
+        <p className="mt-3.5 text-[11px] text-[var(--text-muted)]">
+          Privacy guarantee: Summary plates and shared URLs carry only aggregate dimension numbers—never
+          raw answers or private notes.
         </p>
       </div>
     </section>

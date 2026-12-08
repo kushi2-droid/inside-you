@@ -19,7 +19,7 @@ export const DIMENSIONS: DimensionDefinition[] = [
     ],
     researchContext:
       'Custom product dimension. Conceptually informed by facets of Openness to Experience (intellectual curiosity and abstract exploration) alongside preferences for structured versus open-ended problem framing.',
-    accentHex: '#8B7CF6',
+    accentHex: '#C7AD83',
   },
   {
     id: 'social_orientation',
@@ -39,7 +39,7 @@ export const DIMENSIONS: DimensionDefinition[] = [
     ],
     researchContext:
       'Custom product dimension. Connects broadly to Extraversion and social-energy preferences in Big Five literature, framed around situational recharge rather than rigid introversion/extraversion labels.',
-    accentHex: '#56CFE1',
+    accentHex: '#8B9A84',
   },
   {
     id: 'emotional_patterns',
@@ -59,7 +59,7 @@ export const DIMENSIONS: DimensionDefinition[] = [
     ],
     researchContext:
       'Custom product dimension. Touches themes studied under Emotional Stability (reverse-keyed Neuroticism facets) and affective empathy, adapted specifically for non-clinical self-reflection.',
-    accentHex: '#A78BFA',
+    accentHex: '#B69D7E',
   },
   {
     id: 'decision_making',
@@ -80,7 +80,7 @@ export const DIMENSIONS: DimensionDefinition[] = [
     ],
     researchContext:
       'Custom product dimension. Relates conceptually to deliberation and orderliness facets of Conscientiousness alongside uncertainty tolerance.',
-    accentHex: '#38BDF8',
+    accentHex: '#7A8E89',
   },
   {
     id: 'motivation',
@@ -101,7 +101,7 @@ export const DIMENSIONS: DimensionDefinition[] = [
     ],
     researchContext:
       'Custom product dimension. Draws conceptually on achievement-striving and perseverance aspects of Conscientiousness paired with intrinsic learning drive.',
-    accentHex: '#7C83FD',
+    accentHex: '#D1B37D',
   },
   {
     id: 'interpersonal_tendencies',
@@ -122,7 +122,7 @@ export const DIMENSIONS: DimensionDefinition[] = [
     ],
     researchContext:
       'Custom product dimension. Informed conceptually by Agreeableness facets (trust, altruism, compliance vs. directness) combined with healthy boundary articulation.',
-    accentHex: '#2DD4BF',
+    accentHex: '#7C9379',
   },
   {
     id: 'adaptability',
@@ -142,7 +142,7 @@ export const DIMENSIONS: DimensionDefinition[] = [
     ],
     researchContext:
       'Custom product dimension. Bridges behavioral flexibility from Openness to Experience with situational stress resilience.',
-    accentHex: '#60A5FA',
+    accentHex: '#9C8E7A',
   },
   {
     id: 'self_perception',
@@ -162,7 +162,7 @@ export const DIMENSIONS: DimensionDefinition[] = [
     ],
     researchContext:
       'Custom product dimension. Rooted in everyday metacognitive reflection, self-efficacy, and observed consistency between stated intentions and daily behavior.',
-    accentHex: '#C084FC',
+    accentHex: '#A98A7A',
   },
 ]
 
