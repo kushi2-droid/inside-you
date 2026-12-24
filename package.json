@@ -1,7 +1,17 @@
 {
   "name": "inside-you",
   "private": true,
-  "version": "0.0.0",
+  "version": "1.0.0",
+  "description": "Browser-local personality exploration platform with a 50-question multi-format assessment, Character Mirror (78 characters), Decision Simulator, and Reflection Room.",
+  "license": "MIT",
+  "homepage": "https://kushi2-droid.github.io/inside-you/",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/kushi2-droid/inside-you.git"
+  },
+  "bugs": {
+    "url": "https://github.com/kushi2-droid/inside-you/issues"
+  },
   "type": "module",
   "scripts": {
     "dev": "vite",
